@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Exclusivo Viveros & Revendedores | Guategreen Mayoristas</title>
+
+<!-- PRIVACIDAD TOTAL: Bloquear indexación de motores de búsqueda -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+
+<!-- Favicon -->
+<link rel="icon" type="image/jpeg" href="../favicon.jpg">
+<link rel="apple-touch-icon" href="../favicon.jpg">
+
+<!-- Tipografías y Estilos Compartidos -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,450;1,9..144,600&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css?v=73.0">
+
+<!-- Supabase SDK para sincronización en tiempo real -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+  :root {
+    --wholesale-gold: #B45309;
+    --wholesale-gold-bg: #FEF3C7;
+    --wholesale-green: #0A5A3C;
+    --wholesale-dark: #04281B;
+  }
+
+  body {
+    background: #F8FAF8;
+    padding-bottom: 90px;
+  }
+
+  /* Header específico de Viveros */
+  .viveros-topbar {
+    background: var(--wholesale-dark);
+    color: #FFFFFF;
+    padding: .85rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 3px solid #10B981;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .viveros-topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+
+  .viveros-topbar-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #FFFFFF;
+  }
+
+  .viveros-badge-pill {
+    background: #10B981;
+    color: #04281B;
+    font-family: 'Space Mono', monospace;
+    font-size: .68rem;
+    font-weight: 700;
+    padding: .2rem .55rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+
+  .viveros-wa-quick {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    background: #25D366;
+    color: #FFFFFF;
+    font-family: 'Space Mono', monospace;
+    font-size: .78rem;
+    font-weight: 700;
+    padding: .45rem .85rem;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: transform .15s ease;
+  }
+  .viveros-wa-quick:hover {
+    transform: scale(1.03);
+  }
+
+  /* Hero Section B2B */
+  .viveros-hero {
+    background: linear-gradient(180deg, #EBF5F0 0%, #F8FAF8 100%);
+    border-bottom: var(--line);
+    padding: clamp(2rem, 4vw, 3.2rem) 1.25rem;
+  }
+
+  .viveros-hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .viveros-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1.5px solid #241D16;
+    padding: .3rem .75rem;
+    font-family: 'Space Mono', monospace;
+    font-size: .72rem;
+    font-weight: 700;
+    box-shadow: 2px 2px 0 #241D16;
+    margin-bottom: .85rem;
+    text-transform: uppercase;
+  }
+
+  .viveros-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 3.8vw, 2.7rem);
+    line-height: 1.15;
+    margin: 0 0 .75rem;
+    color: var(--wholesale-dark);
+  }
+
+  .viveros-desc {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink-70);
+    max-width: 68ch;
+    margin: 0 0 1.5rem;
+  }
+
+  .viveros-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: .85rem;
+    margin-top: 1.2rem;
+  }
+
+  .viveros-benefit-card {
+    background: #FFFFFF;
+    border: var(--line);
+    box-shadow: var(--shadow-hard-sm);
+    padding: .9rem 1rem;
+    border-radius: var(--radius-card);
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+  }
+
+  .viveros-benefit-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .viveros-benefit-title {
+    font-family: 'Space Mono', monospace;
+    font-size: .78rem;
+    font-weight: 700;
+    margin: 0 0 .2rem;
+    color: var(--wholesale-dark);
+  }
+
+  .viveros-benefit-text {
+    font-size: .82rem;
+    color: var(--ink-70);
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  /* Barra de Búsqueda y Filtros */
+  .viveros-controls {
+    max-width: 1100px;
+    margin: 1.5rem auto 1rem;
+    padding: 0 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .viveros-search-wrap {
+    flex: 1 1 280px;
+    position: relative;
+  }
+
+  .viveros-search-input {
+    width: 100%;
+    border: var(--line);
+    box-shadow: var(--shadow-hard-sm);
+    padding: .65rem 1rem .65rem 2.4rem;
+    font-family: inherit;
+    font-size: .9rem;
+    background: #FFFFFF;
+    outline: none;
+  }
+  .viveros-search-icon {
+    position: absolute;
+    left: .8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: .95rem;
+    opacity: .5;
+  }
+
+  .viveros-categories-scroll {
+    display: flex;
+    gap: .5rem;
+    overflow-x: auto;
+    padding-bottom: .25rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .viveros-cat-chip {
+    background: #FFFFFF;
+    border: var(--line);
+    box-shadow: 2px 2px 0 #241D16;
+    padding: .4rem .85rem;
+    font-family: 'Space Mono', monospace;
+    font-size: .74rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .viveros-cat-chip.active {
+    background: var(--wholesale-dark);
+    color: #FFFFFF;
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 #241D16;
+  }
+
+  /* Grid de Productos Mayoristas */
+  .viveros-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  .viveros-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.4rem;
+    margin-top: 1.2rem;
+  }
+
+  .viveros-card {
+    background: #FFFFFF;
+    border: var(--line);
+    box-shadow: var(--shadow-hard);
+    border-radius: var(--radius-card);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .viveros-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hard-lg);
+  }
+
+  .viveros-card-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--sage-100);
+    overflow: hidden;
+    border-bottom: var(--line);
+  }
+
+  .viveros-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s ease;
+  }
+  .viveros-card:hover .viveros-card-media img {
+    transform: scale(1.04);
+  }
+
+  .viveros-card-tag {
+    position: absolute;
+    top: .6rem;
+    left: .6rem;
+    background: var(--wholesale-dark);
+    color: #10B981;
+    border: 1.5px solid #241D16;
+    font-family: 'Space Mono', monospace;
+    font-size: .66rem;
+    font-weight: 700;
+    padding: .2rem .5rem;
+    box-shadow: 2px 2px 0 #241D16;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+
+  .viveros-margin-pill {
+    position: absolute;
+    bottom: .6rem;
+    right: .6rem;
+    background: #DCFCE7;
+    color: #15803D;
+    border: 1px solid #86EFAC;
+    font-family: 'Space Mono', monospace;
+    font-size: .68rem;
+    font-weight: 700;
+    padding: .22rem .55rem;
+    border-radius: 999px;
+  }
+
+  .viveros-card-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .viveros-card-cat {
+    font-family: 'Space Mono', monospace;
+    font-size: .68rem;
+    text-transform: uppercase;
+    color: var(--ink-45);
+    letter-spacing: .06em;
+    margin-bottom: .25rem;
+  }
+
+  .viveros-card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    line-height: 1.25;
+    margin: 0 0 .2rem;
+    color: var(--wholesale-dark);
+  }
+
+  .viveros-card-latin {
+    font-size: .82rem;
+    font-style: italic;
+    color: var(--ink-70);
+    margin: 0 0 .8rem;
+  }
+
+  .viveros-price-box {
+    background: #F4FAF7;
+    border: 1.5px dashed #4B9E7B;
+    border-radius: 4px;
+    padding: .65rem .75rem;
+    margin-bottom: .9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .viveros-price-wholesale {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .viveros-price-label {
+    font-family: 'Space Mono', monospace;
+    font-size: .65rem;
+    text-transform: uppercase;
+    color: #0A5A3C;
+    font-weight: 700;
+  }
+
+  .viveros-price-amount {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #04281B;
+    line-height: 1.1;
+  }
+
+  .viveros-price-retail {
+    text-align: right;
+  }
+  .viveros-retail-label {
+    font-family: 'Space Mono', monospace;
+    font-size: .62rem;
+    color: var(--ink-45);
+    text-transform: uppercase;
+  }
+  .viveros-retail-amount {
+    font-family: 'Space Mono', monospace;
+    font-size: .88rem;
+    color: var(--ink-70);
+    text-decoration: line-through;
+  }
+
+  /* Selector de Cantidades Mayorista */
+  .viveros-card-actions {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+
+  .viveros-qty-control {
+    display: inline-flex;
+    align-items: center;
+    border: var(--line);
+    background: #FFFFFF;
+    box-shadow: 2px 2px 0 #241D16;
+  }
+
+  .viveros-qty-btn {
+    width: 32px;
+    height: 34px;
+    background: #F1F5F9;
+    border: none;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .viveros-qty-btn:hover {
+    background: #E2E8F0;
+  }
+
+  .viveros-qty-input {
+    width: 44px;
+    height: 34px;
+    border: none;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: .95rem;
+    outline: none;
+  }
+
+  .viveros-btn-add {
+    flex: 1;
+    background: var(--wholesale-dark);
+    color: #FFFFFF;
+    border: var(--line);
+    box-shadow: 2px 2px 0 #241D16;
+    padding: .5rem .75rem;
+    font-family: 'Space Mono', monospace;
+    font-size: .76rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    transition: all .15s ease;
+  }
+  .viveros-btn-add:hover {
+    background: #0A5A3C;
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 #241D16;
+  }
+
+  /* Barra Flotante Inferior de Pedido (Sticky Bar) */
+  .viveros-sticky-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    border-top: var(--line);
+    box-shadow: 0 -4px 15px rgba(0,0,0,.08);
+    padding: .75rem 1.25rem;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .viveros-sticky-left {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .viveros-sticky-stat {
+    display: flex;
+    flex-direction: column;
+  }
+  .viveros-sticky-label {
+    font-family: 'Space Mono', monospace;
+    font-size: .66rem;
+    text-transform: uppercase;
+    color: var(--ink-70);
+  }
+  .viveros-sticky-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--wholesale-dark);
+  }
+
+  .viveros-min-progress-wrap {
+    display: none;
+  }
+  @media(min-width: 640px) {
+    .viveros-min-progress-wrap {
+      display: block;
+      min-width: 170px;
+    }
+  }
+
+  .viveros-min-progress-text {
+    font-family: 'Space Mono', monospace;
+    font-size: .68rem;
+    margin-bottom: .2rem;
+    display: flex;
+    justify-content: space-between;
+  }
+  .viveros-min-progress-bar {
+    height: 8px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid #CBD5E1;
+  }
+  .viveros-min-progress-fill {
+    height: 100%;
+    background: #10B981;
+    width: 0%;
+    transition: width .3s ease;
+  }
+
+  .viveros-sticky-actions {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+
+  .viveros-btn-view-order {
+    background: #FFFFFF;
+    border: var(--line);
+    box-shadow: 2px 2px 0 #241D16;
+    padding: .65rem 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: .8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .viveros-btn-send-wa {
+    background: #25D366;
+    color: #FFFFFF;
+    border: var(--line);
+    box-shadow: 2px 2px 0 #241D16;
+    padding: .65rem 1.2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: .82rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    cursor: pointer;
+    transition: transform .15s ease;
+  }
+  .viveros-btn-send-wa:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Modal de Revisión de Pedido */
+  .viveros-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.6);
+    backdrop-filter: blur(2px);
+    z-index: 100;
+  }
+  .viveros-modal-overlay.open {
+    display: block;
+  }
+
+  .viveros-modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 92%;
+    max-width: 620px;
+    max-height: 88vh;
+    background: #FFFFFF;
+    border: var(--line);
+    box-shadow: var(--shadow-hard-lg);
+    z-index: 101;
+    flex-direction: column;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+  .viveros-modal.open {
+    display: flex;
+  }
+
+  .viveros-modal-head {
+    background: var(--wholesale-dark);
+    color: #FFFFFF;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .viveros-modal-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    margin: 0;
+  }
+  .viveros-modal-close {
+    background: none;
+    border: none;
+    color: #FFFFFF;
+    font-size: 1.3rem;
+    cursor: pointer;
+  }
+
+  .viveros-modal-body {
+    padding: 1.25rem;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .viveros-order-list {
+    margin-bottom: 1.25rem;
+  }
+  .viveros-order-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .65rem 0;
+    border-bottom: 1px dashed #E2E8F0;
+  }
+  .viveros-order-row-info {
+    flex: 1;
+  }
+  .viveros-order-row-name {
+    font-weight: 700;
+    font-size: .92rem;
+    color: var(--wholesale-dark);
+  }
+  .viveros-order-row-calc {
+    font-family: 'Space Mono', monospace;
+    font-size: .75rem;
+    color: var(--ink-70);
+  }
+  .viveros-order-row-price {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: .95rem;
+    color: var(--wholesale-dark);
+  }
+  .viveros-order-remove-btn {
+    background: none;
+    border: none;
+    color: #DC2626;
+    font-size: .85rem;
+    cursor: pointer;
+    padding: .2rem;
+  }
+
+  .viveros-form-field {
+    margin-bottom: .85rem;
+  }
+  .viveros-form-label {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: .72rem;
+    text-transform: uppercase;
+    margin-bottom: .3rem;
+    font-weight: 700;
+    color: var(--wholesale-dark);
+  }
+  .viveros-form-input {
+    width: 100%;
+    border: var(--line);
+    padding: .6rem .8rem;
+    font-family: inherit;
+    font-size: .88rem;
+    box-sizing: border-box;
+    border-radius: var(--radius-card);
+  }
+
+  .viveros-empty-state {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    color: var(--ink-70);
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR B2B -->
+<header class="viveros-topbar">
+  <div class="viveros-topbar-brand">
+    <img src="../logo.jpg" alt="Guategreen" class="viveros-topbar-logo">
+    <div>
+      <div style="display:flex;align-items:center;gap:.5rem">
+        <strong style="font-family:'Fraunces',serif;font-size:1.15rem;letter-spacing:.02em">Guategreen</strong>
+        <span class="viveros-badge-pill">Portal Viveros</span>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:.65rem;color:#A7F3D0">Precios Mayoristas Directos</div>
+    </div>
+  </div>
+  <a href="https://wa.me/50252554758?text=Hola%20Guategreen%2C%20soy%20de%20un%20vivero%20y%20tengo%20una%20consulta%20sobre%20el%20cat%C3%A1logo%20mayorista" target="_blank" class="viveros-wa-quick">
+    <span>💬</span> <span>WhatsApp Directo</span>
+  </a>
+</header>
+
+<!-- HERO B2B -->
+<section class="viveros-hero">
+  <div class="viveros-hero-inner">
+    <span class="viveros-eyebrow">🌱 Catálogo Especial para Viveros & Revendedores</span>
+    <h1 class="viveros-title">Plantas Exóticas por Mayor: <i>Margen y Calidad</i> para tu Negocio</h1>
+    <p class="viveros-desc">
+      Ponemos a tu disposición plantas exóticas de alta demanda, aclimatadas en sustrato <strong>Chunky Soil Premium</strong>, listas para exhibición y venta inmediata en tu vivero. Precios de volumen y pedidos directos en 1 clic.
+    </p>
+
+    <!-- Beneficios clave -->
+    <div class="viveros-benefits-grid">
+      <div class="viveros-benefit-card">
+        <div class="viveros-benefit-icon">📦</div>
+        <div>
+          <div class="viveros-benefit-title" id="heroMinOrderTitle">Pedido Mínimo Q500</div>
+          <p class="viveros-benefit-text">Puedes armar tu pedido combinando las variedades que prefieras.</p>
+        </div>
+      </div>
+      <div class="viveros-benefit-card">
+        <div class="viveros-benefit-icon">📈</div>
+        <div>
+          <div class="viveros-benefit-title">Márgenes Atractivos</div>
+          <p class="viveros-benefit-text">Obtén entre un 40% y 100% de margen respecto al precio sugerido.</p>
+        </div>
+      </div>
+      <div class="viveros-benefit-card">
+        <div class="viveros-benefit-icon">🚚</div>
+        <div>
+          <div class="viveros-benefit-title">Entregas en tu Sector</div>
+          <p class="viveros-benefit-text" id="heroDeliveryText">Rutas semanales de entrega directa a tu vivero o punto convenido.</p>
+        </div>
+      </div>
+      <div class="viveros-benefit-card">
+        <div class="viveros-benefit-icon">🌿</div>
+        <div>
+          <div class="viveros-benefit-title">100% Enraizadas</div>
+          <p class="viveros-benefit-text">Plantas saludables garantizadas, listas para reventa sin merma.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTROLES: BÚSQUEDA Y CATEGORÍAS -->
+<div class="viveros-controls">
+  <div class="viveros-search-wrap">
+    <span class="viveros-search-icon">🔍</span>
+    <input type="text" id="viverosSearchInput" class="viveros-search-input" placeholder="Buscar por nombre común o botánico...">
+  </div>
+  <div class="viveros-categories-scroll" id="viverosCatChips">
+    <button class="viveros-cat-chip active" data-cat="Todas">Todas</button>
+    <button class="viveros-cat-chip" data-cat="Monstera">Monstera</button>
+    <button class="viveros-cat-chip" data-cat="Philodendron">Philodendron</button>
+    <button class="viveros-cat-chip" data-cat="Caladium">Caladium</button>
+    <button class="viveros-cat-chip" data-cat="Alocasia">Alocasia</button>
+    <button class="viveros-cat-chip" data-cat="Otros">Otros</button>
+  </div>
+</div>
+
+<!-- GRID DE PRODUCTOS -->
+<main class="viveros-container">
+  <div id="viverosProductGrid" class="viveros-grid">
+    <div style="grid-column:1/-1;text-align:center;padding:3rem;">
+      <span class="mono" style="font-size:.9rem;color:var(--ink-70)">Cargando catálogo mayorista...</span>
+    </div>
+  </div>
+</main>
+
+<!-- BARRA FLOTANTE DE PEDIDO (STICKY FOOTER) -->
+<div class="viveros-sticky-bar" id="viverosStickyBar">
+  <div class="viveros-sticky-left">
+    <div class="viveros-sticky-stat">
+      <span class="viveros-sticky-label">Plantas seleccionadas</span>
+      <span class="viveros-sticky-val" id="barTotalQty">0 uds</span>
+    </div>
+    <div class="viveros-sticky-stat">
+      <span class="viveros-sticky-label">Subtotal estimado</span>
+      <span class="viveros-sticky-val" style="color:#0A5A3C" id="barTotalAmount">Q 0.00</span>
+    </div>
+    <div class="viveros-min-progress-wrap">
+      <div class="viveros-min-progress-text">
+        <span id="barProgressStatus">Mínimo: Q500</span>
+        <span id="barProgressPercent">0%</span>
+      </div>
+      <div class="viveros-min-progress-bar">
+        <div class="viveros-min-progress-fill" id="barProgressFill"></div>
+      </div>
+    </div>
+  </div>
+  <div class="viveros-sticky-actions">
+    <button type="button" class="viveros-btn-view-order" id="btnOpenOrderModal">
+      📋 Ver Detalle (<span id="btnOrderBadge">0</span>)
+    </button>
+    <button type="button" class="viveros-btn-send-wa" id="btnQuickSendWA">
+      <span>📲</span> <span>Enviar Pedido por WhatsApp</span>
+    </button>
+  </div>
+</div>
+
+<!-- MODAL REVISIÓN DE PEDIDO -->
+<div class="viveros-modal-overlay" id="viverosModalOverlay"></div>
+<div class="viveros-modal" id="viverosOrderModal" role="dialog" aria-modal="true" aria-label="Revisión de Pedido Mayorista">
+  <div class="viveros-modal-head">
+    <h2 class="viveros-modal-title">Revisión de Pedido Mayorista</h2>
+    <button class="viveros-modal-close" id="btnCloseOrderModal" aria-label="Cerrar modal">✕</button>
+  </div>
+  <div class="viveros-modal-body">
+    <div id="viverosOrderItemsList" class="viveros-order-list">
+      <!-- Elementos generados dinámicamente -->
+    </div>
+
+    <div style="background:#F8FAF8;border:1.5px solid #E2E8F0;padding:1rem;margin-bottom:1.2rem;border-radius:4px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:.4rem;font-family:'Space Mono',monospace;font-size:.85rem;">
+        <span>Total de unidades:</span>
+        <strong id="modalSummaryUnits">0 unidades</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:1.15rem;font-weight:700;color:var(--wholesale-dark);">
+        <span>Total Mayorista:</span>
+        <span id="modalSummaryTotal">Q 0.00</span>
+      </div>
+      <div id="modalMinAlert" style="margin-top:.6rem;font-size:.78rem;font-family:'Space Mono',monospace;color:#B45309;display:none;">
+        ⚠️ Recuerda que el pedido mínimo recomendado es de Q500 para entrega en vivero.
+      </div>
+    </div>
+
+    <!-- Formulario de Identificación del Vivero -->
+    <form id="viverosOrderForm">
+      <div class="viveros-form-field">
+        <label class="viveros-form-label" for="orderViveroName">Nombre de tu Vivero o Negocio *</label>
+        <input type="text" id="orderViveroName" class="viveros-form-input" placeholder="Ej. Vivero La Floresta" required>
+      </div>
+      <div class="viveros-form-field">
+        <label class="viveros-form-label" for="orderContactPerson">Nombre del Encargado / Contacto *</label>
+        <input type="text" id="orderContactPerson" class="viveros-form-input" placeholder="Ej. Juan Pérez" required>
+      </div>
+      <div class="viveros-form-field">
+        <label class="viveros-form-label" for="orderLocation">Ubicación / Sector del Vivero *</label>
+        <input type="text" id="orderLocation" class="viveros-form-input" placeholder="Ej. Carretera a El Salvador, Km 14" required>
+      </div>
+      <div class="viveros-form-field">
+        <label class="viveros-form-label" for="orderNotes">Notas adicionales o fecha preferida de entrega</label>
+        <textarea id="orderNotes" class="viveros-form-input" rows="2" placeholder="Ej. Entregar en la mañana / avisar antes de llegar..."></textarea>
+      </div>
+
+      <button type="submit" class="viveros-btn-send-wa" style="width:100%;justify-content:center;padding:.85rem;font-size:.92rem;margin-top:.5rem;">
+        <span>📲</span> <span>Confirmar y Enviar a WhatsApp</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- SCRIPTS: Datos de productos y lógica de pedidos B2B -->
+<script src="../products-data.js?v=73.0"></script>
+<script>
+(function() {
+  const SUPABASE_URL = 'https://jdtahguwisfekeifrond.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpkdGFoZ3V3aXNmZWtlaWZyb25kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc5MzkyNzUsImV4cCI6MjEwMzUxNTI3NX0.Ev48abAqnjkVVH8ZG4uUvhIDyefEoOF3gBQYgP8VwG4';
+  const VIVEROS_STORAGE_KEY = 'guategreen_viveros_config_v1';
+  const ORDER_STORAGE_KEY = 'guategreen_viveros_cart_v1';
+
+  let supabaseClient = null;
+  if (typeof supabase !== 'undefined' && supabase.createClient) {
+    try {
+      supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    } catch(e) {
+      console.warn('Supabase init fallback:', e);
+    }
+  }
+
+  // Estado en memoria
+  let viverosConfig = {
+    minOrderTotal: 500,
+    defaultDiscountPercent: 40,
+    deliveryNote: 'Rutas semanales de entrega directa a tu vivero o punto convenido.',
+    whatsappNumber: '50252554758',
+    products: {}
+  };
+
+  let productsList = [];
+  let cart = {}; // { [productId]: quantity }
+  let activeCategory = 'Todas';
+  let searchTerm = '';
+
+  // Cargar configuración guardada
+  function loadLocalViverosConfig() {
+    try {
+      const saved = localStorage.getItem(VIVEROS_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        viverosConfig = { ...viverosConfig, ...parsed, products: { ...viverosConfig.products, ...(parsed.products || {}) } };
+      }
+    } catch(e){}
+  }
+
+  // Cargar carrito de viveros guardado
+  function loadCart() {
+    try {
+      const saved = localStorage.getItem(ORDER_STORAGE_KEY);
+      if (saved) cart = JSON.parse(saved);
+    } catch(e){}
+  }
+
+  function saveCart() {
+    try {
+      localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(cart));
+    } catch(e){}
+    updateStickyBar();
+  }
+
+  // Obtener precio mayorista para un producto
+  function getProductWholesaleInfo(p) {
+    const pId = String(p.id);
+    const custom = viverosConfig.products && viverosConfig.products[pId];
+    const retailPrice = Number(p.price) || 0;
+
+    let wholesalePrice;
+    let minQty = 1;
+    let isEnabled = true;
+
+    if (custom) {
+      if (custom.enabled === false) isEnabled = false;
+      if (custom.wholesalePrice && Number(custom.wholesalePrice) > 0) {
+        wholesalePrice = Number(custom.wholesalePrice);
+      }
+      if (custom.minQty && Number(custom.minQty) > 0) {
+        minQty = Number(custom.minQty);
+      }
+    }
+
+    if (!wholesalePrice) {
+      // Descuento predeterminado de mayoreo (40%)
+      const discount = (viverosConfig.defaultDiscountPercent || 40) / 100;
+      wholesalePrice = Math.round(retailPrice * (1 - discount));
+      if (wholesalePrice < 1) wholesalePrice = retailPrice;
+    }
+
+    const profit = Math.max(0, retailPrice - wholesalePrice);
+    const marginPercent = wholesalePrice > 0 ? Math.round((profit / wholesalePrice) * 100) : 0;
+
+    return {
+      wholesalePrice,
+      retailPrice,
+      profit,
+      marginPercent,
+      minQty,
+      isEnabled
+    };
+  }
+
+  // Sincronizar catálogo desde Supabase
+  async function fetchLiveCatalog() {
+    let prods = [];
+    if (window.GUATEGREEN_PRODUCTS && Array.isArray(window.GUATEGREEN_PRODUCTS)) {
+      prods = [...window.GUATEGREEN_PRODUCTS];
+    }
+
+    if (supabaseClient) {
+      try {
+        // Cargar productos
+        const { data: dbProds, error: pErr } = await supabaseClient
+          .from('gg_products')
+          .select('*')
+          .eq('deleted', false)
+          .order('order_num', { ascending: true });
+
+        if (!pErr && Array.isArray(dbProds) && dbProds.length > 0) {
+          prods = dbProds.map(r => ({
+            id: r.id,
+            name: r.name,
+            latin: r.latin,
+            cat: r.cat,
+            price: r.price,
+            stock: r.stock,
+            images: r.images || []
+          }));
+        }
+
+        // Cargar config viveros desde gg_hero
+        const { data: vRow, error: vErr } = await supabaseClient
+          .from('gg_hero')
+          .select('data')
+          .eq('id', 'viveros')
+          .maybeSingle();
+
+        if (!vErr && vRow && vRow.data) {
+          viverosConfig = { ...viverosConfig, ...vRow.data, products: { ...viverosConfig.products, ...(vRow.data.products || {}) } };
+          localStorage.setItem(VIVEROS_STORAGE_KEY, JSON.stringify(viverosConfig));
+        }
+      } catch(e) {
+        console.warn('Error fetching live data:', e);
+      }
+    }
+
+    productsList = prods;
+    applyConfigTexts();
+    renderProducts();
+    updateStickyBar();
+  }
+
+  function applyConfigTexts() {
+    const minTitle = document.getElementById('heroMinOrderTitle');
+    if (minTitle) minTitle.textContent = `Pedido Mínimo Q${viverosConfig.minOrderTotal || 500}`;
+    const delText = document.getElementById('heroDeliveryText');
+    if (delText && viverosConfig.deliveryNote) delText.textContent = viverosConfig.deliveryNote;
+  }
+
+  // Renderizar tarjetas de productos
+  function renderProducts() {
+    const grid = document.getElementById('viverosProductGrid');
+    if (!grid) return;
+
+    let filtered = productsList.filter(p => {
+      const info = getProductWholesaleInfo(p);
+      if (!info.isEnabled) return false;
+
+      if (activeCategory !== 'Todas') {
+        const cat = (p.cat || '').toLowerCase();
+        if (!cat.includes(activeCategory.toLowerCase())) return false;
+      }
+
+      if (searchTerm) {
+        const term = searchTerm.toLowerCase();
+        const matchName = (p.name || '').toLowerCase().includes(term);
+        const matchLatin = (p.latin || '').toLowerCase().includes(term);
+        if (!matchName && !matchLatin) return false;
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div style="grid-column:1/-1;text-align:center;padding:3rem 1.5rem;background:#FFFFFF;border:var(--line);">
+          <div style="font-size:2rem;margin-bottom:.5rem;">🌿</div>
+          <h3 class="serif" style="margin:0 0 .5rem;">No se encontraron plantas en esta categoría</h3>
+          <p style="font-size:.88rem;color:var(--ink-70);margin:0;">Prueba seleccionando "Todas" o buscando con otro nombre.</p>
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(p => {
+      const info = getProductWholesaleInfo(p);
+      const pId = String(p.id);
+      const curQty = cart[pId] || 0;
+
+      // Obtener imagen
+      let imgSrc = '../banner-1.jpg';
+      if (p.images && p.images.length > 0) {
+        const first = p.images[0];
+        const raw = typeof first === 'string' ? first : (first && first.src ? first.src : '');
+        if (raw) {
+          imgSrc = raw.startsWith('http') || raw.startsWith('data:') ? raw : ('../' + raw.replace(/^\.\//, ''));
+        }
+      }
+
+      return `
+        <div class="viveros-card" data-id="${pId}">
+          <div class="viveros-card-media">
+            <img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.src='../favicon.jpg'">
+            <span class="viveros-card-tag">Mayorista</span>
+            <span class="viveros-margin-pill">Margen +${info.marginPercent}%</span>
+          </div>
+          <div class="viveros-card-body">
+            <span class="viveros-card-cat">${p.cat || 'Planta Exótica'}</span>
+            <h3 class="viveros-card-title">${p.name}</h3>
+            <div class="viveros-card-latin">${p.latin || ''}</div>
+
+            <div class="viveros-price-box">
+              <div class="viveros-price-wholesale">
+                <span class="viveros-price-label">Precio Vivero</span>
+                <span class="viveros-price-amount">Q ${info.wholesalePrice.toLocaleString()}</span>
+              </div>
+              <div class="viveros-price-retail">
+                <span class="viveros-retail-label">Público Sugerido</span>
+                <span class="viveros-retail-amount">Q ${info.retailPrice.toLocaleString()}</span>
+                <div style="font-size:.7rem;color:#15803D;font-weight:700;">Ganas Q${info.profit.toLocaleString()}</div>
+              </div>
+            </div>
+
+            <div class="viveros-card-actions">
+              <div class="viveros-qty-control">
+                <button type="button" class="viveros-qty-btn" onclick="window.viverosAdjustQty('${pId}', -1)">-</button>
+                <input type="number" class="viveros-qty-input" id="qtyInput_${pId}" value="${curQty}" min="0" onchange="window.viverosSetQty('${pId}', this.value)">
+                <button type="button" class="viveros-qty-btn" onclick="window.viverosAdjustQty('${pId}', 1)">+</button>
+              </div>
+              <button type="button" class="viveros-btn-add" onclick="window.viverosAdjustQty('${pId}', 1)">
+                <span>${curQty > 0 ? '✓ Agregado (' + curQty + ')' : '+ Añadir'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Métodos globales de cantidad
+  window.viverosAdjustQty = function(id, delta) {
+    const current = Number(cart[id] || 0);
+    const next = Math.max(0, current + delta);
+    if (next === 0) {
+      delete cart[id];
+    } else {
+      cart[id] = next;
+    }
+    const input = document.getElementById(`qtyInput_${id}`);
+    if (input) input.value = next;
+    saveCart();
+    renderProducts();
+  };
+
+  window.viverosSetQty = function(id, val) {
+    const num = Math.max(0, parseInt(val, 10) || 0);
+    if (num === 0) {
+      delete cart[id];
+    } else {
+      cart[id] = num;
+    }
+    saveCart();
+    renderProducts();
+  };
+
+  // Actualizar barra flotante inferior
+  function updateStickyBar() {
+    let totalUnits = 0;
+    let totalQ = 0;
+
+    Object.keys(cart).forEach(id => {
+      const qty = cart[id];
+      const p = productsList.find(item => String(item.id) === String(id));
+      if (p && qty > 0) {
+        const info = getProductWholesaleInfo(p);
+        totalUnits += qty;
+        totalQ += (info.wholesalePrice * qty);
+      }
+    });
+
+    const barTotalQty = document.getElementById('barTotalQty');
+    const barTotalAmount = document.getElementById('barTotalAmount');
+    const btnOrderBadge = document.getElementById('btnOrderBadge');
+    const minTarget = Number(viverosConfig.minOrderTotal) || 500;
+
+    if (barTotalQty) barTotalQty.textContent = `${totalUnits} uds`;
+    if (barTotalAmount) barTotalAmount.textContent = `Q ${totalQ.toLocaleString()}`;
+    if (btnOrderBadge) btnOrderBadge.textContent = totalUnits;
+
+    // Barra de progreso de pedido mínimo
+    const progressFill = document.getElementById('barProgressFill');
+    const progressStatus = document.getElementById('barProgressStatus');
+    const progressPercent = document.getElementById('barProgressPercent');
+
+    const pct = Math.min(100, Math.round((totalQ / minTarget) * 100));
+    if (progressFill) progressFill.style.width = `${pct}%`;
+    if (progressPercent) progressPercent.textContent = `${pct}%`;
+
+    if (progressStatus) {
+      if (totalQ >= minTarget) {
+        progressStatus.innerHTML = '<span style="color:#10B981;font-weight:700;">✓ ¡Mínimo alcanzado!</span>';
+      } else {
+        const remaining = minTarget - totalQ;
+        progressStatus.textContent = `Faltan Q${remaining.toLocaleString()} para el mínimo`;
+      }
+    }
+  }
+
+  // Renderizar modal de pedido
+  function openOrderModal() {
+    const modal = document.getElementById('viverosOrderModal');
+    const overlay = document.getElementById('viverosModalOverlay');
+    const list = document.getElementById('viverosOrderItemsList');
+    if (!modal || !list) return;
+
+    const ids = Object.keys(cart).filter(id => cart[id] > 0);
+    if (ids.length === 0) {
+      list.innerHTML = `
+        <div class="viveros-empty-state">
+          <div style="font-size:2.2rem;margin-bottom:.5rem;">🛒</div>
+          <h4 class="serif" style="margin:0 0 .4rem;">Tu pedido está vacío</h4>
+          <p style="font-size:.85rem;margin:0;">Selecciona las plantas que necesitas en el catálogo antes de enviar.</p>
+        </div>
+      `;
+    } else {
+      let totalQ = 0;
+      let totalUnits = 0;
+
+      list.innerHTML = ids.map(id => {
+        const qty = cart[id];
+        const p = productsList.find(item => String(item.id) === String(id));
+        if (!p) return '';
+        const info = getProductWholesaleInfo(p);
+        const subtotal = info.wholesalePrice * qty;
+        totalQ += subtotal;
+        totalUnits += qty;
+
+        return `
+          <div class="viveros-order-row">
+            <div class="viveros-order-row-info">
+              <div class="viveros-order-row-name">${p.name}</div>
+              <div class="viveros-order-row-calc">${qty} unidades × Q${info.wholesalePrice.toLocaleString()}</div>
+            </div>
+            <div class="viveros-order-row-price">Q ${subtotal.toLocaleString()}</div>
+            <button type="button" class="viveros-order-remove-btn" onclick="window.viverosAdjustQty('${id}', -${qty})" title="Eliminar">✕</button>
+          </div>
+        `;
+      }).join('');
+
+      const summaryUnits = document.getElementById('modalSummaryUnits');
+      const summaryTotal = document.getElementById('modalSummaryTotal');
+      const minAlert = document.getElementById('modalMinAlert');
+
+      if (summaryUnits) summaryUnits.textContent = `${totalUnits} unidades`;
+      if (summaryTotal) summaryTotal.textContent = `Q ${totalQ.toLocaleString()}`;
+
+      const minTarget = Number(viverosConfig.minOrderTotal) || 500;
+      if (minAlert) {
+        minAlert.style.display = totalQ < minTarget ? 'block' : 'none';
+      }
+    }
+
+    modal.classList.add('open');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeOrderModal() {
+    const modal = document.getElementById('viverosOrderModal');
+    const overlay = document.getElementById('viverosModalOverlay');
+    if (modal) modal.classList.remove('open');
+    if (overlay) overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Enviar a WhatsApp
+  function handleSendWhatsApp(e) {
+    if (e) e.preventDefault();
+
+    const ids = Object.keys(cart).filter(id => cart[id] > 0);
+    if (ids.length === 0) {
+      alert('Por favor agrega al menos una planta a tu pedido antes de enviar.');
+      return;
+    }
+
+    const viveroName = document.getElementById('orderViveroName')?.value.trim() || 'Vivero Aliado';
+    const contactPerson = document.getElementById('orderContactPerson')?.value.trim() || 'Encargado';
+    const location = document.getElementById('orderLocation')?.value.trim() || 'Guatemala';
+    const notes = document.getElementById('orderNotes')?.value.trim() || '';
+
+    let totalQ = 0;
+    let itemsText = '';
+
+    ids.forEach(id => {
+      const qty = cart[id];
+      const p = productsList.find(item => String(item.id) === String(id));
+      if (p) {
+        const info = getProductWholesaleInfo(p);
+        const subtotal = info.wholesalePrice * qty;
+        totalQ += subtotal;
+        itemsText += `• ${qty}x ${p.name} — Q${subtotal.toLocaleString()} (Q${info.wholesalePrice} c/u)\n`;
+      }
+    });
+
+    const waNum = viverosConfig.whatsappNumber || '50252554758';
+    const message = 
+`🌿 *NUEVO PEDIDO MAYORISTA - GUATEGREEN*
+---------------------------------------
+🏛️ *Vivero / Negocio:* ${viveroName}
+👤 *Contacto:* ${contactPerson}
+📍 *Ubicación:* ${location}
+${notes ? `📝 *Notas:* ${notes}\n` : ''}---------------------------------------
+📦 *DETALLE DE PLANTAS:*
+${itemsText}---------------------------------------
+💰 *TOTAL ESTIMADO MAYOREO:* Q${totalQ.toLocaleString()}
+
+_Enviado desde el Catálogo Exclusivo para Viveros Guategreen._`;
+
+    const encoded = encodeURIComponent(message);
+    window.open(`https://wa.me/${waNum}?text=${encoded}`, '_blank');
+  }
+
+  // Inicializar eventos
+  function initEvents() {
+    // Categorías
+    const catChips = document.querySelectorAll('.viveros-cat-chip');
+    catChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        catChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeCategory = chip.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    // Búsqueda en vivo
+    const searchInput = document.getElementById('viverosSearchInput');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchTerm = e.target.value.trim();
+        renderProducts();
+      });
+    }
+
+    // Modal
+    document.getElementById('btnOpenOrderModal')?.addEventListener('click', openOrderModal);
+    document.getElementById('btnQuickSendWA')?.addEventListener('click', openOrderModal);
+    document.getElementById('btnCloseOrderModal')?.addEventListener('click', closeOrderModal);
+    document.getElementById('viverosModalOverlay')?.addEventListener('click', closeOrderModal);
+
+    // Formulario de envío
+    document.getElementById('viverosOrderForm')?.addEventListener('submit', handleSendWhatsApp);
+  }
+
+  // Arranque
+  loadLocalViverosConfig();
+  loadCart();
+  initEvents();
+  fetchLiveCatalog();
+})();
+</script>
+
+</body>
+</html>
