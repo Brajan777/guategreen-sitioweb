@@ -2520,6 +2520,36 @@ a:focus-visible,button:focus-visible{
     width:100%;
     min-width:0 !important;
   }
+  .admin-viveros-table{
+    display:table !important;
+    min-width:880px !important;
+  }
+  .admin-viveros-table thead{
+    display:table-header-group !important;
+  }
+  .admin-viveros-table tbody{
+    display:table-row-group !important;
+  }
+  .admin-viveros-table tr{
+    display:table-row !important;
+    background:transparent !important;
+    border:none !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    padding:0 !important;
+  }
+  .admin-viveros-table td{
+    display:table-cell !important;
+    padding:.65rem .5rem !important;
+    border-bottom:1px solid #E2E8F0 !important;
+    vertical-align:middle !important;
+  }
+  .admin-viveros-table td:nth-child(1){
+    background:transparent !important;
+    border:none !important;
+    border-radius:0 !important;
+    padding:.65rem .5rem !important;
+  }
   .admin-table thead{
     display:none;
   }

@@ -3124,22 +3124,66 @@ const DEFAULT_VIVEROS_CONFIG = {
   defaultDiscountPercent: 40,
   deliveryNote: 'Rutas semanales de entrega directa a tu vivero o punto convenido.',
   whatsappNumber: DEFAULT_WHATSAPP,
-  products: {}
+  products: []
 };
 let cloudViveros = null;
+let currentViverosPhotoSources = [null, null, null];
 
 function getViverosConfig() {
+  let cfg = DEFAULT_VIVEROS_CONFIG;
   if (cloudViveros && typeof cloudViveros === 'object') {
-    return { ...DEFAULT_VIVEROS_CONFIG, ...cloudViveros, products: { ...DEFAULT_VIVEROS_CONFIG.products, ...(cloudViveros.products || {}) } };
+    cfg = { ...DEFAULT_VIVEROS_CONFIG, ...cloudViveros };
+  } else {
+    try {
+      const saved = localStorage.getItem(VIVEROS_STORAGE_KEY);
+      if (saved) {
+        cfg = { ...DEFAULT_VIVEROS_CONFIG, ...JSON.parse(saved) };
+      }
+    } catch (e) {}
   }
-  try {
-    const saved = localStorage.getItem(VIVEROS_STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      return { ...DEFAULT_VIVEROS_CONFIG, ...parsed, products: { ...DEFAULT_VIVEROS_CONFIG.products, ...(parsed.products || {}) } };
-    }
-  } catch (e) {}
-  return DEFAULT_VIVEROS_CONFIG;
+
+  // Asegurar que products sea un Array independiente de productos para Viveros
+  if (!Array.isArray(cfg.products) || cfg.products.length === 0) {
+    const defaultDiscount = (Number(cfg.defaultDiscountPercent) || 40) / 100;
+    const legacyMap = (cfg.products && typeof cfg.products === 'object' && !Array.isArray(cfg.products)) ? cfg.products : {};
+    const baseProds = getProducts();
+
+    cfg.products = baseProds.map((p, idx) => {
+      const pId = String(p.id);
+      const custom = legacyMap[pId];
+      const retailPrice = Number(p.price) || 0;
+      let wholesalePrice = Math.round(retailPrice * (1 - defaultDiscount));
+      let minQty = 1;
+      let enabled = true;
+
+      if (custom) {
+        if (custom.enabled === false) enabled = false;
+        if (custom.wholesalePrice && Number(custom.wholesalePrice) > 0) wholesalePrice = Number(custom.wholesalePrice);
+        if (custom.minQty && Number(custom.minQty) > 0) minQty = Number(custom.minQty);
+      }
+
+      return {
+        id: 'vp_' + p.id,
+        name: p.name,
+        latin: p.latin || '',
+        cat: p.cat || 'Monstera',
+        wholesalePrice: wholesalePrice,
+        retailPrice: retailPrice,
+        minQty: minQty,
+        stock: p.stock || 'Disponible',
+        order: idx + 1,
+        description: p.description || '',
+        images: p.images ? JSON.parse(JSON.stringify(p.images)) : [],
+        enabled: enabled
+      };
+    });
+
+    try {
+      localStorage.setItem(VIVEROS_STORAGE_KEY, JSON.stringify(cfg));
+    } catch(e) {}
+  }
+
+  return cfg;
 }
 
 function saveViverosConfig(data) {
@@ -3186,93 +3230,400 @@ function renderAdminViverosTable() {
   if (!tbody) return;
 
   const cfg = getViverosConfig();
-  const defaultDiscount = (Number(cfg.defaultDiscountPercent) || 40) / 100;
   const filterVal = (document.getElementById('adminViverosFilterInput')?.value || '').toLowerCase().trim();
+  const catVal = document.getElementById('adminViverosCatSelect')?.value || 'Todas';
 
-  let prods = getProducts();
-  if (filterVal) {
-    prods = prods.filter(p => (p.name || '').toLowerCase().includes(filterVal) || (p.latin || '').toLowerCase().includes(filterVal) || (p.cat || '').toLowerCase().includes(filterVal));
+  let prods = Array.isArray(cfg.products) ? [...cfg.products] : [];
+  prods.sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
+
+  if (catVal !== 'Todas') {
+    prods = prods.filter(p => (p.cat || '').toLowerCase().includes(catVal.toLowerCase()));
   }
 
+  if (filterVal) {
+    prods = prods.filter(p => 
+      (p.name || '').toLowerCase().includes(filterVal) || 
+      (p.latin || '').toLowerCase().includes(filterVal) || 
+      (p.cat || '').toLowerCase().includes(filterVal) ||
+      (p.description || '').toLowerCase().includes(filterVal)
+    );
+  }
+
+  const countBadge = document.getElementById('viverosCountBadge');
+  if (countBadge) countBadge.textContent = `Total: ${prods.length} plantas`;
+
   if (prods.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:2rem;color:#64748B">No se encontraron productos para el catálogo de viveros.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:2.5rem 1rem;color:#64748B"><div style="font-size:1.8rem;margin-bottom:.4rem;">🌿</div><strong>No se encontraron plantas en el catálogo de viveros.</strong><br><span style="font-size:.82rem;">Haz clic en <strong>"+ Añadir Planta para Viveros"</strong> o <strong>"Clonar del Catálogo Público"</strong> para agregar ejemplares.</span></td></tr>';
     return;
   }
 
-  tbody.innerHTML = prods.map(p => {
+  tbody.innerHTML = prods.map((p, idx) => {
     const pId = String(p.id);
-    const custom = cfg.products && cfg.products[pId];
-    const retailPrice = Number(p.price) || 0;
-
-    let isEnabled = true;
-    let wholesalePrice = Math.round(retailPrice * (1 - defaultDiscount));
-    let minQty = 1;
-
-    if (custom) {
-      if (custom.enabled === false) isEnabled = false;
-      if (custom.wholesalePrice && Number(custom.wholesalePrice) > 0) wholesalePrice = Number(custom.wholesalePrice);
-      if (custom.minQty && Number(custom.minQty) > 0) minQty = Number(custom.minQty);
-    }
-
+    const retailPrice = Number(p.retailPrice) || 0;
+    const wholesalePrice = Number(p.wholesalePrice) || Math.round(retailPrice * 0.6);
+    const minQty = Number(p.minQty) || 1;
+    const isEnabled = p.enabled !== false;
     const profit = Math.max(0, retailPrice - wholesalePrice);
     const marginPct = wholesalePrice > 0 ? Math.round((profit / wholesalePrice) * 100) : 0;
+    const orderNum = p.order !== undefined ? p.order : (idx + 1);
 
     const im = p.images ? p.images[0] : null;
     const imgSrc = typeof im === 'string' ? im : (im && im.src ? im.src : null);
     const thumbHtml = imgSrc
-      ? `<img src="${imgSrc}" style="width:36px;height:36px;border-radius:6px;object-fit:cover;border:1px solid #CBD5E1;">`
-      : `<div style="width:36px;height:36px;border-radius:6px;background:var(--sage-100);display:flex;align-items:center;justify-content:center;font-size:1.1rem;">🌿</div>`;
+      ? `<img src="${imgSrc}" style="width:42px;height:42px;border-radius:8px;object-fit:cover;border:1px solid #CBD5E1;flex-shrink:0;">`
+      : `<div style="width:42px;height:42px;border-radius:8px;background:#EFF5E1;display:flex;align-items:center;justify-content:center;font-size:1.2rem;border:1px solid #CBD5E1;flex-shrink:0;">🌱</div>`;
 
     return `
-      <tr data-prod-id="${pId}">
+      <tr data-viveros-id="${pId}">
         <td style="text-align:center;">
-          <input type="checkbox" class="viveros-row-enabled" data-id="${pId}" ${isEnabled ? 'checked' : ''} style="width:18px;height:18px;cursor:pointer;">
+          <input type="number" class="admin-input viveros-order-input" data-id="${pId}" value="${orderNum}" min="1" max="999" style="width:50px;padding:.3rem .35rem;text-align:center;font-family:'Space Mono',monospace;font-size:.8rem;">
+        </td>
+        <td style="text-align:center;">
+          <input type="checkbox" class="viveros-row-enabled" data-id="${pId}" ${isEnabled ? 'checked' : ''} style="width:18px;height:18px;cursor:pointer;" title="Activar/Desactivar en catálogo de viveros">
         </td>
         <td>
-          <div style="display:flex;align-items:center;gap:.6rem;">
+          <div style="display:flex;align-items:center;gap:.7rem;">
             ${thumbHtml}
-            <div>
-              <strong style="color:var(--wholesale-dark, #04281B);">${p.name}</strong>
-              <div style="font-size:.76rem;color:var(--ink-70);font-style:italic;">${p.latin || ''}</div>
+            <div style="min-width:0;">
+              <strong style="color:var(--wholesale-dark, #04281B);font-size:.9rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;" title="${p.name}">${p.name}</strong>
+              <div style="font-size:.76rem;color:#64748B;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;">${p.latin || ''}</div>
+              ${p.description ? `<div style="font-size:.72rem;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;" title="${p.description}">📝 ${p.description}</div>` : ''}
             </div>
           </div>
         </td>
-        <td><span class="mono" style="font-size:.75rem;">${p.cat || 'Planta'}</span></td>
-        <td><strong class="mono" style="font-size:.88rem;">Q ${retailPrice.toLocaleString()}</strong></td>
+        <td>
+          <span class="mono" style="font-size:.75rem;background:#F1F5F9;padding:.2rem .45rem;border-radius:4px;color:#334155;white-space:nowrap;">
+            ${p.cat || 'Monstera'}
+          </span>
+        </td>
         <td>
           <div style="display:flex;align-items:center;gap:.3rem;">
             <span class="mono" style="font-size:.82rem;font-weight:700;">Q</span>
-            <input type="number" class="admin-input viveros-wholesale-input" data-id="${pId}" data-retail="${retailPrice}" value="${wholesalePrice}" min="1" step="5" style="width:85px;padding:.35rem .5rem;font-family:'Space Mono',monospace;font-size:.85rem;font-weight:700;">
+            <input type="number" class="admin-input viveros-wholesale-input" data-id="${pId}" value="${wholesalePrice}" min="1" step="5" style="width:85px;padding:.35rem .45rem;font-family:'Space Mono',monospace;font-size:.85rem;font-weight:700;color:#0A5A3C;">
+          </div>
+        </td>
+        <td>
+          <div style="display:flex;align-items:center;gap:.3rem;">
+            <span class="mono" style="font-size:.82rem;font-weight:700;">Q</span>
+            <input type="number" class="admin-input viveros-retail-input" data-id="${pId}" value="${retailPrice}" min="1" step="5" style="width:85px;padding:.35rem .45rem;font-family:'Space Mono',monospace;font-size:.85rem;">
           </div>
         </td>
         <td style="text-align:center;">
-          <span class="admin-status-pill viveros-margin-badge" id="viverosMargin_${pId}" style="background:#DCFCE7;color:#15803D;font-size:.75rem;">
-            +${marginPct}% (Gana Q${profit})
+          <span class="admin-status-pill viveros-margin-badge" id="viverosMargin_${pId}" style="background:${marginPct > 0 ? '#DCFCE7' : '#FEE2E2'};color:${marginPct > 0 ? '#15803D' : '#991B1B'};font-size:.74rem;white-space:nowrap;">
+            +${marginPct}% (Q${profit})
           </span>
         </td>
         <td style="text-align:center;">
-          <input type="number" class="admin-input viveros-minqty-input" data-id="${pId}" value="${minQty}" min="1" max="100" style="width:60px;padding:.35rem .4rem;text-align:center;font-family:'Space Mono',monospace;font-size:.82rem;">
+          <input type="number" class="admin-input viveros-minqty-input" data-id="${pId}" value="${minQty}" min="1" max="100" style="width:55px;padding:.35rem .3rem;text-align:center;font-family:'Space Mono',monospace;font-size:.82rem;">
+        </td>
+        <td>
+          <input type="text" class="admin-input viveros-stock-input" data-id="${pId}" value="${p.stock || 'Disponible'}" style="width:115px;padding:.35rem .45rem;font-size:.78rem;">
+        </td>
+        <td style="text-align:right;white-space:nowrap;">
+          <button type="button" class="btn btn-sm viveros-edit-btn" data-id="${pId}" title="Modificar Foto e Información Completa" style="background:#EFF5E1;color:#15803D;border:1px solid #86EFAC;padding:.35rem .55rem;font-size:.78rem;font-weight:700;cursor:pointer;border-radius:6px;">
+            ✏️ Foto & Info
+          </button>
+          <button type="button" class="btn btn-sm viveros-delete-btn" data-id="${pId}" title="Eliminar de Viveros" style="background:#FEE2E2;color:#991B1B;border:1px solid #FECACA;padding:.35rem .5rem;font-size:.78rem;cursor:pointer;border-radius:6px;margin-left:.25rem;">
+            🗑️
+          </button>
         </td>
       </tr>
     `;
   }).join('');
 
-  // Eventos reactivos en los inputs de precio mayorista
-  document.querySelectorAll('.viveros-wholesale-input').forEach(input => {
+  // Eventos reactivos en los inputs de precios
+  tbody.querySelectorAll('.viveros-wholesale-input, .viveros-retail-input').forEach(input => {
     input.addEventListener('input', (e) => {
       const pId = e.target.dataset.id;
-      const retail = Number(e.target.dataset.retail) || 0;
-      const wsPrice = Number(e.target.value) || 0;
-      const profit = Math.max(0, retail - wsPrice);
-      const marginPct = wsPrice > 0 ? Math.round((profit / wsPrice) * 100) : 0;
+      const tr = e.target.closest('tr');
+      const ws = Number(tr.querySelector('.viveros-wholesale-input')?.value) || 0;
+      const ret = Number(tr.querySelector('.viveros-retail-input')?.value) || 0;
+      const profit = Math.max(0, ret - ws);
+      const marginPct = ws > 0 ? Math.round((profit / ws) * 100) : 0;
       const badge = document.getElementById(`viverosMargin_${pId}`);
       if (badge) {
-        badge.textContent = `+${marginPct}% (Gana Q${profit})`;
+        badge.textContent = `+${marginPct}% (Q${profit})`;
         badge.style.background = marginPct > 0 ? '#DCFCE7' : '#FEE2E2';
         badge.style.color = marginPct > 0 ? '#15803D' : '#991B1B';
       }
     });
   });
+
+  // Botón Editar Foto e Información
+  tbody.querySelectorAll('.viveros-edit-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      openViverosProdModal(btn.dataset.id);
+    });
+  });
+
+  // Botón Eliminar
+  tbody.querySelectorAll('.viveros-delete-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      deleteViverosProduct(btn.dataset.id);
+    });
+  });
+}
+
+function setupViverosPhotoInputListeners() {
+  [1, 2, 3].forEach(num => {
+    const fileEl = document.getElementById(`viverosFileInput${num}`);
+    const urlEl = document.getElementById(`viverosUrlInput${num}`);
+    const prevEl = document.getElementById(`viverosPrevBox${num}`);
+
+    if (fileEl) {
+      fileEl.addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          if (prevEl) prevEl.innerHTML = `<span style="font-size:.75rem;color:#64748B;font-weight:600">Optimizando foto...</span>`;
+          const optimized = await compressImageFile(file, 800, 0.72);
+          if (optimized) {
+            currentViverosPhotoSources[num - 1] = optimized;
+            if (urlEl) urlEl.value = '';
+            if (prevEl) prevEl.innerHTML = `<img src="${optimized}" style="width:100%;height:100%;object-fit:cover;">`;
+          }
+        }
+      });
+    }
+
+    if (urlEl) {
+      urlEl.addEventListener('input', () => {
+        const val = urlEl.value.trim();
+        if (val) {
+          currentViverosPhotoSources[num - 1] = val;
+          if (prevEl) prevEl.innerHTML = `<img src="${val}" style="width:100%;height:100%;object-fit:cover;" onerror="this.src='favicon.jpg'">`;
+        } else {
+          currentViverosPhotoSources[num - 1] = null;
+          if (prevEl) prevEl.innerHTML = `<span class="photo-placeholder-icon">📷</span>`;
+        }
+      });
+    }
+  });
+
+  document.querySelectorAll('.viveros-clear-photo-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const num = Number(btn.dataset.photo);
+      currentViverosPhotoSources[num - 1] = null;
+      const fileEl = document.getElementById(`viverosFileInput${num}`);
+      const urlEl = document.getElementById(`viverosUrlInput${num}`);
+      const prevEl = document.getElementById(`viverosPrevBox${num}`);
+      if (fileEl) fileEl.value = '';
+      if (urlEl) urlEl.value = '';
+      if (prevEl) prevEl.innerHTML = `<span class="photo-placeholder-icon">📷</span>`;
+    });
+  });
+}
+
+function openViverosProdModal(viverosProdId = null) {
+  const modalOverlay = document.getElementById('adminViverosProdModalOverlay');
+  const modal = document.getElementById('adminViverosProdModal');
+  const title = document.getElementById('adminViverosProdModalTitle');
+  const form = document.getElementById('adminViverosProdForm');
+
+  if (!modalOverlay || !modal) return;
+
+  currentViverosPhotoSources = [null, null, null];
+  const cfg = getViverosConfig();
+  const prods = Array.isArray(cfg.products) ? cfg.products : [];
+
+  if (viverosProdId !== null && viverosProdId !== undefined && viverosProdId !== '') {
+    const p = prods.find(pp => String(pp.id) === String(viverosProdId));
+    if (!p) return;
+    if (title) title.textContent = 'Editar Planta de Viveros (Independiente)';
+    document.getElementById('editViverosProdId').value = p.id;
+    document.getElementById('editViverosProdName').value = p.name || '';
+    document.getElementById('editViverosProdLatin').value = p.latin || '';
+    document.getElementById('editViverosProdCat').value = p.cat || 'Monstera';
+    document.getElementById('editViverosProdWholesale').value = p.wholesalePrice || '';
+    document.getElementById('editViverosProdRetail').value = p.retailPrice || '';
+    document.getElementById('editViverosProdMinQty').value = p.minQty || 1;
+    document.getElementById('editViverosProdStock').value = p.stock || 'Disponible';
+    document.getElementById('editViverosProdOrder').value = p.order || 1;
+    document.getElementById('editViverosProdDesc').value = p.description || '';
+
+    // Cargar fotos
+    [1, 2, 3].forEach((num, i) => {
+      const im = p.images ? p.images[i] : null;
+      const imgSrc = typeof im === 'string' ? im : (im && im.src ? im.src : null);
+      const urlEl = document.getElementById(`viverosUrlInput${num}`);
+      const fileEl = document.getElementById(`viverosFileInput${num}`);
+      const prevEl = document.getElementById(`viverosPrevBox${num}`);
+      if (fileEl) fileEl.value = '';
+
+      if (imgSrc) {
+        currentViverosPhotoSources[i] = imgSrc;
+        if (urlEl) urlEl.value = imgSrc.startsWith('data:') ? '' : imgSrc;
+        if (prevEl) prevEl.innerHTML = `<img src="${imgSrc}" style="width:100%;height:100%;object-fit:cover;">`;
+      } else {
+        if (urlEl) urlEl.value = '';
+        if (prevEl) prevEl.innerHTML = `<span class="photo-placeholder-icon">📷</span>`;
+      }
+    });
+
+    updateViverosModalMarginDisplay();
+  } else {
+    if (title) title.textContent = 'Añadir Planta para Viveros';
+    if (form) form.reset();
+    document.getElementById('editViverosProdId').value = '';
+    document.getElementById('editViverosProdWholesale').value = '100';
+    document.getElementById('editViverosProdRetail').value = '180';
+    document.getElementById('editViverosProdMinQty').value = 1;
+    document.getElementById('editViverosProdStock').value = 'Disponible';
+    document.getElementById('editViverosProdOrder').value = prods.length + 1;
+    [1, 2, 3].forEach((num) => {
+      const urlEl = document.getElementById(`viverosUrlInput${num}`);
+      const fileEl = document.getElementById(`viverosFileInput${num}`);
+      const prevEl = document.getElementById(`viverosPrevBox${num}`);
+      if (urlEl) urlEl.value = '';
+      if (fileEl) fileEl.value = '';
+      if (prevEl) prevEl.innerHTML = `<span class="photo-placeholder-icon">📷</span>`;
+    });
+    updateViverosModalMarginDisplay();
+  }
+
+  modalOverlay.classList.add('show');
+  modal.classList.add('open');
+}
+
+function closeViverosProdModal() {
+  document.getElementById('adminViverosProdModalOverlay')?.classList.remove('show');
+  document.getElementById('adminViverosProdModal')?.classList.remove('open');
+}
+
+function updateViverosModalMarginDisplay() {
+  const ws = Number(document.getElementById('editViverosProdWholesale')?.value) || 0;
+  const ret = Number(document.getElementById('editViverosProdRetail')?.value) || 0;
+  const disp = document.getElementById('viverosModalMarginDisplay');
+  if (!disp) return;
+
+  if (ws <= 0 || ret <= 0) {
+    disp.textContent = 'Ingresa precios válidos para estimar el margen.';
+    disp.style.background = '#F1F5F9';
+    disp.style.color = '#64748B';
+    disp.style.borderColor = '#CBD5E1';
+    return;
+  }
+
+  const profit = ret - ws;
+  const marginPct = ws > 0 ? Math.round((profit / ws) * 100) : 0;
+  if (profit >= 0) {
+    disp.textContent = `+${marginPct}% de margen (Ganan Q${profit} por planta)`;
+    disp.style.background = '#DCFCE7';
+    disp.style.color = '#15803D';
+    disp.style.borderColor = '#86EFAC';
+  } else {
+    disp.textContent = `⚠️ El precio vivero es mayor al precio público sugerido (Pérdida Q${Math.abs(profit)})`;
+    disp.style.background = '#FEE2E2';
+    disp.style.color = '#991B1B';
+    disp.style.borderColor = '#FECACA';
+  }
+}
+
+async function deleteViverosProduct(viverosProdId) {
+  const cfg = getViverosConfig();
+  const prods = Array.isArray(cfg.products) ? cfg.products : [];
+  const prod = prods.find(p => String(p.id) === String(viverosProdId));
+  const name = prod ? prod.name : 'esta planta';
+
+  if (!confirm(`¿Estás seguro de eliminar "${name}" del catálogo exclusivo de viveros?\n\n(Tranquilo: esto NO afectará en nada al catálogo público general).`)) {
+    return;
+  }
+
+  cfg.products = prods.filter(p => String(p.id) !== String(viverosProdId));
+  saveViverosConfig(cfg);
+  renderAdminViverosTable();
+  const syncRes = await syncViverosToCloud(cfg);
+  if (syncRes && syncRes.error) {
+    alert('Aviso al sincronizar en la nube: ' + syncRes.error.message);
+  } else {
+    alert(`"${name}" eliminada del catálogo de viveros.`);
+  }
+}
+
+function openViverosImportModal() {
+  const overlay = document.getElementById('adminViverosImportModalOverlay');
+  const modal = document.getElementById('adminViverosImportModal');
+  const list = document.getElementById('adminViverosImportList');
+  if (!overlay || !modal || !list) return;
+
+  const retailProds = getProducts();
+  const cfg = getViverosConfig();
+  const defaultDiscount = (Number(cfg.defaultDiscountPercent) || 40) / 100;
+
+  if (retailProds.length === 0) {
+    list.innerHTML = '<div style="text-align:center;padding:2rem;color:#64748B;">No hay productos disponibles en el catálogo público para clonar.</div>';
+  } else {
+    list.innerHTML = retailProds.map(p => {
+      const im = p.images ? p.images[0] : null;
+      const imgSrc = typeof im === 'string' ? im : (im && im.src ? im.src : null);
+      const thumb = imgSrc ? `<img src="${imgSrc}" style="width:40px;height:40px;border-radius:6px;object-fit:cover;">` : `<div style="width:40px;height:40px;border-radius:6px;background:#EFF5E1;display:flex;align-items:center;justify-content:center;">🌿</div>`;
+      const retailPrice = Number(p.price) || 0;
+      const estWholesale = Math.round(retailPrice * (1 - defaultDiscount));
+
+      return `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.7rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;">
+          <div style="display:flex;align-items:center;gap:.7rem;min-width:0;">
+            ${thumb}
+            <div style="min-width:0;">
+              <strong style="font-size:.88rem;color:#04281B;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</strong>
+              <span class="mono" style="font-size:.75rem;color:#64748B;">Público: Q${retailPrice} → Sugerido Vivero: Q${estWholesale}</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-clone-to-viveros" data-id="${p.id}" style="background:#0A5A3C;color:#FFF;border-color:#04281B;white-space:nowrap;font-size:.78rem;padding:.4rem .75rem;">
+            ➕ Clonar a Viveros
+          </button>
+        </div>
+      `;
+    }).join('');
+
+    list.querySelectorAll('.btn-clone-to-viveros').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cloneProductToViveros(btn.dataset.id);
+      });
+    });
+  }
+
+  overlay.classList.add('show');
+  modal.classList.add('open');
+}
+
+function closeViverosImportModal() {
+  document.getElementById('adminViverosImportModalOverlay')?.classList.remove('show');
+  document.getElementById('adminViverosImportModal')?.classList.remove('open');
+}
+
+function cloneProductToViveros(retailId) {
+  const retailP = getProducts().find(p => String(p.id) === String(retailId));
+  if (!retailP) return;
+
+  const cfg = getViverosConfig();
+  cfg.products = Array.isArray(cfg.products) ? cfg.products : [];
+
+  const defaultDiscount = (Number(cfg.defaultDiscountPercent) || 40) / 100;
+  const retailPrice = Number(retailP.price) || 0;
+  const wholesalePrice = Math.round(retailPrice * (1 - defaultDiscount));
+
+  const newViverosProd = {
+    id: 'vp_' + Date.now(),
+    name: retailP.name,
+    latin: retailP.latin || '',
+    cat: retailP.cat || 'Monstera',
+    wholesalePrice: wholesalePrice,
+    retailPrice: retailPrice,
+    minQty: 1,
+    stock: retailP.stock || 'Disponible',
+    order: cfg.products.length + 1,
+    description: retailP.description || '',
+    images: retailP.images ? JSON.parse(JSON.stringify(retailP.images)) : [],
+    enabled: true
+  };
+
+  cfg.products.push(newViverosProd);
+  saveViverosConfig(cfg);
+  closeViverosImportModal();
+  renderAdminViverosTable();
+
+  // Abrir de inmediato el modal de viveros para que el admin pueda personalizar foto o precios
+  openViverosProdModal(newViverosProd.id);
 }
 
 function initAdminEvents() {
@@ -3300,6 +3651,7 @@ function initAdminEvents() {
   });
 
   setupPhotoInputListeners();
+  setupViverosPhotoInputListeners();
 
   const loginOverlay = document.getElementById('adminLoginOverlay');
   const loginModal = document.getElementById('adminLoginModal');
@@ -3728,17 +4080,21 @@ function initAdminEvents() {
       alert('Ingresa un porcentaje de descuento válido (entre 10% y 80%).');
       return;
     }
-    if (!confirm(`¿Deseas recalcular el precio mayorista con ${Math.round(disc * 100)}% de descuento para todas las plantas en la tabla?`)) {
+    if (!confirm(`¿Deseas recalcular el precio mayorista con ${Math.round(disc * 100)}% de descuento para todas las plantas del catálogo de viveros?`)) {
       return;
     }
 
-    document.querySelectorAll('.viveros-wholesale-input').forEach(input => {
-      const retail = Number(input.dataset.retail) || 0;
-      const calcPrice = Math.max(1, Math.round(retail * (1 - disc)));
-      input.value = calcPrice;
-      input.dispatchEvent(new Event('input'));
+    const cfg = getViverosConfig();
+    const prods = Array.isArray(cfg.products) ? cfg.products : [];
+    prods.forEach(p => {
+      const ret = Number(p.retailPrice) || 0;
+      if (ret > 0) {
+        p.wholesalePrice = Math.round(ret * (1 - disc));
+      }
     });
-    alert(`Precios recalculados con ${Math.round(disc * 100)}% de descuento. Recuerda presionar "Guardar Todos los Precios en la Nube" para fijarlos.`);
+    saveViverosConfig(cfg);
+    renderAdminViverosTable();
+    alert(`Precios mayoristas recalculados con ${Math.round(disc * 100)}% de descuento. Recuerda presionar "Guardar Todo en la Nube" para fijarlos en todos los dispositivos.`);
   });
 
   document.getElementById('adminViverosConfigForm')?.addEventListener('submit', async (e) => {
@@ -3757,35 +4113,148 @@ function initAdminEvents() {
     }
   });
 
+  // Guardar Todos los Cambios / Precios de Viveros en la Nube
   document.getElementById('adminSaveViverosPricesBtn')?.addEventListener('click', async () => {
     const cfg = getViverosConfig();
-    cfg.products = cfg.products || {};
+    const prods = Array.isArray(cfg.products) ? cfg.products : [];
 
-    const rows = document.querySelectorAll('#adminViverosTableBody tr[data-prod-id]');
+    const rows = document.querySelectorAll('#adminViverosTableBody tr[data-viveros-id]');
     rows.forEach(tr => {
-      const pId = tr.dataset.prodId;
+      const pId = tr.dataset.viverosId;
+      const targetProd = prods.find(p => String(p.id) === String(pId));
+      if (!targetProd) return;
+
       const enabledBox = tr.querySelector('.viveros-row-enabled');
       const wsInput = tr.querySelector('.viveros-wholesale-input');
+      const retInput = tr.querySelector('.viveros-retail-input');
       const minQtyInput = tr.querySelector('.viveros-minqty-input');
+      const stockInput = tr.querySelector('.viveros-stock-input');
+      const orderInput = tr.querySelector('.viveros-order-input');
 
-      cfg.products[pId] = {
-        enabled: enabledBox ? enabledBox.checked : true,
-        wholesalePrice: wsInput ? Number(wsInput.value) : null,
-        minQty: minQtyInput ? Number(minQtyInput.value) : 1
-      };
+      if (enabledBox) targetProd.enabled = enabledBox.checked;
+      if (wsInput && Number(wsInput.value) > 0) targetProd.wholesalePrice = Number(wsInput.value);
+      if (retInput && Number(retInput.value) > 0) targetProd.retailPrice = Number(retInput.value);
+      if (minQtyInput && Number(minQtyInput.value) > 0) targetProd.minQty = Number(minQtyInput.value);
+      if (stockInput && stockInput.value.trim()) targetProd.stock = stockInput.value.trim();
+      if (orderInput && Number(orderInput.value) > 0) targetProd.order = Number(orderInput.value);
     });
+
+    prods.sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
+    cfg.products = prods;
 
     saveViverosConfig(cfg);
     const btn = document.getElementById('adminSaveViverosPricesBtn');
-    if (btn) btn.textContent = '⏳ Guardando...';
+    if (btn) btn.innerHTML = '<span>⏳</span> <strong>Guardando...</strong>';
 
     const syncRes = await syncViverosToCloud(cfg);
-    if (btn) btn.textContent = '💾 Guardar Todos los Precios en la Nube';
+    if (btn) btn.innerHTML = '<span>💾</span> <strong>Guardar Todo en la Nube</strong>';
 
     if (syncRes && syncRes.error) {
       alert('⚠️ Guardado en tu navegador, pero aviso en Supabase: ' + syncRes.error.message);
     } else {
-      alert('🎉 ¡Precios de viveros guardados y sincronizados en tiempo real en la nube!');
+      alert('🎉 ¡Catálogo independiente de Viveros guardado y sincronizado con éxito en la nube!');
+    }
+    renderAdminViverosTable();
+  });
+
+  // Botones para Crear y Clonar en Viveros
+  document.getElementById('adminViverosAddBtn')?.addEventListener('click', () => openViverosProdModal());
+  document.getElementById('adminViverosImportBtn')?.addEventListener('click', () => openViverosImportModal());
+
+  // Cierre de Submodales de Viveros
+  document.getElementById('adminViverosProdModalClose')?.addEventListener('click', closeViverosProdModal);
+  document.getElementById('adminViverosProdModalOverlay')?.addEventListener('click', closeViverosProdModal);
+  document.getElementById('adminViverosProdModalCancel')?.addEventListener('click', closeViverosProdModal);
+
+  document.getElementById('adminViverosImportModalClose')?.addEventListener('click', closeViverosImportModal);
+  document.getElementById('adminViverosImportModalOverlay')?.addEventListener('click', closeViverosImportModal);
+
+  // Filtros de tabla de Viveros
+  document.getElementById('adminViverosFilterInput')?.addEventListener('input', renderAdminViverosTable);
+  document.getElementById('adminViverosCatSelect')?.addEventListener('change', renderAdminViverosTable);
+
+  // Margen interactivo en el modal de Viveros
+  document.getElementById('editViverosProdWholesale')?.addEventListener('input', updateViverosModalMarginDisplay);
+  document.getElementById('editViverosProdRetail')?.addEventListener('input', updateViverosModalMarginDisplay);
+
+  // Guardado de Planta en Viveros (Crear / Editar Formulario Completo con Fotos)
+  document.getElementById('adminViverosProdForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const editId = document.getElementById('editViverosProdId').value;
+    const name = document.getElementById('editViverosProdName').value.trim();
+    const latin = document.getElementById('editViverosProdLatin').value.trim();
+    const cat = document.getElementById('editViverosProdCat').value;
+    const wholesalePrice = Number(document.getElementById('editViverosProdWholesale').value);
+    const retailPrice = Number(document.getElementById('editViverosProdRetail').value);
+    const minQty = Number(document.getElementById('editViverosProdMinQty').value) || 1;
+    const stock = document.getElementById('editViverosProdStock').value.trim() || 'Disponible';
+    const orderVal = document.getElementById('editViverosProdOrder').value;
+    const order = orderVal ? Number(orderVal) : 999;
+    const description = document.getElementById('editViverosProdDesc').value.trim();
+
+    const cfg = getViverosConfig();
+    cfg.products = Array.isArray(cfg.products) ? cfg.products : [];
+
+    let existingImages = [];
+    if (editId) {
+      const existingP = cfg.products.find(pp => String(pp.id) === String(editId));
+      if (existingP && existingP.images) existingImages = existingP.images;
+    }
+
+    const finalImages = [1, 2, 3].map((num, i) => {
+      const manualUrl = document.getElementById(`viverosUrlInput${num}`)?.value.trim();
+      const existingSrc = existingImages[i] ? (existingImages[i].src || (typeof existingImages[i] === 'string' ? existingImages[i] : null)) : null;
+      const src = currentViverosPhotoSources[i] || manualUrl || existingSrc;
+      return src 
+        ? { src, bg: 'var(--sage-100)', accent: '#0A5A3C' } 
+        : { bg: i === 0 ? 'var(--sage-100)' : (i === 1 ? 'var(--blush-100)' : 'var(--lilac-100)'), accent: '#0A5A3C' };
+    });
+
+    if (editId) {
+      const pIndex = cfg.products.findIndex(pp => String(pp.id) === String(editId));
+      if (pIndex !== -1) {
+        cfg.products[pIndex] = {
+          ...cfg.products[pIndex],
+          name,
+          latin,
+          cat,
+          wholesalePrice,
+          retailPrice,
+          minQty,
+          stock,
+          order,
+          description,
+          images: finalImages
+        };
+      }
+    } else {
+      const newViverosProd = {
+        id: 'vp_' + Date.now(),
+        name,
+        latin,
+        cat,
+        wholesalePrice,
+        retailPrice,
+        minQty,
+        stock,
+        order,
+        description,
+        images: finalImages,
+        enabled: true
+      };
+      cfg.products.push(newViverosProd);
+    }
+
+    cfg.products.sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
+    saveViverosConfig(cfg);
+    closeViverosProdModal();
+    renderAdminViverosTable();
+
+    const syncRes = await syncViverosToCloud(cfg);
+    if (syncRes && syncRes.error) {
+      alert('⚠️ Guardado en tu navegador, pero aviso en Supabase: ' + syncRes.error.message);
+    } else {
+      alert('🌿 ¡Planta de viveros guardada exitosamente y sincronizada en la nube!');
     }
   });
 }
