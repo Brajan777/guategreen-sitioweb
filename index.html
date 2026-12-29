@@ -71,7 +71,7 @@ src="https://www.facebook.com/tr?id=1393104892965350&ev=PageView&noscript=1"
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,450;1,9..144,600&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=73.0">
+<link rel="stylesheet" href="styles.css?v=74.0">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <!-- Datos Estructurados Google Schema.org (SEO Local, E-commerce, Reviews, Catalog & FAQ Rich Snippets) -->
@@ -1357,6 +1357,48 @@ grant all on table public.gg_hero to anon, authenticated, service_role;</pre>
   </div>
 </div>
 
+<!-- ================= SECCIÓN DE BANNERS Y PROMOCIONES ================= -->
+<section class="wrap banner-section" id="promociones">
+  <div class="sec-head reveal">
+    <div>
+      <p class="eyebrow">Ofertas y Beneficios en Guatemala</p>
+      <h2 class="serif">Promociones Exclusivas en Plantas de Colección</h2>
+    </div>
+    <p>Aprovecha nuestros packs de colección botánica, promociones por temporada y envíos seguros a toda Guatemala.</p>
+  </div>
+
+  <div class="banner-carousel-container reveal" id="bannerCarouselContainer">
+    <div class="banner-carousel" id="bannerCarousel">
+      <!-- Slide 1: Pack de Caladiums -->
+      <div class="banner-slide active" data-index="0">
+        <div class="banner-link">
+          <img src="banner-1.jpg" alt="Promoción Exclusiva: Tu Pack de 3 Caladiums de Colección de Indonesia y Thailandia Q600 - Guategreen Guatemala" class="banner-img" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <!-- Slide 2: Envío Gratis -->
+      <div class="banner-slide" data-index="1">
+        <div class="banner-link">
+          <img src="banner-2.jpg" alt="Beneficio Exclusivo: Envíos a toda Guatemala Gratis en compras mayores de Q850 - Guategreen Guatemala" class="banner-img" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+
+    <!-- Botones de Navegación -->
+    <button class="banner-nav-btn banner-prev" id="bannerPrevBtn" aria-label="Banner anterior">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <button class="banner-nav-btn banner-next" id="bannerNextBtn" aria-label="Siguiente banner">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+
+    <!-- Indicadores de Posición (Dots) -->
+    <div class="banner-dots" id="bannerDots">
+      <button class="banner-dot active" data-index="0" aria-label="Ir a banner 1"></button>
+      <button class="banner-dot" data-index="1" aria-label="Ir a banner 2"></button>
+    </div>
+  </div>
+</section>
+
 <!-- ================= CATALOGO ================= -->
 <section class="wrap" id="catalogo">
   <div class="sec-head reveal">
@@ -1514,48 +1556,6 @@ grant all on table public.gg_hero to anon, authenticated, service_role;</pre>
   </div>
 </section>
 
-<!-- ================= SECCIÓN DE BANNERS Y PROMOCIONES ================= -->
-<section class="wrap banner-section" id="promociones">
-  <div class="sec-head reveal">
-    <div>
-      <p class="eyebrow">Ofertas y Beneficios en Guatemala</p>
-      <h2 class="serif">Promociones Exclusivas en Plantas de Colección</h2>
-    </div>
-    <p>Aprovecha nuestros packs de colección botánica, promociones por temporada y envíos seguros a toda Guatemala.</p>
-  </div>
-
-  <div class="banner-carousel-container reveal" id="bannerCarouselContainer">
-    <div class="banner-carousel" id="bannerCarousel">
-      <!-- Slide 1: Pack de Caladiums -->
-      <div class="banner-slide active" data-index="0">
-        <div class="banner-link">
-          <img src="banner-1.jpg" alt="Promoción Exclusiva: Tu Pack de 3 Caladiums de Colección de Indonesia y Thailandia Q600 - Guategreen Guatemala" class="banner-img" loading="lazy" decoding="async">
-        </div>
-      </div>
-      <!-- Slide 2: Envío Gratis -->
-      <div class="banner-slide" data-index="1">
-        <div class="banner-link">
-          <img src="banner-2.jpg" alt="Beneficio Exclusivo: Envíos a toda Guatemala Gratis en compras mayores de Q850 - Guategreen Guatemala" class="banner-img" loading="lazy" decoding="async">
-        </div>
-      </div>
-    </div>
-
-    <!-- Botones de Navegación -->
-    <button class="banner-nav-btn banner-prev" id="bannerPrevBtn" aria-label="Banner anterior">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-    </button>
-    <button class="banner-nav-btn banner-next" id="bannerNextBtn" aria-label="Siguiente banner">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-    </button>
-
-    <!-- Indicadores de Posición (Dots) -->
-    <div class="banner-dots" id="bannerDots">
-      <button class="banner-dot active" data-index="0" aria-label="Ir a banner 1"></button>
-      <button class="banner-dot" data-index="1" aria-label="Ir a banner 2"></button>
-    </div>
-  </div>
-</section>
-
 <!-- ================= CTA BANNER ================= -->
 <section class="cta-banner" id="contacto">
   <div class="wrap cta-inner">
@@ -1612,7 +1612,7 @@ grant all on table public.gg_hero to anon, authenticated, service_role;</pre>
 </a>
 
 <script src="products-data.js?v=72.0"></script>
-<script src="app.js?v=73.0"></script>
+<script src="app.js?v=74.0"></script>
 
 <!-- ================= PANTALLA MODO EN CONSTRUCCIÓN (VISITANTES) ================= -->
 <div id="maintenanceOverlay" style="display:none;position:fixed;inset:0;z-index:102;background:var(--cream, #FBF9F4);align-items:center;justify-content:center;padding:1.5rem;text-align:center;">
