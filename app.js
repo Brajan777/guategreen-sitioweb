@@ -896,7 +896,8 @@ function renderHero() {
 
   if (visualPanel) {
     if (data.photoSrc) {
-      visualPanel.innerHTML = `<img src="${data.photoSrc}" alt="${data.plantName}" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover;">`;
+      const seoAlt = `${data.plantName || 'Planta exótica'} — Planta de colección en Guategreen Guatemala`;
+      visualPanel.innerHTML = `<img src="${data.photoSrc}" alt="${seoAlt}" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover;">`;
     } else {
       visualPanel.innerHTML = `
         <svg viewBox="0 0 200 200" fill="none">
@@ -2446,13 +2447,26 @@ function initScrollSpy() {
 
 /* =============== SCROLL REVEAL =============== */
 function initScrollReveal() {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) e.target.classList.add('in');
-    });
-  }, { threshold: 0.15 });
+  const reveals = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    reveals.forEach(el => el.classList.add('in'));
+    return;
+  }
 
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  const observer = new IntersectionObserver((entries) => {
+    let batchIndex = 0;
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const delay = Math.min(batchIndex * 60, 300);
+        e.target.style.transitionDelay = `${delay}ms`;
+        e.target.classList.add('in');
+        observer.unobserve(e.target);
+        batchIndex++;
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
 }
 
 /* =============== ADMINISTRACIÓN DEL PANEL (REDISEÑADO) =============== */
