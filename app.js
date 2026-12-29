@@ -1886,6 +1886,7 @@ const PRODUCTS = [
 
 const CATEGORIES = ['Todas', 'Monstera', 'Philodendron', 'Alocasia', 'Caladium', 'Otros', 'Sustratos & Insumos'];
 let activeCat = 'Todas';
+let onlyAvailable = false;
 const INITIAL_VISIBLE_COUNT = 60;
 let visibleCount = INITIAL_VISIBLE_COUNT;
 
@@ -1937,13 +1938,17 @@ function rarityColor(r) {
 function renderChips() {
   const el = document.getElementById('chips');
   if (!el) return;
-  el.innerHTML = CATEGORIES.map(c => {
+
+  const availableToggleHTML = `<button type="button" class="chip chip-available ${onlyAvailable ? 'active' : ''}" id="toggleAvailableBtn" aria-pressed="${onlyAvailable}"><span class="chip-available-dot" aria-hidden="true"></span>Solo disponibles</button>`;
+
+  el.innerHTML = CATEGORIES.map((c, idx) => {
     const isSustrato = c === 'Sustratos & Insumos';
     const label = isSustrato ? `🌱 ${c}` : c;
-    return `<button class="chip ${isSustrato ? 'chip-sustrato' : ''} ${c === activeCat ? 'active' : ''}" data-cat="${c}">${label}</button>`;
+    const chipHTML = `<button type="button" class="chip ${isSustrato ? 'chip-sustrato' : ''} ${c === activeCat ? 'active' : ''}" data-cat="${c}">${label}</button>`;
+    return idx === 0 ? chipHTML + availableToggleHTML : chipHTML;
   }).join('');
-  
-  el.querySelectorAll('.chip').forEach(btn => {
+
+  el.querySelectorAll('.chip[data-cat]').forEach(btn => {
     btn.addEventListener('click', () => {
       activeCat = btn.dataset.cat;
       visibleCount = INITIAL_VISIBLE_COUNT;
@@ -1951,6 +1956,16 @@ function renderChips() {
       renderGrid();
     });
   });
+
+  const availBtn = document.getElementById('toggleAvailableBtn');
+  if (availBtn) {
+    availBtn.addEventListener('click', () => {
+      onlyAvailable = !onlyAvailable;
+      visibleCount = INITIAL_VISIBLE_COUNT;
+      renderChips();
+      renderGrid();
+    });
+  }
 }
 
 function getProductSlug(p) {
@@ -1967,10 +1982,16 @@ function renderGrid() {
 
   // Filtro inteligente: en "Todas" mostramos únicamente plantas para cuidar la estética de galería botánica;
   // al seleccionar "Sustratos & Insumos" mostramos todos los sustratos, macetas y cuidado.
-  const filtered = getProducts().filter(p => {
-    if (activeCat === 'Todas') return p.cat !== 'Sustratos & Insumos';
-    return p.cat === activeCat;
-  });
+  const filtered = getProducts()
+    .filter(p => {
+      const matchCat = activeCat === 'Todas'
+        ? p.cat !== 'Sustratos & Insumos'
+        : p.cat === activeCat;
+      if (!matchCat) return false;
+      if (onlyAvailable) return parseStockQty(p) > 0;
+      return true;
+    })
+    .sort((a, b) => (parseStockQty(b) > 0 ? 1 : 0) - (parseStockQty(a) > 0 ? 1 : 0));
   const shown = filtered.slice(0, visibleCount);
 
   const catBannerHTML = activeCat === 'Sustratos & Insumos' ? `
@@ -2021,20 +2042,34 @@ function renderGrid() {
     });
   });
 
-  // Interacción con miniaturas y botón agregar
+  // Interacción con miniaturas, hover a 2.ª foto y botón agregar
+  const canHoverSwap = window.matchMedia && window.matchMedia('(hover: hover)').matches;
   grid.querySelectorAll('.card').forEach(card => {
     const id = Number(card.dataset.id);
     const dots = card.querySelectorAll('.thumb-dot');
     const frames = card.querySelectorAll('.frame');
+    let manualDotSelected = false;
+
+    const showFrame = (idxStr) => {
+      dots.forEach(d => d.classList.toggle('active', d.dataset.idx === idxStr));
+      frames.forEach(f => { f.style.opacity = f.dataset.idx === idxStr ? 1 : 0; });
+    };
 
     dots.forEach(dot => {
       dot.addEventListener('click', () => {
-        const idx = dot.dataset.idx;
-        dots.forEach(d => d.classList.remove('active'));
-        dot.classList.add('active');
-        frames.forEach(f => { f.style.opacity = f.dataset.idx === idx ? 1 : 0; });
+        manualDotSelected = true;
+        showFrame(dot.dataset.idx);
       });
     });
+
+    if (canHoverSwap && frames.length > 1) {
+      card.addEventListener('mouseenter', () => {
+        if (!manualDotSelected) showFrame('1');
+      });
+      card.addEventListener('mouseleave', () => {
+        if (!manualDotSelected) showFrame('0');
+      });
+    }
 
     const mediaEl = card.querySelector('.card-media');
     const nameEl = card.querySelector('.name');
@@ -2050,9 +2085,17 @@ function renderGrid() {
     });
 
     const addBtn = card.querySelector('.add-btn');
+    let addedTimer = null;
     addBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       addToCart(id);
+      addBtn.classList.add('added');
+      addBtn.textContent = '✓';
+      clearTimeout(addedTimer);
+      addedTimer = setTimeout(() => {
+        addBtn.classList.remove('added');
+        addBtn.textContent = '+';
+      }, 1000);
       openCart();
     });
   });
