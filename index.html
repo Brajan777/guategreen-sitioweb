@@ -3,1642 +3,1663 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Verificación de Google Search Console -->
-<meta name="google-site-verification" content="2I5g868yJ7de2SuJhfqTAfpDTo_IOLZ8OaZvUpokANo" />
+<title>Portal Exclusivo Viveros & Revendedores | Guategreen Mayoristas</title>
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZGL6CP22D0"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+<!-- PRIVACIDAD TOTAL: Bloquear indexación de motores de búsqueda -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
 
-  gtag('config', 'G-ZGL6CP22D0');
-</script>
+<!-- Favicon -->
+<link rel="icon" type="image/jpeg" href="../favicon.jpg">
+<link rel="apple-touch-icon" href="../favicon.jpg">
 
-<!-- SEO Meta Tags Principal -->
-<title>Plantas Exóticas en Guatemala | Vivero de Colección — Guategreen</title>
-<meta name="description" content="Vivero especializado en plantas exóticas en Guatemala. Compra Monsteras variegadas (Thai Constellation, Albo), Philodendrons raros y Alocasias de colección aclimatadas con envíos seguros a toda Guatemala.">
-<meta name="keywords" content="plantas exoticas Guatemala, plantas exoticas en Guatemala, vivero de plantas exoticas Guatemala, comprar plantas exoticas Guatemala, Monstera Guatemala, Monstera Thai Constellation Guatemala, Philodendron Guatemala, Alocasia Guatemala, plantas de coleccion Guatemala, vivero en Guatemala, venta de plantas Guatemala, Guategreen">
-<meta name="author" content="Guategreen">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<link rel="canonical" href="https://guategreen.com/">
-
-<!-- Favicon e Ícono oficial para Google y Celulares -->
-<link rel="icon" type="image/jpeg" href="favicon.jpg">
-<link rel="apple-touch-icon" href="favicon.jpg">
-
-<!-- Open Graph / Facebook / WhatsApp Preview -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://guategreen.com/">
-<meta property="og:title" content="Plantas Exóticas en Guatemala | Vivero de Colección — Guategreen">
-<meta property="og:description" content="Vivero especializado en plantas exóticas en Guatemala. Compra Monsteras variegadas, Philodendrons y Alocasias de colección aclimatadas con envíos a toda Guatemala.">
-<meta property="og:image" content="https://guategreen.com/logo.jpg">
-<meta property="og:site_name" content="Guategreen Guatemala">
-<meta property="og:locale" content="es_GT">
-
-<!-- Twitter Cards -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Plantas Exóticas en Guatemala | Vivero de Colección — Guategreen">
-<meta name="twitter:description" content="Vivero especializado en plantas exóticas en Guatemala. Compra Monsteras variegadas, Philodendrons y Alocasias de colección aclimatadas.">
-<meta name="twitter:image" content="https://guategreen.com/logo.jpg">
-
-<!-- Meta Pixel Code (Facebook & Instagram Ads) -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1393104892965350');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1393104892965350&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-
-<!-- Geo Tags / Local SEO Guatemala -->
-<meta name="geo.region" content="GT-GU">
-<meta name="geo.placename" content="Ciudad de Guatemala">
-<meta name="geo.position" content="14.6349;-90.5069">
-<meta name="ICBM" content="14.6349, -90.5069">
-
-<!-- Tipografías y Estilos -->
+<!-- Tipografías y Estilos Compartidos -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,450;1,9..144,600&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=76.0">
+<link rel="stylesheet" href="../styles.css?v=73.0">
+
+<!-- Supabase SDK para sincronización en tiempo real -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<!-- Datos Estructurados Google Schema.org (SEO Local, E-commerce, Reviews, Catalog & FAQ Rich Snippets) -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://guategreen.com/#website",
-      "url": "https://guategreen.com/",
-      "name": "Guategreen",
-      "alternateName": "Guategreen Guatemala — Vivero de Plantas Exóticas",
-      "description": "Tienda en línea y vivero de plantas exóticas y de colección en Guatemala.",
-      "inLanguage": "es-GT",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://guategreen.com/#catalogo?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
-    },
-    {
-      "@type": "GardenStore",
-      "@id": "https://guategreen.com/#store",
-      "name": "Guategreen — Plantas Exóticas y de Colección en Guatemala",
-      "alternateName": ["Guategreen Guatemala", "Vivero Guategreen", "Plantas Exóticas Guatemala", "Vivero de Colección Guategreen"],
-      "url": "https://guategreen.com",
-      "logo": "https://guategreen.com/logo.jpg",
-      "image": [
-        "https://guategreen.com/logo.jpg",
-        "https://guategreen.com/banner-1.jpg",
-        "https://guategreen.com/banner-2.jpg"
-      ],
-      "telephone": "+50252554758",
-      "priceRange": "Q250 - Q5800",
-      "currenciesAccepted": "GTQ",
-      "paymentAccepted": "Transferencia bancaria, Tarjeta de crédito, Tarjeta de débito, Pago contra entrega",
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "08:00",
-          "closes": "20:00"
-        }
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "GT",
-        "addressLocality": "Ciudad de Guatemala",
-        "addressRegion": "Guatemala"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "14.6349",
-        "longitude": "-90.5069"
-      },
-      "areaServed": [
-        {
-          "@type": "Country",
-          "name": "Guatemala"
-        },
-        {
-          "@type": "AdministrativeArea",
-          "name": "Departamento de Guatemala"
-        },
-        {
-          "@type": "City",
-          "name": "Ciudad de Guatemala"
-        },
-        {
-          "@type": "City",
-          "name": "Antigua Guatemala"
-        },
-        {
-          "@type": "City",
-          "name": "Quetzaltenango"
-        },
-        {
-          "@type": "City",
-          "name": "Escuintla"
-        }
-      ],
-      "description": "Vivero botánico especializado en la importación, cultivo y venta de plantas exóticas y de colección en Guatemala. Especialistas en Araceae: Monsteras variegadas (Thai Constellation, Albo), Philodendrons raros, Alocasias, Anthuriums y Caladiums con envíos a toda Guatemala.",
-      "sameAs": [
-        "https://wa.me/50252554758",
-        "https://www.facebook.com/profile.php?id=100067690631025",
-        "https://www.instagram.com/guategreen_/"
-      ],
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "5.0",
-        "reviewCount": "42",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "review": [
-        {
-          "@type": "Review",
-          "author": { "@type": "Person", "name": "Andrea R." },
-          "datePublished": "2026-07-15",
-          "reviewBody": "Mi Thai Constellation llegó perfecta, llegó al otro día de la compra. Súper rápido y la planta llegó en perfectas condiciones.",
-          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-        },
-        {
-          "@type": "Review",
-          "author": { "@type": "Person", "name": "Diego M." },
-          "datePublished": "2026-08-02",
-          "reviewBody": "Compré mi primer Philodendron Joepii variegado, me sorprendió la calidad y la variedad de plantas que ofrecen. Totalmente recomendado.",
-          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-        },
-        {
-          "@type": "Review",
-          "author": { "@type": "Person", "name": "Fernanda L." },
-          "datePublished": "2026-08-20",
-          "reviewBody": "Excelente atención por WhatsApp y fotos reales. Las plantas vienen perfectamente aclimatadas al clima de Guatemala.",
-          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-        }
-      ],
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Catálogo de Plantas Exóticas y de Colección Guatemala",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "Philodendron Billietiae Variegado",
-              "description": "Philodendron Billietiae Variegado de colección con hojas alargadas y peciolos naranjas aclimatado en Guatemala.",
-              "category": "Philodendron",
-              "image": "https://i.imgur.com/hB4i4WK.jpeg",
-              "brand": { "@type": "Brand", "name": "Guategreen" }
-            },
-            "price": "1900.00",
-            "priceCurrency": "GTQ",
-            "availability": "https://schema.org/InStock",
-            "url": "https://guategreen.com/#catalogo"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "Monstera Halfmoon",
-              "description": "Monstera Albo Halfmoon de colección con variegación media luna en blanco puro y verde intenso.",
-              "category": "Monstera",
-              "image": "https://i.imgur.com/MXUd7DT.jpeg",
-              "brand": { "@type": "Brand", "name": "Guategreen" }
-            },
-            "price": "1300.00",
-            "priceCurrency": "GTQ",
-            "availability": "https://schema.org/InStock",
-            "url": "https://guategreen.com/#catalogo"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "Monstera Crème Brûlée",
-              "description": "Monstera Creme Brulee de colección con variegación en tonos crema y amarillo mantequilla.",
-              "category": "Monstera",
-              "image": "https://i.imgur.com/ukLpxrN.jpeg",
-              "brand": { "@type": "Brand", "name": "Guategreen" }
-            },
-            "price": "950.00",
-            "priceCurrency": "GTQ",
-            "availability": "https://schema.org/InStock",
-            "url": "https://guategreen.com/#catalogo"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "Monstera Variegada",
-              "description": "Monstera Albo Variegada Borsigiana con variegación de alto contraste y sectores marmoleados.",
-              "category": "Monstera",
-              "image": "https://guategreen.com/images/products/monstera-variegada-1.jpg",
-              "brand": { "@type": "Brand", "name": "Guategreen" }
-            },
-            "price": "799.00",
-            "priceCurrency": "GTQ",
-            "availability": "https://schema.org/InStock",
-            "url": "https://guategreen.com/producto/monstera-variegada/"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "Philodendron Violin Variegado",
-              "description": "Philodendron bipennifolium Aurea Variegata con silueta en forma de violín y variegación aurea luminosa.",
-              "category": "Philodendron",
-              "image": "https://guategreen.com/images/products/philodendron-violin-variegado-1.jpg",
-              "brand": { "@type": "Brand", "name": "Guategreen" }
-            },
-            "price": "1250.00",
-            "priceCurrency": "GTQ",
-            "availability": "https://schema.org/InStock",
-            "url": "https://guategreen.com/#catalogo"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "Philodendron Joepii Variegado",
-              "description": "Philodendron joepii Variegata de silueta exótica trilobulada con variegación marmoleada.",
-              "category": "Philodendron",
-              "image": "https://guategreen.com/images/products/jopii-variegado-1.jpg",
-              "brand": { "@type": "Brand", "name": "Guategreen" }
-            },
-            "price": "2300.00",
-            "priceCurrency": "GTQ",
-            "availability": "https://schema.org/InStock",
-            "url": "https://guategreen.com/producto/jopii-variegado/"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "Monstera Tricolor",
-              "description": "Monstera Deliciosa Madura con 3 tonos de color y fenestraciones profundas establecida en Guatemala.",
-              "category": "Monstera",
-              "image": "https://guategreen.com/images/products/monstera-tricolor-1.jpg",
-              "brand": { "@type": "Brand", "name": "Guategreen" }
-            },
-            "price": "1950.00",
-            "priceCurrency": "GTQ",
-            "availability": "https://schema.org/InStock",
-            "url": "https://guategreen.com/producto/monstera-tricolor/"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "Philodendron Gloriosum Tricolor",
-              "description": "Philodendron Gloriosum Tricolor aterciopelado con nervaduras claras y variegación tricolor verde, crema y rosado.",
-              "category": "Philodendron",
-              "image": "https://guategreen.com/images/products/gloriosum-tricolor-1.jpg",
-              "brand": { "@type": "Brand", "name": "Guategreen" }
-            },
-            "price": "850.00",
-            "priceCurrency": "GTQ",
-            "availability": "https://schema.org/InStock",
-            "url": "https://guategreen.com/#catalogo"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "Monstera Adansonii Archipiélago",
-              "description": "Monstera Adansonii Archipelago con fenestraciones ovaladas y variegación menta tipo islas.",
-              "category": "Monstera",
-              "image": "https://guategreen.com/images/products/monstera-adansonii-archipielago-1.jpg",
-              "brand": { "@type": "Brand", "name": "Guategreen" }
-            },
-            "price": "385.00",
-            "priceCurrency": "GTQ",
-            "availability": "https://schema.org/InStock",
-            "url": "https://guategreen.com/producto/monstera-adansonii-archipielago/"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "ZZ Variegada",
-              "description": "Zamioculcas zamiifolia Variegata con hojas cerosas y llamativos sectores amarillo crema y marfil.",
-              "category": "Otros",
-              "image": "https://guategreen.com/images/products/zz-variegada-1.jpg",
-              "brand": { "@type": "Brand", "name": "Guategreen" }
-            },
-            "price": "999.00",
-            "priceCurrency": "GTQ",
-            "availability": "https://schema.org/InStock",
-            "url": "https://guategreen.com/producto/zz-variegada/"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "Philodendron Florida Beauty",
-              "description": "Philodendron Florida Beauty ejemplar maduro con hojas lobuladas y variegación marfil y dorada.",
-              "category": "Philodendron",
-              "image": "https://guategreen.com/images/products/philodendron-florida-beauty-1.jpg",
-              "brand": { "@type": "Brand", "name": "Guategreen" }
-            },
-            "price": "450.00",
-            "priceCurrency": "GTQ",
-            "availability": "https://schema.org/InStock",
-            "url": "https://guategreen.com/producto/philodendron-florida-beauty/"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "Philodendron Thai Sunrise",
-              "description": "Philodendron Thai Sunrise con variegación luminosa en tonos lima y amarillo neón.",
-              "category": "Philodendron",
-              "image": "https://guategreen.com/images/products/philodendron-thai-sunrise-1.jpg",
-              "brand": { "@type": "Brand", "name": "Guategreen" }
-            },
-            "price": "225.00",
-            "priceCurrency": "GTQ",
-            "availability": "https://schema.org/InStock",
-            "url": "https://guategreen.com/producto/philodendron-thai-sunrise/"
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Product",
-              "name": "Aglaonema Pink Emerald",
-              "description": "Aglaonema Pink Emerald mediana con follaje contrastante en tonos rosa esmeralda y verde.",
-              "category": "Otros",
-              "image": "https://guategreen.com/images/products/aglonema-pink-emerald-1.jpg",
-              "brand": { "@type": "Brand", "name": "Guategreen" }
-            },
-            "price": "450.00",
-            "priceCurrency": "GTQ",
-            "availability": "https://schema.org/InStock",
-            "url": "https://guategreen.com/producto/aglonema-pink-emerald/"
-          }
-        ]
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://guategreen.com/#breadcrumbs",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Inicio",
-          "item": "https://guategreen.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Catálogo de Plantas Exóticas",
-          "item": "https://guategreen.com/#catalogo"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Promociones y Ofertas",
-          "item": "https://guategreen.com/#promociones"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "Preguntas Frecuentes",
-          "item": "https://guategreen.com/#faq"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://guategreen.com/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Dónde comprar plantas exóticas en Guatemala?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "En Guategreen puedes comprar plantas exóticas y de colección en Guatemala como Monstera Thai Constellation, Philodendrons raros y Alocasias de colección, con entregas a domicilio en Ciudad de Guatemala y envíos a todos los departamentos."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Hacen envíos de plantas exóticas a todos los departamentos de Guatemala?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí, realizamos envíos seguros y protegidos a todos los departamentos de Guatemala. En la Ciudad de Guatemala entregamos en 24 a 48 horas y para el resto del país de 2 a 3 días hábiles."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Las plantas exóticas vienen aclimatadas al clima de Guatemala?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Todos nuestros ejemplares pasan por un riguroso proceso de aclimatación de varias semanas en nuestro vivero local en Guatemala antes de publicarse en el catálogo, garantizando que prosperen en tu hogar."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Qué métodos de pago aceptan para comprar plantas?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Aceptamos transferencia bancaria en Quetzales (GTQ), pago con tarjeta de crédito/débito y opción de pago contra entrega en zonas seleccionadas de la Ciudad de Guatemala."
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
-</head>
-<body>
+<style>
+  :root {
+    --wholesale-gold: #B45309;
+    --wholesale-gold-bg: #FEF3C7;
+    --wholesale-green: #0A5A3C;
+    --wholesale-dark: #04281B;
+  }
 
-<header id="siteHeader">
-  <div class="nav wrap">
-    <a href="#" class="logo-brand">
-      <img src="logo.jpg" alt="Logo Guategreen" class="brand-icon">
-      <span class="logo">Guategreen</span>
-    </a>
-    <nav class="nav-links" id="navLinks">
-      <button class="nav-close" id="navClose" aria-label="Cerrar menú">✕</button>
-      <a href="#catalogo">Catálogo</a>
-      <a href="#promociones">Promociones</a>
-      <a href="#coleccion">Colección</a>
-      <a href="#comunidad">Comunidad</a>
-      <a href="#contacto">Contacto</a>
-      <span class="nav-indicator" id="navIndicator"></span>
-    </nav>
-    <div class="nav-actions">
-      <button class="cart-btn" id="cartBtn" aria-label="Ver carrito">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.2 11.4A2 2 0 0 0 9.16 17H18a2 2 0 0 0 1.96-1.6L21.5 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="21" r="1.4" fill="currentColor"/><circle cx="18" cy="21" r="1.4" fill="currentColor"/></svg>
-        <span class="cart-count" id="cartCount">0</span>
-      </button>
-      <a href="https://wa.me/50252554758" target="_blank" class="btn btn-sm">Escribir por WhatsApp</a>
-      <button class="burger" id="burgerBtn" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  body {
+    background: #F8FAF8;
+    padding-bottom: 90px;
+  }
+
+  /* Header específico de Viveros */
+  .viveros-topbar {
+    background: var(--wholesale-dark);
+    color: #FFFFFF;
+    padding: .85rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 3px solid #10B981;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .viveros-topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+
+  .viveros-topbar-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #FFFFFF;
+  }
+
+  .viveros-badge-pill {
+    background: #10B981;
+    color: #04281B;
+    font-family: 'Space Mono', monospace;
+    font-size: .68rem;
+    font-weight: 700;
+    padding: .2rem .55rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+
+  .viveros-wa-quick {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    background: #25D366;
+    color: #FFFFFF;
+    font-family: 'Space Mono', monospace;
+    font-size: .78rem;
+    font-weight: 700;
+    padding: .45rem .85rem;
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform .15s ease;
+  }
+  .viveros-wa-quick:hover {
+    transform: scale(1.03);
+  }
+
+  @media (max-width: 640px) {
+    .viveros-topbar {
+      padding: .65rem .9rem;
+      gap: .6rem;
+    }
+    .viveros-topbar-brand {
+      gap: .55rem;
+      min-width: 0;
+      flex: 1;
+    }
+    .viveros-topbar-logo {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+    .viveros-topbar-title-row {
+      flex-wrap: wrap;
+      gap: .3rem !important;
+    }
+    .viveros-badge-pill {
+      font-size: .56rem;
+      padding: .14rem .45rem;
+      white-space: nowrap;
+    }
+    .viveros-topbar-sub {
+      font-size: .6rem !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .viveros-wa-quick {
+      padding: .42rem .72rem;
+      font-size: .72rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .viveros-wa-extra {
+      display: none;
+    }
+  }
+
+  /* Hero Section B2B */
+  .viveros-hero {
+    background: linear-gradient(180deg, #EBF5F0 0%, #F8FAF8 100%);
+    border-bottom: var(--line);
+    padding: clamp(2rem, 4vw, 3.2rem) 1.25rem;
+  }
+
+  .viveros-hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .viveros-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1.5px solid #241D16;
+    padding: .3rem .75rem;
+    font-family: 'Space Mono', monospace;
+    font-size: .72rem;
+    font-weight: 700;
+    box-shadow: 2px 2px 0 #241D16;
+    margin-bottom: .85rem;
+    text-transform: uppercase;
+  }
+
+  .viveros-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 3.8vw, 2.7rem);
+    line-height: 1.15;
+    margin: 0 0 .75rem;
+    color: var(--wholesale-dark);
+  }
+
+  .viveros-desc {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink-70);
+    max-width: 68ch;
+    margin: 0 0 1.5rem;
+  }
+
+  .viveros-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: .85rem;
+    margin-top: 1.2rem;
+  }
+
+  .viveros-benefit-card {
+    background: #FFFFFF;
+    border: var(--line);
+    box-shadow: var(--shadow-hard-sm);
+    padding: .9rem 1rem;
+    border-radius: var(--radius-card);
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+  }
+
+  .viveros-benefit-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .viveros-benefit-title {
+    font-family: 'Space Mono', monospace;
+    font-size: .78rem;
+    font-weight: 700;
+    margin: 0 0 .2rem;
+    color: var(--wholesale-dark);
+  }
+
+  .viveros-benefit-text {
+    font-size: .82rem;
+    color: var(--ink-70);
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  /* Barra de Búsqueda y Filtros */
+  .viveros-controls {
+    max-width: 1100px;
+    margin: 1.5rem auto 1rem;
+    padding: 0 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .viveros-search-wrap {
+    flex: 1 1 280px;
+    position: relative;
+  }
+
+  .viveros-search-input {
+    width: 100%;
+    border: var(--line);
+    box-shadow: var(--shadow-hard-sm);
+    padding: .65rem 1rem .65rem 2.4rem;
+    font-family: inherit;
+    font-size: .9rem;
+    background: #FFFFFF;
+    outline: none;
+  }
+  .viveros-search-icon {
+    position: absolute;
+    left: .8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: .95rem;
+    opacity: .5;
+  }
+
+  .viveros-categories-scroll {
+    display: flex;
+    gap: .5rem;
+    overflow-x: auto;
+    padding-bottom: .25rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .viveros-cat-chip {
+    background: #FFFFFF;
+    border: var(--line);
+    box-shadow: 2px 2px 0 #241D16;
+    padding: .4rem .85rem;
+    font-family: 'Space Mono', monospace;
+    font-size: .74rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .viveros-cat-chip.active {
+    background: var(--wholesale-dark);
+    color: #FFFFFF;
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 #241D16;
+  }
+
+  /* Grid de Productos Mayoristas */
+  .viveros-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  .viveros-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.4rem;
+    margin-top: 1.2rem;
+  }
+
+  .viveros-card {
+    background: #FFFFFF;
+    border: var(--line);
+    box-shadow: var(--shadow-hard);
+    border-radius: var(--radius-card);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .viveros-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hard-lg);
+  }
+
+  .viveros-card-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--sage-100);
+    overflow: hidden;
+    border-bottom: var(--line);
+  }
+
+  .viveros-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s ease;
+  }
+  .viveros-card:hover .viveros-card-media img {
+    transform: scale(1.04);
+  }
+
+  .viveros-card-tag {
+    position: absolute;
+    top: .6rem;
+    left: .6rem;
+    background: var(--wholesale-dark);
+    color: #10B981;
+    border: 1.5px solid #241D16;
+    font-family: 'Space Mono', monospace;
+    font-size: .66rem;
+    font-weight: 700;
+    padding: .2rem .5rem;
+    box-shadow: 2px 2px 0 #241D16;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+
+  .viveros-margin-pill {
+    position: absolute;
+    bottom: .6rem;
+    right: .6rem;
+    background: #DCFCE7;
+    color: #15803D;
+    border: 1px solid #86EFAC;
+    font-family: 'Space Mono', monospace;
+    font-size: .68rem;
+    font-weight: 700;
+    padding: .22rem .55rem;
+    border-radius: 999px;
+  }
+
+  .viveros-card-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .viveros-card-cat {
+    font-family: 'Space Mono', monospace;
+    font-size: .68rem;
+    text-transform: uppercase;
+    color: var(--ink-45);
+    letter-spacing: .06em;
+    margin-bottom: .25rem;
+  }
+
+  .viveros-card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    line-height: 1.25;
+    margin: 0 0 .2rem;
+    color: var(--wholesale-dark);
+  }
+
+  .viveros-card-latin {
+    font-size: .82rem;
+    font-style: italic;
+    color: var(--ink-70);
+    margin: 0 0 .8rem;
+  }
+
+  .viveros-price-box {
+    background: #F4FAF7;
+    border: 1.5px dashed #4B9E7B;
+    border-radius: 4px;
+    padding: .65rem .75rem;
+    margin-bottom: .9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .viveros-price-wholesale {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .viveros-price-label {
+    font-family: 'Space Mono', monospace;
+    font-size: .65rem;
+    text-transform: uppercase;
+    color: #0A5A3C;
+    font-weight: 700;
+  }
+
+  .viveros-price-amount {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #04281B;
+    line-height: 1.1;
+  }
+
+  .viveros-price-retail {
+    text-align: right;
+  }
+  .viveros-retail-label {
+    font-family: 'Space Mono', monospace;
+    font-size: .62rem;
+    color: var(--ink-45);
+    text-transform: uppercase;
+  }
+  .viveros-retail-amount {
+    font-family: 'Space Mono', monospace;
+    font-size: .88rem;
+    color: var(--ink-70);
+    text-decoration: line-through;
+  }
+
+  /* Selector de Cantidades Mayorista */
+  .viveros-card-actions {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+
+  .viveros-qty-control {
+    display: inline-flex;
+    align-items: center;
+    border: var(--line);
+    background: #FFFFFF;
+    box-shadow: 2px 2px 0 #241D16;
+  }
+
+  .viveros-qty-btn {
+    width: 32px;
+    height: 34px;
+    background: #F1F5F9;
+    border: none;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .viveros-qty-btn:hover {
+    background: #E2E8F0;
+  }
+
+  .viveros-qty-input {
+    width: 44px;
+    height: 34px;
+    border: none;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: .95rem;
+    outline: none;
+  }
+
+  .viveros-btn-add {
+    flex: 1;
+    background: var(--wholesale-dark);
+    color: #FFFFFF;
+    border: var(--line);
+    box-shadow: 2px 2px 0 #241D16;
+    padding: .5rem .75rem;
+    font-family: 'Space Mono', monospace;
+    font-size: .76rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    transition: all .15s ease;
+  }
+  .viveros-btn-add:hover {
+    background: #0A5A3C;
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 #241D16;
+  }
+
+  /* Barra Flotante Inferior de Pedido (Sticky Bar) */
+  .viveros-sticky-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    border-top: var(--line);
+    box-shadow: 0 -4px 15px rgba(0,0,0,.08);
+    padding: .75rem 1.25rem;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .viveros-sticky-left {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .viveros-sticky-stat {
+    display: flex;
+    flex-direction: column;
+  }
+  .viveros-sticky-label {
+    font-family: 'Space Mono', monospace;
+    font-size: .66rem;
+    text-transform: uppercase;
+    color: var(--ink-70);
+  }
+  .viveros-sticky-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--wholesale-dark);
+  }
+
+  .viveros-min-progress-wrap {
+    display: none;
+  }
+  @media(min-width: 640px) {
+    .viveros-min-progress-wrap {
+      display: block;
+      min-width: 170px;
+    }
+  }
+
+  .viveros-min-progress-text {
+    font-family: 'Space Mono', monospace;
+    font-size: .68rem;
+    margin-bottom: .2rem;
+    display: flex;
+    justify-content: space-between;
+  }
+  .viveros-min-progress-bar {
+    height: 8px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid #CBD5E1;
+  }
+  .viveros-min-progress-fill {
+    height: 100%;
+    background: #10B981;
+    width: 0%;
+    transition: width .3s ease;
+  }
+
+  .viveros-sticky-actions {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+
+  .viveros-btn-view-order {
+    background: #FFFFFF;
+    border: var(--line);
+    box-shadow: 2px 2px 0 #241D16;
+    padding: .65rem 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: .8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .viveros-btn-send-wa {
+    background: #25D366;
+    color: #FFFFFF;
+    border: var(--line);
+    box-shadow: 2px 2px 0 #241D16;
+    padding: .65rem 1.2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: .82rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    cursor: pointer;
+    transition: transform .15s ease;
+  }
+  .viveros-btn-send-wa:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Modal de Revisión de Pedido */
+  .viveros-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.6);
+    backdrop-filter: blur(2px);
+    z-index: 100;
+  }
+  .viveros-modal-overlay.open {
+    display: block;
+  }
+
+  .viveros-modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 92%;
+    max-width: 620px;
+    max-height: 88vh;
+    background: #FFFFFF;
+    border: var(--line);
+    box-shadow: var(--shadow-hard-lg);
+    z-index: 101;
+    flex-direction: column;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+  .viveros-modal.open {
+    display: flex;
+  }
+
+  .viveros-modal-head {
+    background: var(--wholesale-dark);
+    color: #FFFFFF;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .viveros-modal-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    margin: 0;
+  }
+  .viveros-modal-close {
+    background: none;
+    border: none;
+    color: #FFFFFF;
+    font-size: 1.3rem;
+    cursor: pointer;
+  }
+
+  .viveros-modal-body {
+    padding: 1.25rem;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .viveros-order-list {
+    margin-bottom: 1.25rem;
+  }
+  .viveros-order-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .65rem 0;
+    border-bottom: 1px dashed #E2E8F0;
+  }
+  .viveros-order-row-info {
+    flex: 1;
+  }
+  .viveros-order-row-name {
+    font-weight: 700;
+    font-size: .92rem;
+    color: var(--wholesale-dark);
+  }
+  .viveros-order-row-calc {
+    font-family: 'Space Mono', monospace;
+    font-size: .75rem;
+    color: var(--ink-70);
+  }
+  .viveros-order-row-price {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: .95rem;
+    color: var(--wholesale-dark);
+  }
+  .viveros-order-remove-btn {
+    background: none;
+    border: none;
+    color: #DC2626;
+    font-size: .85rem;
+    cursor: pointer;
+    padding: .2rem;
+  }
+
+  .viveros-form-field {
+    margin-bottom: .85rem;
+  }
+  .viveros-form-label {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: .72rem;
+    text-transform: uppercase;
+    margin-bottom: .3rem;
+    font-weight: 700;
+    color: var(--wholesale-dark);
+  }
+  .viveros-form-input {
+    width: 100%;
+    border: var(--line);
+    padding: .6rem .8rem;
+    font-family: inherit;
+    font-size: .88rem;
+    box-sizing: border-box;
+    border-radius: var(--radius-card);
+  }
+
+  .viveros-empty-state {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    color: var(--ink-70);
+  }
+
+  /* Pantalla de bloqueo por contraseña */
+  .viveros-auth-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: linear-gradient(145deg, #031B12 0%, #063D28 60%, #0A5A3C 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+  }
+  .viveros-auth-gate.hidden {
+    display: none;
+  }
+  .viveros-auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: #FFFFFF;
+    border: var(--line);
+    box-shadow: 6px 6px 0 #02120C;
+    border-radius: var(--radius-card);
+    padding: 2rem 1.75rem;
+    text-align: center;
+  }
+  .viveros-auth-logo {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--wholesale-dark);
+    margin: 0 auto .9rem;
+    display: block;
+  }
+  .viveros-auth-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: .68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    background: var(--wholesale-gold-bg);
+    color: var(--wholesale-gold);
+    border: 1px solid #F59E0B;
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    margin-bottom: .75rem;
+  }
+  .viveros-auth-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.55rem;
+    color: var(--wholesale-dark);
+    margin: 0 0 .5rem;
+    line-height: 1.2;
+  }
+  .viveros-auth-subtitle {
+    font-size: .88rem;
+    color: var(--ink-70);
+    margin: 0 0 1.4rem;
+    line-height: 1.45;
+  }
+  .viveros-auth-input-wrap {
+    position: relative;
+    margin-bottom: .85rem;
+  }
+  .viveros-auth-input {
+    width: 100%;
+    border: var(--line);
+    padding: .78rem 2.8rem .78rem .95rem;
+    font-family: 'Space Mono', monospace;
+    font-size: .95rem;
+    border-radius: var(--radius-card);
+    box-sizing: border-box;
+    outline: none;
+  }
+  .viveros-auth-input:focus {
+    border-color: var(--wholesale-green);
+    box-shadow: 0 0 0 3px rgba(10, 90, 60, .15);
+  }
+  .viveros-auth-toggle {
+    position: absolute;
+    right: .6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.05rem;
+    padding: .25rem;
+    color: var(--ink-70);
+  }
+  .viveros-auth-btn {
+    width: 100%;
+    background: var(--wholesale-green);
+    color: #FFFFFF;
+    border: var(--line);
+    box-shadow: 3px 3px 0 #241D16;
+    padding: .82rem 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: .86rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: var(--radius-card);
+    transition: transform .15s ease;
+  }
+  .viveros-auth-btn:hover {
+    transform: translateY(-1px);
+  }
+  .viveros-auth-error {
+    display: none;
+    margin-top: .75rem;
+    padding: .55rem .75rem;
+    background: #FEF2F2;
+    border: 1px solid #FCA5A5;
+    color: #B91C1C;
+    font-family: 'Space Mono', monospace;
+    font-size: .75rem;
+    border-radius: 4px;
+  }
+  .viveros-auth-error.visible {
+    display: block;
+  }
+  .viveros-auth-footer {
+    margin-top: 1.35rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid #E2E8F0;
+    font-size: .8rem;
+    color: var(--ink-70);
+  }
+  .viveros-auth-wa-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin-top: .55rem;
+    color: #0A5A3C;
+    font-family: 'Space Mono', monospace;
+    font-size: .76rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1.5px solid #0A5A3C;
+    padding-bottom: 1px;
+  }
+</style>
+</head>
+<body style="overflow:hidden;">
+
+<!-- PANTALLA DE ACCESO PRIVADO -->
+<div class="viveros-auth-gate" id="viverosAuthGate" role="dialog" aria-modal="true" aria-label="Acceso exclusivo para viveros y revendedores">
+  <div class="viveros-auth-card">
+    <img src="../logo.jpg" alt="Guategreen" class="viveros-auth-logo">
+    <span class="viveros-auth-badge">Acceso Privado Mayorista</span>
+    <h2 class="viveros-auth-title">Portal Viveros &amp; Revendedores</h2>
+    <p class="viveros-auth-subtitle">
+      Ingresa la contraseña vigente para ver precios de mayoreo y armar tu pedido.
+    </p>
+    <form id="viverosAuthForm" autocomplete="off">
+      <div class="viveros-auth-input-wrap">
+        <input type="password" id="viverosAuthInput" class="viveros-auth-input" placeholder="Contraseña de acceso" required autofocus>
+        <button type="button" class="viveros-auth-toggle" id="viverosAuthToggle" aria-label="Mostrar u ocultar contraseña" title="Mostrar/ocultar">👁️</button>
+      </div>
+      <button type="submit" class="viveros-auth-btn">🔓 Ingresar al Catálogo</button>
+      <div class="viveros-auth-error" id="viverosAuthError">
+        Contraseña incorrecta. Verifica con Guategreen e intenta de nuevo.
+      </div>
+    </form>
+    <div class="viveros-auth-footer">
+      <div>¿Eres vivero o revendedor y aún no tienes la clave?</div>
+      <a href="https://wa.me/50252554758?text=Hola%20Guategreen%2C%20soy%20revendedor%2Fvivero%20y%20me%20gustar%C3%ADa%20solicitar%20la%20contrase%C3%B1a%20para%20el%20cat%C3%A1logo%20mayorista." target="_blank" class="viveros-auth-wa-link">
+        <span>📲</span> <span>Solicitar clave por WhatsApp</span>
+      </a>
     </div>
   </div>
-</header>
-
-<!-- ================= CARRITO ================= -->
-<div class="cart-overlay" id="cartOverlay"></div>
-<aside class="cart-panel" id="cartPanel" aria-label="Carrito de compras">
-  <div class="cart-head">
-    <span class="eyebrow" style="margin:0">Tu selección</span>
-    <button class="cart-close" id="cartClose" aria-label="Cerrar carrito">✕</button>
-  </div>
-  <div class="cart-items" id="cartItems"></div>
-  <div class="cart-upsell" id="cartUpsell"></div>
-  <div class="cart-foot">
-    <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">Q0.00</span></div>
-    <a href="https://wa.me/50252554758" id="cartCheckout" target="_blank" class="btn btn-block">Apartar por WhatsApp →</a>
-  </div>
-</aside>
-
-<!-- ================= MODAL DETALLE DE PRODUCTO ================= -->
-<div class="modal-overlay" id="modalOverlay"></div>
-<div class="modal-card" id="productModal" role="dialog" aria-modal="true" aria-label="Detalles del espécimen">
-  <button class="modal-close" id="modalClose" aria-label="Cerrar ventana">✕</button>
-  <div class="modal-body" id="modalBody"></div>
 </div>
 
-<!-- ================= MODAL LOGIN ADMIN ================= -->
-<div class="admin-login-overlay" id="adminLoginOverlay"></div>
-<div class="admin-login-card" id="adminLoginModal" role="dialog" aria-modal="true" aria-label="Acceso de Administración">
-  <button class="modal-close" id="adminLoginClose" aria-label="Cerrar ventana">✕</button>
-  <div class="admin-login-body">
-    <div style="text-align:center;margin-bottom:1.2rem">
-      <span class="mono" style="font-size:.75rem;color:var(--sage-700);letter-spacing:.12em">GUATEGREEN ADMIN</span>
-      <h2 class="serif" style="margin:.4rem 0 0;font-size:1.5rem">Panel de Control</h2>
-    </div>
-    <form id="adminLoginForm">
-      <div style="margin-bottom:1rem">
-        <label for="adminPasswordInput" class="mono" style="font-size:.76rem;display:block;margin-bottom:.4rem">Contraseña de acceso</label>
-        <input type="password" id="adminPasswordInput" class="admin-input" placeholder="Ingresa clave..." required autocomplete="current-password">
+<!-- TOPBAR B2B -->
+<header class="viveros-topbar">
+  <div class="viveros-topbar-brand">
+    <img src="../logo.jpg" alt="Guategreen" class="viveros-topbar-logo">
+    <div style="min-width:0">
+      <div class="viveros-topbar-title-row" style="display:flex;align-items:center;gap:.5rem">
+        <strong style="font-family:'Fraunces',serif;font-size:1.1rem;letter-spacing:.02em">Guategreen</strong>
       </div>
-      <div id="adminLoginError" class="admin-error" style="display:none;margin-bottom:.8rem">Contraseña incorrecta. Inténtalo de nuevo.</div>
-      <button type="submit" class="btn btn-block">Ingresar al Panel →</button>
+      <div class="viveros-topbar-sub" style="font-family:'Space Mono',monospace;font-size:.65rem;color:#A7F3D0">Precios Mayoristas Directos</div>
+    </div>
+  </div>
+  <a href="https://wa.me/50252554758?text=Hola%20Guategreen%2C%20soy%20de%20un%20vivero%20y%20tengo%20una%20consulta%20sobre%20el%20cat%C3%A1logo%20mayorista" target="_blank" class="viveros-wa-quick">
+    <span>💬</span> <span>WhatsApp<span class="viveros-wa-extra"> Directo</span></span>
+  </a>
+</header>
+
+<!-- HERO B2B -->
+<section class="viveros-hero">
+  <div class="viveros-hero-inner">
+    <span class="viveros-eyebrow">🌱 Catálogo Especial para Viveros & Revendedores</span>
+    <h1 class="viveros-title">Plantas Exóticas por Mayor: <i>Margen y Calidad</i> para tu Negocio</h1>
+    <p class="viveros-desc">
+      Ponemos a tu disposición plantas exóticas de alta demanda, aclimatadas en sustrato <strong>Chunky Soil Premium</strong>, listas para exhibición y venta inmediata en tu vivero. Precios de volumen y pedidos directos en 1 clic.
+    </p>
+
+    <!-- Beneficios clave -->
+    <div class="viveros-benefits-grid">
+      <div class="viveros-benefit-card">
+        <div class="viveros-benefit-icon">📦</div>
+        <div>
+          <div class="viveros-benefit-title" id="heroMinOrderTitle">Pedido Mínimo Q500</div>
+          <p class="viveros-benefit-text">Puedes armar tu pedido combinando las variedades que prefieras.</p>
+        </div>
+      </div>
+      <div class="viveros-benefit-card">
+        <div class="viveros-benefit-icon">📈</div>
+        <div>
+          <div class="viveros-benefit-title">Márgenes Atractivos</div>
+          <p class="viveros-benefit-text">Obtén entre un 40% y 100% de margen respecto al precio sugerido.</p>
+        </div>
+      </div>
+      <div class="viveros-benefit-card">
+        <div class="viveros-benefit-icon">🚚</div>
+        <div>
+          <div class="viveros-benefit-title">Entregas en tu Sector</div>
+          <p class="viveros-benefit-text" id="heroDeliveryText">Rutas semanales de entrega directa a tu vivero o punto convenido.</p>
+        </div>
+      </div>
+      <div class="viveros-benefit-card">
+        <div class="viveros-benefit-icon">🌿</div>
+        <div>
+          <div class="viveros-benefit-title">100% Enraizadas</div>
+          <p class="viveros-benefit-text">Plantas saludables garantizadas, listas para reventa sin merma.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTROLES: BÚSQUEDA Y CATEGORÍAS -->
+<div class="viveros-controls">
+  <div class="viveros-search-wrap">
+    <span class="viveros-search-icon">🔍</span>
+    <input type="text" id="viverosSearchInput" class="viveros-search-input" placeholder="Buscar por nombre común o botánico...">
+  </div>
+  <div class="viveros-categories-scroll" id="viverosCatChips">
+    <button class="viveros-cat-chip active" data-cat="Todas">Todas</button>
+    <button class="viveros-cat-chip" data-cat="Monstera">Monstera</button>
+    <button class="viveros-cat-chip" data-cat="Philodendron">Philodendron</button>
+    <button class="viveros-cat-chip" data-cat="Caladium">Caladium</button>
+    <button class="viveros-cat-chip" data-cat="Alocasia">Alocasia</button>
+    <button class="viveros-cat-chip" data-cat="Otros">Otros</button>
+  </div>
+</div>
+
+<!-- GRID DE PRODUCTOS -->
+<main class="viveros-container">
+  <div id="viverosProductGrid" class="viveros-grid">
+    <div style="grid-column:1/-1;text-align:center;padding:3rem;">
+      <span class="mono" style="font-size:.9rem;color:var(--ink-70)">Cargando catálogo mayorista...</span>
+    </div>
+  </div>
+</main>
+
+<!-- BARRA FLOTANTE DE PEDIDO (STICKY FOOTER) -->
+<div class="viveros-sticky-bar" id="viverosStickyBar">
+  <div class="viveros-sticky-left">
+    <div class="viveros-sticky-stat">
+      <span class="viveros-sticky-label">Plantas seleccionadas</span>
+      <span class="viveros-sticky-val" id="barTotalQty">0 uds</span>
+    </div>
+    <div class="viveros-sticky-stat">
+      <span class="viveros-sticky-label">Subtotal estimado</span>
+      <span class="viveros-sticky-val" style="color:#0A5A3C" id="barTotalAmount">Q 0.00</span>
+    </div>
+    <div class="viveros-min-progress-wrap">
+      <div class="viveros-min-progress-text">
+        <span id="barProgressStatus">Mínimo: Q500</span>
+        <span id="barProgressPercent">0%</span>
+      </div>
+      <div class="viveros-min-progress-bar">
+        <div class="viveros-min-progress-fill" id="barProgressFill"></div>
+      </div>
+    </div>
+  </div>
+  <div class="viveros-sticky-actions">
+    <button type="button" class="viveros-btn-view-order" id="btnOpenOrderModal">
+      📋 Ver Detalle (<span id="btnOrderBadge">0</span>)
+    </button>
+    <button type="button" class="viveros-btn-send-wa" id="btnQuickSendWA">
+      <span>📲</span> <span>Enviar Pedido por WhatsApp</span>
+    </button>
+  </div>
+</div>
+
+<!-- MODAL REVISIÓN DE PEDIDO -->
+<div class="viveros-modal-overlay" id="viverosModalOverlay"></div>
+<div class="viveros-modal" id="viverosOrderModal" role="dialog" aria-modal="true" aria-label="Revisión de Pedido Mayorista">
+  <div class="viveros-modal-head">
+    <h2 class="viveros-modal-title">Revisión de Pedido Mayorista</h2>
+    <button class="viveros-modal-close" id="btnCloseOrderModal" aria-label="Cerrar modal">✕</button>
+  </div>
+  <div class="viveros-modal-body">
+    <div id="viverosOrderItemsList" class="viveros-order-list">
+      <!-- Elementos generados dinámicamente -->
+    </div>
+
+    <div style="background:#F8FAF8;border:1.5px solid #E2E8F0;padding:1rem;margin-bottom:1.2rem;border-radius:4px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:.4rem;font-family:'Space Mono',monospace;font-size:.85rem;">
+        <span>Total de unidades:</span>
+        <strong id="modalSummaryUnits">0 unidades</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:1.15rem;font-weight:700;color:var(--wholesale-dark);">
+        <span>Total Mayorista:</span>
+        <span id="modalSummaryTotal">Q 0.00</span>
+      </div>
+      <div id="modalMinAlert" style="margin-top:.6rem;font-size:.78rem;font-family:'Space Mono',monospace;color:#B45309;display:none;">
+        ⚠️ Recuerda que el pedido mínimo recomendado es de Q500 para entrega en vivero.
+      </div>
+    </div>
+
+    <!-- Formulario de Identificación del Vivero -->
+    <form id="viverosOrderForm">
+      <div class="viveros-form-field">
+        <label class="viveros-form-label" for="orderViveroName">Nombre de tu Vivero o Negocio *</label>
+        <input type="text" id="orderViveroName" class="viveros-form-input" placeholder="Ej. Vivero La Floresta" required>
+      </div>
+      <div class="viveros-form-field">
+        <label class="viveros-form-label" for="orderContactPerson">Nombre del Encargado / Contacto *</label>
+        <input type="text" id="orderContactPerson" class="viveros-form-input" placeholder="Ej. Juan Pérez" required>
+      </div>
+      <div class="viveros-form-field">
+        <label class="viveros-form-label" for="orderLocation">Ubicación / Sector del Vivero *</label>
+        <input type="text" id="orderLocation" class="viveros-form-input" placeholder="Ej. Carretera a El Salvador, Km 14" required>
+      </div>
+      <div class="viveros-form-field">
+        <label class="viveros-form-label" for="orderNotes">Notas adicionales o fecha preferida de entrega</label>
+        <textarea id="orderNotes" class="viveros-form-input" rows="2" placeholder="Ej. Entregar en la mañana / avisar antes de llegar..."></textarea>
+      </div>
+
+      <button type="submit" class="viveros-btn-send-wa" style="width:100%;justify-content:center;padding:.85rem;font-size:.92rem;margin-top:.5rem;">
+        <span>📲</span> <span>Confirmar y Enviar a WhatsApp</span>
+      </button>
     </form>
   </div>
 </div>
 
-<!-- ================= MODAL PANEL ADMIN (REDISEÑADO) ================= -->
-<div class="admin-panel-overlay" id="adminPanelOverlay"></div>
-<div class="admin-panel-card" id="adminPanelModal" role="dialog" aria-modal="true" aria-label="Panel de Administración Guategreen">
-  <!-- Cabecera estilo Dashboard -->
-  <div class="admin-header-bar">
-    <div class="admin-header-title">
-      <div class="admin-badge-icon">🌿</div>
-      <div>
-        <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
-          <h2 class="admin-main-title">Panel de Administración</h2>
-          <span class="admin-brand-tag">Guategreen GT</span>
-        </div>
-        <p class="admin-main-sub">Gestión intuitiva de inventario, precios y cierre de ventas por WhatsApp</p>
-      </div>
-    </div>
-    <div class="admin-header-actions">
-      <button type="button" id="adminMaintenanceQuickBtn" class="admin-pill-btn" style="background:#DCFCE7;color:#15803D;border:1px solid #86EFAC;font-weight:700;" title="Activar o desactivar pantalla de En Construcción para visitantes">
-        🟢 Tienda Pública
-      </button>
-      <div class="admin-tab-pills">
-        <button class="admin-pill-btn active" data-tab="tabInventario">📦 Inventario & Precios</button>
-        <button class="admin-pill-btn" data-tab="tabViveros">🌱 Catálogo Viveros</button>
-        <button class="admin-pill-btn" data-tab="tabHero">🖼️ Portada (Hero)</button>
-        <button class="admin-pill-btn" data-tab="tabBanners">📢 Banners & Promos</button>
-        <button class="admin-pill-btn" data-tab="tabConfiguracion">⚙️ Configuración</button>
-      </div>
-      <button class="admin-close-circle" id="adminPanelClose" aria-label="Cerrar panel">✕</button>
-    </div>
-  </div>
+<!-- SCRIPTS: Datos de productos y lógica de pedidos B2B -->
+<script src="../products-data.js?v=73.0"></script>
+<script>
+(function() {
+  const SUPABASE_URL = 'https://jdtahguwisfekeifrond.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpkdGFoZ3V3aXNmZWtlaWZyb25kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc5MzkyNzUsImV4cCI6MjEwMzUxNTI3NX0.Ev48abAqnjkVVH8ZG4uUvhIDyefEoOF3gBQYgP8VwG4';
+  const VIVEROS_STORAGE_KEY = 'guategreen_viveros_config_v1';
+  const ORDER_STORAGE_KEY = 'guategreen_viveros_cart_v1';
 
-  <div class="admin-panel-content-wrap">
-    <!-- PESTAÑA 1: INVENTARIO & PRECIOS -->
-    <div class="admin-tab-page active" id="tabInventario">
-      <!-- Tarjetas de Métricas KPI -->
-      <div class="admin-kpi-grid">
-        <div class="admin-kpi-card">
-          <div class="kpi-info">
-            <span class="kpi-label">Total Productos</span>
-            <span class="kpi-val" id="kpiTotalProds">0</span>
-          </div>
-          <div class="kpi-icon-box kpi-box-blue">📦</div>
-        </div>
-        <div class="admin-kpi-card">
-          <div class="kpi-info">
-            <span class="kpi-label">Unidades en Stock</span>
-            <span class="kpi-val text-green" id="kpiTotalStock">0</span>
-          </div>
-          <div class="kpi-icon-box kpi-box-green">📈</div>
-        </div>
-        <div class="admin-kpi-card">
-          <div class="kpi-info">
-            <span class="kpi-label">Alertas de Stock</span>
-            <span class="kpi-val" id="kpiStockAlerts">0</span>
-            <span class="kpi-sub" id="kpiStockAlertsSub">0 agotados / 0 bajos</span>
-          </div>
-          <div class="kpi-icon-box kpi-box-yellow">⚠️</div>
-        </div>
-        <div class="admin-kpi-card">
-          <div class="kpi-info">
-            <span class="kpi-label">Valor del Inventario</span>
-            <span class="kpi-val text-purple" id="kpiTotalValue">Q 0.00</span>
-          </div>
-          <div class="kpi-icon-box kpi-box-pink">💲</div>
-        </div>
-      </div>
+  let supabaseClient = null;
+  if (typeof supabase !== 'undefined' && supabase.createClient) {
+    try {
+      supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    } catch(e) {
+      console.warn('Supabase init fallback:', e);
+    }
+  }
 
-      <!-- Barra de Filtros y Acción -->
-      <div class="admin-filter-bar">
-        <div class="admin-search-box">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="adminSearchInput" placeholder="Buscar por nombre...">
+  // Estado en memoria
+  let viverosConfig = {
+    minOrderTotal: 500,
+    defaultDiscountPercent: 40,
+    deliveryNote: 'Rutas semanales de entrega directa a tu vivero o punto convenido.',
+    whatsappNumber: '50252554758',
+    products: {}
+  };
+
+  let productsList = [];
+  let cart = {}; // { [productId]: quantity }
+  let activeCategory = 'Todas';
+  let searchTerm = '';
+
+  // Cargar configuración guardada
+  function loadLocalViverosConfig() {
+    try {
+      const saved = localStorage.getItem(VIVEROS_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        viverosConfig = { ...viverosConfig, ...parsed, products: { ...viverosConfig.products, ...(parsed.products || {}) } };
+      }
+    } catch(e){}
+  }
+
+  // Cargar carrito de viveros guardado
+  function loadCart() {
+    try {
+      const saved = localStorage.getItem(ORDER_STORAGE_KEY);
+      if (saved) cart = JSON.parse(saved);
+    } catch(e){}
+  }
+
+  function saveCart() {
+    try {
+      localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(cart));
+    } catch(e){}
+    updateStickyBar();
+  }
+
+  // Obtener precio mayorista para un producto
+  function getProductWholesaleInfo(p) {
+    const pId = String(p.id);
+    const defaultDiscount = (Number(viverosConfig.defaultDiscountPercent) || 40) / 100;
+    const retailPrice = Number(p.retailPrice) || Number(p.price) || 0;
+    
+    let wholesalePrice = (p.wholesalePrice !== undefined && p.wholesalePrice !== null && Number(p.wholesalePrice) > 0)
+      ? Number(p.wholesalePrice)
+      : Math.round(retailPrice * (1 - defaultDiscount));
+
+    if (wholesalePrice < 1) wholesalePrice = retailPrice || 1;
+
+    const minQty = Number(p.minQty) || 1;
+    const isEnabled = p.enabled !== false;
+    const profit = Math.max(0, retailPrice - wholesalePrice);
+    const marginPercent = wholesalePrice > 0 ? Math.round((profit / wholesalePrice) * 100) : 0;
+
+    return {
+      wholesalePrice,
+      retailPrice,
+      profit,
+      marginPercent,
+      minQty,
+      isEnabled
+    };
+  }
+
+  // Sincronizar catálogo desde Supabase
+  async function fetchLiveCatalog() {
+    loadLocalViverosConfig();
+
+    if (supabaseClient) {
+      try {
+        const { data: vRow, error: vErr } = await supabaseClient
+          .from('gg_hero')
+          .select('data')
+          .eq('id', 'viveros')
+          .maybeSingle();
+
+        if (!vErr && vRow && vRow.data) {
+          viverosConfig = { ...viverosConfig, ...vRow.data };
+          localStorage.setItem(VIVEROS_STORAGE_KEY, JSON.stringify(viverosConfig));
+        }
+      } catch(e) {
+        console.warn('Error fetching live viveros data from cloud:', e);
+      }
+    }
+
+    if (Array.isArray(viverosConfig.products) && viverosConfig.products.length > 0) {
+      productsList = [...viverosConfig.products];
+    } else {
+      let prods = [];
+      if (window.GUATEGREEN_PRODUCTS && Array.isArray(window.GUATEGREEN_PRODUCTS)) {
+        prods = [...window.GUATEGREEN_PRODUCTS];
+      }
+      const disc = (viverosConfig.defaultDiscountPercent || 40) / 100;
+      productsList = prods.map((p, idx) => ({
+        id: 'vp_' + p.id,
+        name: p.name,
+        latin: p.latin || '',
+        cat: p.cat || 'Monstera',
+        wholesalePrice: Math.round((Number(p.price) || 0) * (1 - disc)),
+        retailPrice: Number(p.price) || 0,
+        minQty: 1,
+        stock: p.stock || 'Disponible',
+        order: idx + 1,
+        description: p.description || '',
+        images: p.images || [],
+        enabled: true
+      }));
+    }
+
+    productsList.sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
+
+    applyConfigTexts();
+    updateCategoryChips();
+    renderProducts();
+    updateStickyBar();
+  }
+
+  function updateCategoryChips() {
+    const container = document.getElementById('viverosCatChips');
+    if (!container) return;
+
+    const cats = ['Todas'];
+    productsList.forEach(p => {
+      const c = p.cat ? p.cat.trim() : '';
+      if (c && !cats.includes(c)) cats.push(c);
+    });
+
+    ['Monstera', 'Philodendron', 'Caladium', 'Alocasia', 'Otros'].forEach(c => {
+      if (!cats.includes(c)) cats.push(c);
+    });
+
+    container.innerHTML = cats.map(c => `
+      <button class="viveros-cat-chip ${activeCategory === c ? 'active' : ''}" data-cat="${c}">${c}</button>
+    `).join('');
+
+    container.querySelectorAll('.viveros-cat-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        container.querySelectorAll('.viveros-cat-chip').forEach(ch => ch.classList.remove('active'));
+        chip.classList.add('active');
+        activeCategory = chip.dataset.cat;
+        renderProducts();
+      });
+    });
+  }
+
+  function applyConfigTexts() {
+    const minTitle = document.getElementById('heroMinOrderTitle');
+    if (minTitle) minTitle.textContent = `Pedido Mínimo Q${viverosConfig.minOrderTotal || 500}`;
+    const delText = document.getElementById('heroDeliveryText');
+    if (delText && viverosConfig.deliveryNote) delText.textContent = viverosConfig.deliveryNote;
+  }
+
+  // Renderizar tarjetas de productos
+  function renderProducts() {
+    const grid = document.getElementById('viverosProductGrid');
+    if (!grid) return;
+
+    let filtered = productsList.filter(p => {
+      const info = getProductWholesaleInfo(p);
+      if (!info.isEnabled) return false;
+
+      if (activeCategory !== 'Todas') {
+        const cat = (p.cat || '').toLowerCase();
+        if (!cat.includes(activeCategory.toLowerCase())) return false;
+      }
+
+      if (searchTerm) {
+        const term = searchTerm.toLowerCase();
+        const matchName = (p.name || '').toLowerCase().includes(term);
+        const matchLatin = (p.latin || '').toLowerCase().includes(term);
+        const matchDesc = (p.description || '').toLowerCase().includes(term);
+        if (!matchName && !matchLatin && !matchDesc) return false;
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div style="grid-column:1/-1;text-align:center;padding:3rem 1.5rem;background:#FFFFFF;border:var(--line);border-radius:12px;">
+          <div style="font-size:2rem;margin-bottom:.5rem;">🌿</div>
+          <h3 class="serif" style="margin:0 0 .5rem;">No se encontraron plantas en esta categoría</h3>
+          <p style="font-size:.88rem;color:var(--ink-70);margin:0;">Prueba seleccionando "Todas" o buscando con otro nombre.</p>
         </div>
-        <select id="adminCatSelect" class="admin-select-filter">
-          <option value="Todas">Todas las Categorías</option>
-          <option value="Monstera">Monstera</option>
-          <option value="Philodendron">Philodendron</option>
-          <option value="Alocasia">Alocasia</option>
-          <option value="Caladium">Caladium</option>
-          <option value="Otros">Otros</option>
-          <option value="Sustratos & Insumos">Sustratos & Insumos</option>
-        </select>
-        <button type="button" class="admin-btn-add-product" id="adminOpenAddModalBtn">
-          <span>+</span> Añadir Nuevo Producto
-        </button>
-      </div>
+      `;
+      return;
+    }
 
-      <!-- Tabla de Datos de Productos -->
-      <div class="admin-table-responsive">
-        <table class="admin-table">
-          <thead>
-            <tr>
-              <th style="width:3.5rem;text-align:center">ORDEN</th>
-              <th>PRODUCTO</th>
-              <th>CATEGORÍA</th>
-              <th>PRECIO</th>
-              <th style="text-align:center">INVENTARIO (STOCK)</th>
-              <th>ESTADO</th>
-              <th style="text-align:right">ACCIONES</th>
-            </tr>
-          </thead>
-          <tbody id="adminTableBody">
-            <!-- Filas dinámicas generadas por JS -->
-          </tbody>
-        </table>
-      </div>
-    </div>
+    grid.innerHTML = filtered.map(p => {
+      const info = getProductWholesaleInfo(p);
+      const pId = String(p.id);
+      const curQty = cart[pId] || 0;
 
-    <!-- PESTAÑA VIVEROS & MAYORISTAS -->
-    <div class="admin-tab-page" id="tabViveros">
-      <!-- Tarjeta 1: Enlace Secreto y Código QR para Salir a Vender -->
-      <div class="admin-settings-card" style="border:2px solid #0A5A3C;background:#F4FAF7;margin-bottom:1.5rem;">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1rem;">
-          <div>
-            <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.25rem;">
-              <h3 class="serif" style="margin:0;color:#04281B;">🌱 Enlace Secreto y Código QR para Viveros</h3>
-              <span class="admin-status-pill" style="background:#FEF3C7;color:#92400E;border:1px solid #FCD34D;">🔒 URL Oculta & Privada</span>
+      // Obtener imagen
+      let imgSrc = '../banner-1.jpg';
+      if (p.images && p.images.length > 0) {
+        const first = p.images[0];
+        const raw = typeof first === 'string' ? first : (first && first.src ? first.src : '');
+        if (raw) {
+          imgSrc = (raw.startsWith('http://') || raw.startsWith('https://') || raw.startsWith('data:')) 
+            ? raw 
+            : ('../' + raw.replace(/^\.\//, '').replace(/^\//, ''));
+        }
+      }
+
+      return `
+        <div class="viveros-card" data-id="${pId}">
+          <div class="viveros-card-media">
+            <img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.src='../favicon.jpg'">
+            <span class="viveros-card-tag">${p.stock || 'Mayorista'}</span>
+            <span class="viveros-margin-pill">Margen +${info.marginPercent}%</span>
+          </div>
+          <div class="viveros-card-body">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin-bottom:.2rem;">
+              <span class="viveros-card-cat">${p.cat || 'Planta Exótica'}</span>
+              ${info.minQty > 1 ? `<span class="mono" style="font-size:.68rem;background:#FEF3C7;color:#92400E;padding:.15rem .45rem;border-radius:4px;font-weight:700;">Mín: ${info.minQty} uds</span>` : ''}
             </div>
-            <p style="font-size:.85rem;color:#17221C;margin:0;max-width:46rem;">
-              Esta página no aparece en el menú público ni en Google. Compártela directamente con los dueños de viveros o imprímeles este código QR en una tarjeta de visita o flyer.
-            </p>
-          </div>
-          <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
-            <a href="viveros/" target="_blank" class="btn btn-sm" style="background:#0A5A3C;border-color:#04281B;color:#FFF;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;">
-              ↗️ Abrir Catálogo Viveros
-            </a>
-          </div>
-        </div>
+            <h3 class="viveros-card-title">${p.name}</h3>
+            <div class="viveros-card-latin">${p.latin || ''}</div>
+            ${p.description ? `<p style="font-size:.76rem;color:var(--ink-70);margin:.3rem 0 .7rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${p.description}</p>` : ''}
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:1.2rem;background:#FFFFFF;padding:1.2rem;border-radius:12px;border:1px solid #CBD5E1;">
-          <div>
-            <label class="mono" style="font-size:.76rem;display:block;margin-bottom:.4rem;font-weight:700;">URL DIRECTA PARA COMPARTIR POR WHATSAPP:</label>
-            <div style="display:flex;gap:.5rem;align-items:center;margin-bottom:.8rem;">
-              <input type="text" id="adminViverosUrlInput" class="admin-input" readonly value="https://guategreen.com/viveros/" style="font-family:'Space Mono',monospace;font-size:.82rem;background:#F8FAF8;font-weight:700;">
-              <button type="button" id="adminCopyViverosUrlBtn" class="btn btn-sm" style="white-space:nowrap;padding:.5rem .9rem;">
-                📋 Copiar Link
+            <div class="viveros-price-box">
+              <div class="viveros-price-wholesale">
+                <span class="viveros-price-label">Precio Vivero</span>
+                <span class="viveros-price-amount">Q ${info.wholesalePrice.toLocaleString()}</span>
+              </div>
+              <div class="viveros-price-retail">
+                <span class="viveros-retail-label">Público Sugerido</span>
+                <span class="viveros-retail-amount">Q ${info.retailPrice.toLocaleString()}</span>
+                <div style="font-size:.7rem;color:#15803D;font-weight:700;">Ganas Q${info.profit.toLocaleString()}</div>
+              </div>
+            </div>
+
+            <div class="viveros-card-actions">
+              <div class="viveros-qty-control">
+                <button type="button" class="viveros-qty-btn" onclick="window.viverosAdjustQty('${pId}', -1)">-</button>
+                <input type="number" class="viveros-qty-input" id="qtyInput_${pId}" value="${curQty}" min="0" onchange="window.viverosSetQty('${pId}', this.value)">
+                <button type="button" class="viveros-qty-btn" onclick="window.viverosAdjustQty('${pId}', 1)">+</button>
+              </div>
+              <button type="button" class="viveros-btn-add" onclick="window.viverosAdjustQty('${pId}', 1)">
+                <span>${curQty > 0 ? '✓ Agregado (' + curQty + ')' : '+ Añadir'}</span>
               </button>
             </div>
-            <p style="font-size:.8rem;color:var(--ink-70);margin:0;line-height:1.45;">
-              💡 <strong>Tip para salir a la calle:</strong> Pega este enlace en tus conversaciones de WhatsApp con encargados de viveros para que elijan sus plantas y te envíen el pedido directo.
-            </p>
           </div>
+        </div>
+      `;
+    }).join('');
+  }
 
-          <div style="display:flex;align-items:center;gap:1.2rem;border-left:1px dashed #CBD5E1;padding-left:1.2rem;">
-            <div style="width:105px;height:105px;background:#FFF;border:1.5px solid #04281B;border-radius:8px;padding:6px;display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 #04281B;flex-shrink:0;">
-              <img id="adminViverosQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Fguategreen.com%2Fviveros%2F" alt="QR Catálogo Viveros" style="width:100%;height:100%;object-fit:contain;">
+  // Métodos globales de cantidad
+  window.viverosAdjustQty = function(id, delta) {
+    const p = productsList.find(item => String(item.id) === String(id));
+    const minQty = p ? (Number(p.minQty) || 1) : 1;
+    const current = Number(cart[id] || 0);
+    let next = current + delta;
+
+    if (delta > 0 && current === 0 && minQty > 1) {
+      next = minQty;
+    } else if (delta < 0 && next < minQty) {
+      next = 0;
+    }
+
+    if (next <= 0) {
+      delete cart[id];
+    } else {
+      cart[id] = next;
+    }
+    const input = document.getElementById(`qtyInput_${id}`);
+    if (input) input.value = next;
+    saveCart();
+    renderProducts();
+  };
+
+  window.viverosSetQty = function(id, val) {
+    const num = Math.max(0, parseInt(val, 10) || 0);
+    if (num === 0) {
+      delete cart[id];
+    } else {
+      cart[id] = num;
+    }
+    saveCart();
+    renderProducts();
+  };
+
+  // Actualizar barra flotante inferior
+  function updateStickyBar() {
+    let totalUnits = 0;
+    let totalQ = 0;
+
+    Object.keys(cart).forEach(id => {
+      const qty = cart[id];
+      const p = productsList.find(item => String(item.id) === String(id));
+      if (p && qty > 0) {
+        const info = getProductWholesaleInfo(p);
+        totalUnits += qty;
+        totalQ += (info.wholesalePrice * qty);
+      }
+    });
+
+    const barTotalQty = document.getElementById('barTotalQty');
+    const barTotalAmount = document.getElementById('barTotalAmount');
+    const btnOrderBadge = document.getElementById('btnOrderBadge');
+    const minTarget = Number(viverosConfig.minOrderTotal) || 500;
+
+    if (barTotalQty) barTotalQty.textContent = `${totalUnits} uds`;
+    if (barTotalAmount) barTotalAmount.textContent = `Q ${totalQ.toLocaleString()}`;
+    if (btnOrderBadge) btnOrderBadge.textContent = totalUnits;
+
+    // Barra de progreso de pedido mínimo
+    const progressFill = document.getElementById('barProgressFill');
+    const progressStatus = document.getElementById('barProgressStatus');
+    const progressPercent = document.getElementById('barProgressPercent');
+
+    const pct = Math.min(100, Math.round((totalQ / minTarget) * 100));
+    if (progressFill) progressFill.style.width = `${pct}%`;
+    if (progressPercent) progressPercent.textContent = `${pct}%`;
+
+    if (progressStatus) {
+      if (totalQ >= minTarget) {
+        progressStatus.innerHTML = '<span style="color:#10B981;font-weight:700;">✓ ¡Mínimo alcanzado!</span>';
+      } else {
+        const remaining = minTarget - totalQ;
+        progressStatus.textContent = `Faltan Q${remaining.toLocaleString()} para el mínimo`;
+      }
+    }
+  }
+
+  // Renderizar modal de pedido
+  function openOrderModal() {
+    const modal = document.getElementById('viverosOrderModal');
+    const overlay = document.getElementById('viverosModalOverlay');
+    const list = document.getElementById('viverosOrderItemsList');
+    if (!modal || !list) return;
+
+    const ids = Object.keys(cart).filter(id => cart[id] > 0);
+    if (ids.length === 0) {
+      list.innerHTML = `
+        <div class="viveros-empty-state">
+          <div style="font-size:2.2rem;margin-bottom:.5rem;">🛒</div>
+          <h4 class="serif" style="margin:0 0 .4rem;">Tu pedido está vacío</h4>
+          <p style="font-size:.85rem;margin:0;">Selecciona las plantas que necesitas en el catálogo antes de enviar.</p>
+        </div>
+      `;
+    } else {
+      let totalQ = 0;
+      let totalUnits = 0;
+
+      list.innerHTML = ids.map(id => {
+        const qty = cart[id];
+        const p = productsList.find(item => String(item.id) === String(id));
+        if (!p) return '';
+        const info = getProductWholesaleInfo(p);
+        const subtotal = info.wholesalePrice * qty;
+        totalQ += subtotal;
+        totalUnits += qty;
+
+        return `
+          <div class="viveros-order-row">
+            <div class="viveros-order-row-info">
+              <div class="viveros-order-row-name">${p.name}</div>
+              <div class="viveros-order-row-calc">${qty} unidades × Q${info.wholesalePrice.toLocaleString()}</div>
             </div>
-            <div>
-              <strong style="display:block;font-size:.88rem;color:#04281B;margin-bottom:.25rem;">Código QR Listo</strong>
-              <p style="font-size:.78rem;color:var(--ink-70);margin:0 0 .6rem;line-height:1.35;">Ideal para imprimir en tarjetas de presentación o adhesivos para tus cajas.</p>
-              <a id="adminDownloadQrBtn" href="https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=https%3A%2F%2Fguategreen.com%2Fviveros%2F" target="_blank" download="QR_Viveros_Guategreen.png" class="btn btn-outline btn-sm" style="font-size:.72rem;padding:.35rem .7rem;">
-                📥 Descargar QR Grande (500px)
-              </a>
-            </div>
+            <div class="viveros-order-row-price">Q ${subtotal.toLocaleString()}</div>
+            <button type="button" class="viveros-order-remove-btn" onclick="window.viverosAdjustQty('${id}', -${qty})" title="Eliminar">✕</button>
           </div>
-        </div>
-      </div>
+        `;
+      }).join('');
 
-      <!-- Tarjeta 2: Condiciones Comerciales Generales -->
-      <div class="admin-settings-card" style="margin-bottom:1.5rem;">
-        <h3 class="serif" style="margin-top:0;margin-bottom:.4rem;">Condiciones Comerciales de Mayoreo</h3>
-        <p style="font-size:.85rem;color:var(--ink-70);margin-bottom:1.2rem;">
-          Define los parámetros mínimos que verán los viveros al ingresar a su portal.
-        </p>
+      const summaryUnits = document.getElementById('modalSummaryUnits');
+      const summaryTotal = document.getElementById('modalSummaryTotal');
+      const minAlert = document.getElementById('modalMinAlert');
 
-        <form id="adminViverosConfigForm">
-          <div class="admin-form-grid">
-            <div>
-              <label class="mono" style="font-size:.76rem;display:block;margin-bottom:.4rem;">Pedido Mínimo en Quetzales (Q)</label>
-              <input type="number" id="viverosMinTotalInput" class="admin-input" min="100" step="50" placeholder="500" value="500" required>
-            </div>
-            <div>
-              <label class="mono" style="font-size:.76rem;display:block;margin-bottom:.4rem;">Descuento por Defecto a Nuevos Productos (%)</label>
-              <div style="display:flex;gap:.5rem;">
-                <input type="number" id="viverosDefaultDiscountInput" class="admin-input" min="10" max="80" placeholder="40" value="40" required>
-                <button type="button" id="viverosApplyDiscountAllBtn" class="btn btn-outline btn-sm" style="white-space:nowrap;font-size:.72rem;">
-                  Aplicar % a todos
-                </button>
-              </div>
-            </div>
-            <div style="grid-column:1/-1;">
-              <label class="mono" style="font-size:.76rem;display:block;margin-bottom:.4rem;">Nota de Entregas y Zonas</label>
-              <input type="text" id="viverosDeliveryNoteInput" class="admin-input" placeholder="Ej. Rutas semanales de entrega directa a tu vivero o punto convenido.">
-            </div>
-          </div>
-          <div style="margin-top:1.2rem;display:flex;justify-content:flex-end;">
-            <button type="submit" class="btn btn-sm">
-              💾 Guardar Condiciones
-            </button>
-          </div>
-        </form>
-      </div>
+      if (summaryUnits) summaryUnits.textContent = `${totalUnits} unidades`;
+      if (summaryTotal) summaryTotal.textContent = `Q ${totalQ.toLocaleString()}`;
 
-      <!-- Tarjeta 3: Catálogo y Productos Exclusivos para Viveros -->
-      <div class="admin-settings-card">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.2rem;">
-          <div>
-            <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;">
-              <h3 class="serif" style="margin:0;font-size:1.25rem;color:#04281B;">🌱 Plantas y Productos para Viveros (Independientes)</h3>
-              <span class="admin-status-pill" style="background:#DCFCE7;color:#15803D;font-weight:700;">Control Total Mayorista</span>
-            </div>
-            <p style="font-size:.85rem;color:var(--ink-70);margin:.3rem 0 0;max-width:48rem;">
-              Las plantas, fotos, descripciones y precios aquí son <strong>100% independientes</strong> del catálogo público minorista. Modifica fotos, añade lotes mayoristas o insumos exclusivos para viveros sin alterar la tienda pública.
-            </p>
-          </div>
-          <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;">
-            <button type="button" id="adminViverosAddBtn" class="btn btn-sm" style="background:#0A5A3C;color:#FFF;border-color:#04281B;display:inline-flex;align-items:center;gap:.4rem;">
-              <span>+</span> <strong>Añadir Planta para Viveros</strong>
-            </button>
-            <button type="button" id="adminViverosImportBtn" class="btn btn-outline btn-sm" style="display:inline-flex;align-items:center;gap:.4rem;" title="Clonar una planta del catálogo público para usarla en viveros">
-              <span>📋</span> Clonar del Catálogo Público
-            </button>
-            <button type="button" id="adminSaveViverosPricesBtn" class="btn btn-sm" style="background:#15803D;color:#FFF;border-color:#04281B;display:inline-flex;align-items:center;gap:.4rem;">
-              <span>💾</span> <strong>Guardar Todo en la Nube</strong>
-            </button>
-          </div>
-        </div>
+      const minTarget = Number(viverosConfig.minOrderTotal) || 500;
+      if (minAlert) {
+        minAlert.style.display = totalQ < minTarget ? 'block' : 'none';
+      }
+    }
 
-        <!-- Barra de Filtros para Viveros -->
-        <div class="admin-filter-bar" style="margin-bottom:1rem;background:#F8FAFC;padding:.8rem;border-radius:10px;border:1px solid #E2E8F0;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;">
-          <div class="admin-search-box" style="flex:1;min-width:200px;">
-            <span class="search-icon">🔍</span>
-            <input type="text" id="adminViverosFilterInput" placeholder="Buscar por nombre común o botánico...">
-          </div>
-          <select id="adminViverosCatSelect" class="admin-select-filter" style="min-width:180px;">
-            <option value="Todas">Todas las Categorías</option>
-            <option value="Monstera">Monstera</option>
-            <option value="Philodendron">Philodendron</option>
-            <option value="Alocasia">Alocasia</option>
-            <option value="Caladium">Caladium</option>
-            <option value="Anthurium & Otros">Anthurium & Otros</option>
-            <option value="Sustratos & Insumos">Sustratos & Insumos</option>
-            <option value="Lotes Mayoreo">Lotes Mayoreo</option>
-            <option value="Otros">Otros</option>
-          </select>
-          <div style="font-size:.82rem;font-family:'Space Mono',monospace;color:#64748B;display:flex;align-items:center;" id="viverosCountBadge">
-            Total: 0 plantas
-          </div>
-        </div>
+    modal.classList.add('open');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
 
-        <div class="admin-table-responsive">
-          <table class="admin-table admin-viveros-table">
-            <thead>
-              <tr>
-                <th style="width:3.5rem;text-align:center">ORDEN</th>
-                <th style="width:4rem;text-align:center">ACTIVO</th>
-                <th>PLANTA (FOTO E INFO)</th>
-                <th>CATEGORÍA</th>
-                <th style="width:130px">PRECIO VIVERO</th>
-                <th style="width:130px">PRECIO PÚBLICO</th>
-                <th style="text-align:center">MARGEN VIVERO</th>
-                <th style="width:90px;text-align:center">MÍNIMO</th>
-                <th style="width:120px">STOCK / LOTE</th>
-                <th style="text-align:right;width:150px">ACCIONES</th>
-              </tr>
-            </thead>
-            <tbody id="adminViverosTableBody">
-              <!-- Filas generadas dinámicamente -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-    <div class="admin-tab-page" id="tabHero">
-      <div class="admin-settings-card">
-        <h3 class="serif" style="margin-top:0">Personalizar Portada Principal (Hero)</h3>
-        <p style="font-size:.88rem;color:var(--ink-70);margin-bottom:1.4rem">
-          Cambia la fotografía destacada, nombre de la especie, precios y textos principales que ven los clientes al entrar a tu sitio web.
-        </p>
+  function closeOrderModal() {
+    const modal = document.getElementById('viverosOrderModal');
+    const overlay = document.getElementById('viverosModalOverlay');
+    if (modal) modal.classList.remove('open');
+    if (overlay) overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
 
-        <form id="adminHeroForm">
-          <div class="admin-form-grid">
-            <div>
-              <label class="mono">Cintillo / Eyebrow (Texto superior)</label>
-              <input type="text" id="adminHeroEyebrow" class="admin-input" placeholder="Ej. Especies raras, variedad de plantas exóticas.">
-            </div>
-            <div>
-              <label class="mono">Título Principal de la Portada</label>
-              <input type="text" id="adminHeroTitle" class="admin-input" placeholder="Ej. Plantas Exóticas y de Colección en Guatemala" required>
-            </div>
-            <div style="grid-column:1 / -1">
-              <label class="mono">Descripción / Mensaje de Bienvenida</label>
-              <textarea id="adminHeroDesc" class="admin-input" rows="2" placeholder="Descripción principal..." required></textarea>
-            </div>
-            <div>
-              <label class="mono">Nombre de la Especie Destacada</label>
-              <input type="text" id="adminHeroPlantName" class="admin-input" placeholder="Ej. Monstera Thai Constellation" required>
-            </div>
-            <div>
-              <label class="mono">Precio de la Especie Destacada</label>
-              <input type="text" id="adminHeroPlantPrice" class="admin-input" placeholder="Ej. Q1,450.00" required>
-            </div>
-            <div>
-              <label class="mono">Etiqueta de Disponibilidad</label>
-              <input type="text" id="adminHeroPlantStatus" class="admin-input" placeholder="Ej. DISPONIBLE HOY o EDICIÓN LIMITADA" required>
-            </div>
-          </div>
+  // Enviar a WhatsApp
+  function handleSendWhatsApp(e) {
+    if (e) e.preventDefault();
 
-          <!-- Carga de Foto del Hero -->
-          <div style="margin-top:1.4rem;padding-top:1.2rem;border-top:1.5px solid #E2E8F0;">
-            <label class="mono" style="font-weight:700;color:var(--sage-700);display:block;margin-bottom:.4rem">
-              📸 Fotografía Principal de la Portada (Hero)
-            </label>
-            <div style="display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap">
-              <div class="photo-preview-box" id="heroPhotoPreviewBox" style="width:8.5rem;height:8.5rem;flex-shrink:0;">
-                <span class="photo-placeholder-icon">📷</span>
-              </div>
-              <div style="flex:1;min-width:14rem">
-                <input type="file" id="heroPhotoFileInput" accept="image/*" class="photo-file-input">
-                <input type="text" id="heroPhotoUrlInput" class="admin-input" placeholder="O pega ruta / URL de imagen para la portada..." style="margin-top:.6rem">
-                <p style="font-size:.75rem;color:#64748B;margin:.4rem 0 0;">Se mostrará como la foto gigante en la portada de tu web.</p>
-              </div>
-            </div>
-          </div>
+    const ids = Object.keys(cart).filter(id => cart[id] > 0);
+    if (ids.length === 0) {
+      alert('Por favor agrega al menos una planta a tu pedido antes de enviar.');
+      return;
+    }
 
-          <button type="submit" class="btn btn-sm" style="margin-top:1.4rem">Guardar Cambios de Portada →</button>
-        </form>
-      </div>
-    </div>
+    const viveroName = document.getElementById('orderViveroName')?.value.trim() || 'Vivero Aliado';
+    const contactPerson = document.getElementById('orderContactPerson')?.value.trim() || 'Encargado';
+    const location = document.getElementById('orderLocation')?.value.trim() || 'Guatemala';
+    const notes = document.getElementById('orderNotes')?.value.trim() || '';
 
-    <!-- PESTAÑA 3: BANNERS & PROMOCIONES -->
-    <div class="admin-tab-page" id="tabBanners">
-      <div class="admin-settings-card">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.2rem;">
-          <div>
-            <h3 class="serif" style="margin:0;font-size:1.35rem">📢 Gestión de Banners y Promociones</h3>
-            <p style="font-size:.85rem;color:var(--ink-70);margin:.3rem 0 0;">
-              Sube fotos nuevas desde tu dispositivo o ingresa enlaces, agrega más de un banner, ordénalos o elimínalos para actualizar el carrusel de la tienda.
-            </p>
-          </div>
-          <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
-            <button type="button" id="adminAddBannerBtn" class="btn btn-outline btn-sm">➕ Añadir Nuevo Banner</button>
-            <button type="button" id="adminSaveBannersBtn" class="btn btn-sm">💾 Guardar Todos los Banners</button>
-          </div>
-        </div>
+    let totalQ = 0;
+    let itemsText = '';
 
-        <div id="adminBannersList" class="admin-banners-list">
-          <!-- Banners generados dinámicamente -->
-        </div>
-      </div>
-    </div>
+    ids.forEach(id => {
+      const qty = cart[id];
+      const p = productsList.find(item => String(item.id) === String(id));
+      if (p) {
+        const info = getProductWholesaleInfo(p);
+        const subtotal = info.wholesalePrice * qty;
+        totalQ += subtotal;
+        itemsText += `• ${qty}x ${p.name} — Q${subtotal.toLocaleString()} (Q${info.wholesalePrice} c/u)\n`;
+      }
+    });
 
-    <!-- PESTAÑA 4: CONFIGURACIÓN -->
-    <div class="admin-tab-page" id="tabConfiguracion">
-      <!-- Interruptor Modo En Construcción / Mantenimiento -->
-      <div class="admin-settings-card" style="border:2px solid #D97706;background:#FFFBEB;margin-bottom:1.5rem;">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
-          <div>
-            <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.3rem;">
-              <h3 class="serif" style="margin:0;color:#92400E;">🚧 Modo "En Construcción / Actualizando Catálogo"</h3>
-              <span class="admin-status-pill" id="maintenanceStatusBadge" style="background:#DCFCE7;color:#15803D;">🟢 Tienda Abierta al Público</span>
-            </div>
-            <p style="font-size:.85rem;color:#78350F;margin:0;max-width:44rem;">
-              Actívalo cuando estés subiendo nuevas plantas o editando precios. Los visitantes verán un aviso elegante de actualización con botón a tu WhatsApp, mientras <strong>tú sigues viendo y editando la tienda normalmente</strong>.
-            </p>
-          </div>
-          <button type="button" id="adminMaintenanceToggleBtn" class="btn btn-sm" style="background:#D97706;border-color:#B45309;color:#FFF;flex-shrink:0;">
-            🚧 Activar Modo Construcción
-          </button>
-        </div>
-      </div>
+    const waNum = viverosConfig.whatsappNumber || '50252554758';
+    const message = 
+`🌿 *NUEVO PEDIDO MAYORISTA - GUATEGREEN*
+---------------------------------------
+🏛️ *Vivero / Negocio:* ${viveroName}
+👤 *Contacto:* ${contactPerson}
+📍 *Ubicación:* ${location}
+${notes ? `📝 *Notas:* ${notes}\n` : ''}---------------------------------------
+📦 *DETALLE DE PLANTAS:*
+${itemsText}---------------------------------------
+💰 *TOTAL ESTIMADO MAYOREO:* Q${totalQ.toLocaleString()}
 
-      <!-- Conexión Supabase Cloud Database -->
-      <div class="admin-settings-card" style="border:2px solid #3A5A40;background:#F9FDF7;">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem;">
-          <h3 class="serif" style="margin:0;color:var(--sage-900);">☁️ Conexión en la Nube (Supabase Gratuito)</h3>
-          <span class="admin-status-pill" id="supabaseStatusBadge" style="background:#E2E8F0;color:#475569;">⚪ Verificando...</span>
-        </div>
-        <p style="font-size:.85rem;color:var(--ink-70);margin-bottom:1rem;">
-          Sincroniza tus plantas, fotos, precios y portada en vivo desde cualquier teléfono o computadora para que todos los visitantes de <strong>guategreen.com</strong> vean los cambios al instante.
-        </p>
+_Enviado desde el Catálogo Exclusivo para Viveros Guategreen._`;
 
-        <div class="admin-form-grid" style="grid-template-columns:1fr 1fr;">
-          <div>
-            <label class="mono">1. Project URL (Enlace del proyecto)</label>
-            <input type="text" id="supabaseUrlInput" class="admin-input" placeholder="https://xxxxxxxxxxxx.supabase.co">
-            <span style="font-size:.73rem;color:#64748B;display:block;margin-top:.3rem">En Supabase: ⚙️ Settings ➔ API ➔ Project URL (empieza con https://)</span>
-          </div>
-          <div>
-            <label class="mono">2. Anon Public API Key (Clave API)</label>
-            <input type="password" id="supabaseKeyInput" class="admin-input" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
-            <span style="font-size:.73rem;color:#64748B;display:block;margin-top:.3rem">En Supabase: ⚙️ Settings ➔ API ➔ Project API Keys ➔ anon public</span>
-          </div>
-        </div>
+    const encoded = encodeURIComponent(message);
+    window.open(`https://wa.me/${waNum}?text=${encoded}`, '_blank');
+  }
 
-        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem;">
-          <button type="button" id="supabaseSaveBtn" class="btn btn-sm">💾 Guardar y Conectar Supabase</button>
-          <button type="button" id="supabaseSyncUploadBtn" class="btn btn-outline btn-sm">📤 Subir Catálogo Actual a la Nube</button>
-          <button type="button" id="supabaseSyncDownloadBtn" class="btn btn-outline btn-sm">📥 Descargar Datos de la Nube</button>
-        </div>
+  // Inicializar eventos
+  function initEvents() {
+    // Categorías
+    const catChips = document.querySelectorAll('.viveros-cat-chip');
+    catChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        catChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeCategory = chip.dataset.cat;
+        renderProducts();
+      });
+    });
 
-        <!-- Instrucciones y Código SQL para 1-Click Setup -->
-        <details style="margin-top:1.2rem;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;padding:.8rem 1rem;">
-          <summary style="font-size:.82rem;font-weight:700;cursor:pointer;color:var(--sage-700);">
-            📋 Ver Código SQL para configurar tu Supabase en 1 clic
-          </summary>
-          <div style="margin-top:.8rem;font-size:.78rem;color:#475569;">
-            <p style="margin:0 0 .5rem;">Copia este código y pégalo en el <strong>SQL Editor</strong> de tu proyecto en Supabase. Creará las tablas automáticamente con permisos de lectura y escritura para tu tienda:</p>
-            <pre style="background:#1E293B;color:#E2E8F0;padding:.8rem;border-radius:8px;overflow-x:auto;font-size:.74rem;font-family:'Space Mono',monospace;white-space:pre-wrap;">-- 1. Tabla de Productos del Catálogo
-create table if not exists public.gg_products (
-  id bigint primary key,
-  cat text,
-  name text,
-  latin text,
-  price numeric,
-  old_price numeric,
-  rarity text,
-  panel text default 'sage',
-  stock_qty int default 0,
-  stock text,
-  order_num int default 999,
-  description text,
-  images jsonb,
-  deleted boolean default false,
-  updated_at timestamp with time zone default now()
-);
+    // Búsqueda en vivo
+    const searchInput = document.getElementById('viverosSearchInput');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchTerm = e.target.value.trim();
+        renderProducts();
+      });
+    }
 
--- 2. Tabla de Portada (Hero) y Configuración
-create table if not exists public.gg_hero (
-  id text primary key,
-  data jsonb,
-  updated_at timestamp with time zone default now()
-);
+    // Modal
+    document.getElementById('btnOpenOrderModal')?.addEventListener('click', openOrderModal);
+    document.getElementById('btnQuickSendWA')?.addEventListener('click', openOrderModal);
+    document.getElementById('btnCloseOrderModal')?.addEventListener('click', closeOrderModal);
+    document.getElementById('viverosModalOverlay')?.addEventListener('click', closeOrderModal);
 
--- 3. Desactivar RLS para permitir lectura y guardado inmediato sin bloqueos
-alter table public.gg_products disable row level security;
-alter table public.gg_hero disable row level security;
+    // Formulario de envío
+    document.getElementById('viverosOrderForm')?.addEventListener('submit', handleSendWhatsApp);
+  }
 
-grant all on table public.gg_products to anon, authenticated, service_role;
-grant all on table public.gg_hero to anon, authenticated, service_role;</pre>
-          </div>
-        </details>
-      </div>
+  // =========================================================
+  // 🔒 CONTRASEÑA DE ACCESO PARA REVENDEDORES
+  // Cambia este valor cuando quieras rotar la clave.
+  // Al cambiarla, los revendedores deberán ingresar la nueva.
+  // =========================================================
+  const ACCESS_PASSWORD = '2027plantas';
+  const AUTH_STORAGE_KEY = 'guategreen_viveros_auth_token_v1';
 
-      <div class="admin-settings-card" style="margin-top:1.5rem">
-        <h3 class="serif" style="margin-top:0">Configuración de WhatsApp de la Tienda</h3>
-        <p style="font-size:.88rem;color:var(--ink-70)">Número telefónico para recibir pedidos y solicitudes de clientes:</p>
-        <div style="display:flex;gap:.6rem;align-items:center;margin-bottom:1rem;max-width:28rem">
-          <input type="text" id="adminWAInput" class="admin-input" placeholder="50252554758">
-          <button type="button" id="adminWATestBtn" class="btn btn-outline btn-sm">Probar en vivo →</button>
-        </div>
-        <button type="button" id="adminWASaveBtn" class="btn btn-sm">Guardar número WhatsApp</button>
-      </div>
-      
-      
-      <div class="admin-settings-card" style="margin-top:1.5rem">
-        <h3 class="serif" style="margin-top:0">Meta Ads (Píxel de Facebook & Instagram + API de Conversiones)</h3>
-        <p style="font-size:.88rem;color:var(--ink-70)">
-          Configura el seguimiento inteligente para medir visitas, carritos, clics en WhatsApp y sincronizar tu catálogo de productos con anuncios dinámicos de Meta:
-        </p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1rem">
-          <div>
-            <label class="mono" style="font-size:.78rem;font-weight:700">Meta Píxel ID (Dataset ID)</label>
-            <input type="text" id="adminMetaPixelId" class="admin-input" placeholder="Ej. 123456789012345">
-          </div>
-          <div>
-            <label class="mono" style="font-size:.78rem;font-weight:700">Código de Prueba CAPI (Opcional)</label>
-            <input type="text" id="adminMetaTestCode" class="admin-input" placeholder="Ej. TEST12345">
-          </div>
-        </div>
-        <div style="margin-bottom:1rem">
-          <label class="mono" style="font-size:.78rem;font-weight:700">Token de API de Conversiones (CAPI - Opcional)</label>
-          <textarea id="adminMetaCapiToken" class="admin-input" rows="2" placeholder="Pega tu token de acceso generado en Meta Events Manager para envío en la nube..."></textarea>
-        </div>
-        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
-          <button type="button" id="adminMetaSaveBtn" class="btn btn-sm">Guardar Configuración Meta</button>
-          <button type="button" id="adminMetaExportBtn" class="btn btn-outline btn-sm">📊 Exportar Catálogo CSV (Meta Commerce)</button>
-          <button type="button" id="adminMetaTestBtn" class="btn btn-outline btn-sm">🧪 Enviar Evento de Prueba</button>
-        </div>
-      </div>
+  function computeAuthToken(pass) {
+    let hash = 0;
+    const str = 'gg_viveros_' + pass;
+    for (let i = 0; i < str.length; i++) {
+      hash = ((hash << 5) - hash) + str.charCodeAt(i);
+      hash |= 0;
+    }
+    return 'v1_' + Math.abs(hash).toString(36);
+  }
 
-      <div class="admin-settings-card" style="margin-top:1.5rem">
-        <h3 class="serif" style="margin-top:0">Seguridad y Clave de Acceso</h3>
-        <p style="font-size:.88rem;color:var(--ink-70)">Actualiza la contraseña del panel de administración:</p>
-        <div style="display:flex;gap:.6rem;align-items:center;margin-bottom:1rem;max-width:28rem">
-          <input type="password" id="adminNewPassInput" class="admin-input" placeholder="Nueva clave de acceso">
-          <button type="button" id="adminPassSaveBtn" class="btn btn-sm">Actualizar Clave</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+  function isAuthenticated() {
+    try {
+      return localStorage.getItem(AUTH_STORAGE_KEY) === computeAuthToken(ACCESS_PASSWORD);
+    } catch(e) {
+      return false;
+    }
+  }
 
-<!-- ================= SUB-MODAL CREAR / EDITAR PRODUCTO ================= -->
-<div class="admin-submodal-overlay" id="adminProdModalOverlay"></div>
-<div class="admin-submodal-card" id="adminProdModal" role="dialog" aria-modal="true" aria-label="Editar producto">
-  <div class="admin-panel-head">
-    <h3 class="serif" style="margin:0;font-size:1.25rem" id="adminProdModalTitle">Añadir Nuevo Producto</h3>
-    <button class="modal-close" id="adminProdModalClose" aria-label="Cerrar modal">✕</button>
-  </div>
-  <form id="adminProdForm" style="padding:1.4rem">
-    <input type="hidden" id="editProdId">
-    <div class="admin-form-grid">
-      <div>
-        <label class="mono">Nombre común</label>
-        <input type="text" id="editProdName" class="admin-input" placeholder="Ej. Monstera Deliciosa" required>
-      </div>
-      <div>
-        <label class="mono">Nombre científico</label>
-        <input type="text" id="editProdLatin" class="admin-input" placeholder="Ej. Monstera deliciosa Liebm." required>
-      </div>
-      <div>
-        <label class="mono">Categoría</label>
-        <select id="editProdCat" class="admin-input" required>
-          <option value="Monstera">Monstera</option>
-          <option value="Philodendron">Philodendron</option>
-          <option value="Alocasia">Alocasia</option>
-          <option value="Caladium">Caladium</option>
-          <option value="Otros">Otros</option>
-          <option value="Sustratos & Insumos">Sustratos & Insumos</option>
-        </select>
-      </div>
-      <div>
-        <label class="mono">Rareza</label>
-        <select id="editProdRarity" class="admin-input" required>
-          <option value="Ultra rara">Ultra rara</option>
-          <option value="Rara">Rara</option>
-          <option value="Esencial">Esencial</option>
-        </select>
-      </div>
-      <div>
-        <label class="mono">Precio Normal (Q)</label>
-        <input type="number" id="editProdPrice" class="admin-input" min="1" placeholder="250" required>
-      </div>
-      <div>
-        <label class="mono">Precio Oferta (Tachado Q)</label>
-        <input type="number" id="editProdOld" class="admin-input" min="0" placeholder="Dejar en blanco si no hay oferta">
-      </div>
-      <div>
-        <label class="mono">Cantidad en Stock</label>
-        <input type="number" id="editProdStockQty" class="admin-input" min="0" placeholder="15" required>
-      </div>
-      <div>
-        <label class="mono">Texto de Stock / Leyenda</label>
-        <input type="text" id="editProdStockText" class="admin-input" placeholder="Ej. 15 disponibles o Última unidad" required>
-      </div>
-      <div>
-        <label class="mono">Posición en Catálogo (1 = Primera)</label>
-        <input type="number" id="editProdOrder" class="admin-input" min="1" placeholder="Ej. 1, 2, 3...">
-      </div>
-    </div>
-    <div style="margin-top:1rem">
-      <label class="mono">Descripción botánica</label>
-      <textarea id="editProdDesc" class="admin-input" rows="3" placeholder="Descripción detallada de la planta..." required></textarea>
-    </div>
+  function unlockPortal() {
+    const gate = document.getElementById('viverosAuthGate');
+    if (gate) gate.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
 
-    <!-- SECCIÓN DE CARGA DE FOTOS Y UBICACIÓN -->
-    <div style="margin-top:1.4rem;padding-top:1.2rem;border-top:1.5px solid #E2E8F0;">
-      <label class="mono" style="font-size:.85rem;font-weight:700;color:var(--sage-700);display:block;margin-bottom:.3rem">
-        📸 Fotografías del Espécimen (Cargar o pegar URL)
-      </label>
-      <p style="font-size:.78rem;color:#64748B;margin:0 0 1rem;">
-        Selecciona archivos de tu computadora/teléfono o escribe la ruta de la imagen. La primera foto será la portada principal que se verá en el catálogo.
-      </p>
+  function startPortal() {
+    unlockPortal();
+    loadLocalViverosConfig();
+    loadCart();
+    initEvents();
+    fetchLiveCatalog();
+  }
 
-      <div class="admin-photo-uploads-grid">
-        <!-- Foto 1 -->
-        <div class="admin-photo-card">
-          <div class="photo-card-header">
-            <span class="badge-photo-pos pos-primary">Foto 1 — Principal</span>
-            <span class="photo-pos-desc">Portada en Tarjeta de Catálogo</span>
-          </div>
-          <div class="photo-preview-box" id="prevBox1">
-            <span class="photo-placeholder-icon">📷</span>
-          </div>
-          <input type="file" id="fileInput1" accept="image/*" class="photo-file-input">
-          <input type="text" id="urlInput1" class="admin-input" placeholder="O pega ruta/URL de Foto 1..." style="font-size:.76rem;margin-top:.4rem">
-        </div>
+  function initAuthGate() {
+    if (isAuthenticated()) {
+      startPortal();
+      return;
+    }
 
-        <!-- Foto 2 -->
-        <div class="admin-photo-card">
-          <div class="photo-card-header">
-            <span class="badge-photo-pos">Foto 2 — Detalle</span>
-            <span class="photo-pos-desc">Ángulo 2 en Galería al hacer clic</span>
-          </div>
-          <div class="photo-preview-box" id="prevBox2">
-            <span class="photo-placeholder-icon">📷</span>
-          </div>
-          <input type="file" id="fileInput2" accept="image/*" class="photo-file-input">
-          <input type="text" id="urlInput2" class="admin-input" placeholder="O pega ruta/URL de Foto 2..." style="font-size:.76rem;margin-top:.4rem">
-        </div>
+    const form = document.getElementById('viverosAuthForm');
+    const input = document.getElementById('viverosAuthInput');
+    const errorEl = document.getElementById('viverosAuthError');
+    const toggleBtn = document.getElementById('viverosAuthToggle');
 
-        <!-- Foto 3 -->
-        <div class="admin-photo-card">
-          <div class="photo-card-header">
-            <span class="badge-photo-pos">Foto 3 — Detalle</span>
-            <span class="photo-pos-desc">Ángulo 3 en Galería al hacer clic</span>
-          </div>
-          <div class="photo-preview-box" id="prevBox3">
-            <span class="photo-placeholder-icon">📷</span>
-          </div>
-          <input type="file" id="fileInput3" accept="image/*" class="photo-file-input">
-          <input type="text" id="urlInput3" class="admin-input" placeholder="O pega ruta/URL de Foto 3..." style="font-size:.76rem;margin-top:.4rem">
-        </div>
-      </div>
-    </div>
+    if (toggleBtn && input) {
+      toggleBtn.addEventListener('click', () => {
+        const isPass = input.type === 'password';
+        input.type = isPass ? 'text' : 'password';
+        toggleBtn.textContent = isPass ? '🙈' : '👁️';
+      });
+    }
 
-    <button type="submit" class="btn btn-block" style="margin-top:1.4rem">Guardar Planta →</button>
-  </form>
-</div>
+    if (form && input) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = input.value.trim();
+        if (entered === ACCESS_PASSWORD) {
+          try {
+            localStorage.setItem(AUTH_STORAGE_KEY, computeAuthToken(ACCESS_PASSWORD));
+          } catch(err) {}
+          if (errorEl) errorEl.classList.remove('visible');
+          startPortal();
+        } else {
+          if (errorEl) errorEl.classList.add('visible');
+          input.value = '';
+          input.focus();
+        }
+      });
+    }
+  }
 
-<!-- ================= SUB-MODAL CREAR / EDITAR PLANTA PARA VIVEROS ================= -->
-<div class="admin-submodal-overlay" id="adminViverosProdModalOverlay"></div>
-<div class="admin-submodal-card" id="adminViverosProdModal" role="dialog" aria-modal="true" aria-label="Editar planta de viveros">
-  <div class="admin-panel-head">
-    <div style="display:flex;align-items:center;gap:.5rem;">
-      <span style="font-size:1.3rem;">🌱</span>
-      <h3 class="serif" style="margin:0;font-size:1.25rem" id="adminViverosProdModalTitle">Añadir Planta para Viveros</h3>
-    </div>
-    <button class="modal-close" id="adminViverosProdModalClose" aria-label="Cerrar modal">✕</button>
-  </div>
-  <form id="adminViverosProdForm" style="padding:1.4rem">
-    <input type="hidden" id="editViverosProdId">
-    <div class="admin-form-grid">
-      <div>
-        <label class="mono">Nombre de la planta / Lote *</label>
-        <input type="text" id="editViverosProdName" class="admin-input" placeholder="Ej. Monstera Deliciosa (Lote 6 pulg.)" required>
-      </div>
-      <div>
-        <label class="mono">Nombre científico / Variedad *</label>
-        <input type="text" id="editViverosProdLatin" class="admin-input" placeholder="Ej. Monstera deliciosa Liebm." required>
-      </div>
-      <div>
-        <label class="mono">Categoría *</label>
-        <select id="editViverosProdCat" class="admin-input" required>
-          <option value="Monstera">Monstera</option>
-          <option value="Philodendron">Philodendron</option>
-          <option value="Alocasia">Alocasia</option>
-          <option value="Caladium">Caladium</option>
-          <option value="Anthurium & Otros">Anthurium & Otros</option>
-          <option value="Sustratos & Insumos">Sustratos & Insumos</option>
-          <option value="Lotes Mayoreo">Lotes Mayoreo</option>
-          <option value="Otros">Otros</option>
-        </select>
-      </div>
-      <div>
-        <label class="mono">Precio Vivero / Mayoreo (Q) *</label>
-        <input type="number" id="editViverosProdWholesale" class="admin-input" min="1" step="1" placeholder="Ej. 120" required>
-      </div>
-      <div>
-        <label class="mono">Precio Público Sugerido (Q) *</label>
-        <input type="number" id="editViverosProdRetail" class="admin-input" min="1" step="1" placeholder="Ej. 200" required>
-      </div>
-      <div>
-        <label class="mono">Margen de Ganancia Estimado</label>
-        <div id="viverosModalMarginDisplay" style="padding:.55rem .75rem;background:#DCFCE7;color:#15803D;font-weight:700;font-family:'Space Mono',monospace;border-radius:6px;font-size:.85rem;border:1px solid #86EFAC;">
-          +67% de margen (Ganan Q80 por planta)
-        </div>
-      </div>
-      <div>
-        <label class="mono">Pedido Mínimo (Uds) *</label>
-        <input type="number" id="editViverosProdMinQty" class="admin-input" min="1" max="500" value="1" placeholder="1" required>
-      </div>
-      <div>
-        <label class="mono">Stock / Disponibilidad *</label>
-        <input type="text" id="editViverosProdStock" class="admin-input" placeholder="Ej. Disponible o 20 macetas listas" required>
-      </div>
-      <div>
-        <label class="mono">Posición en Catálogo (1 = Primera)</label>
-        <input type="number" id="editViverosProdOrder" class="admin-input" min="1" placeholder="1">
-      </div>
-    </div>
-    <div style="margin-top:1rem">
-      <label class="mono">Detalles / Notas para el Vivero (tamaño, enraizamiento, especificaciones)</label>
-      <textarea id="editViverosProdDesc" class="admin-input" rows="2" placeholder="Ej. Ejemplares aclimatados en maceta de 6 pulgadas con Chunky Soil. Listas para venta directa al cliente final sin merma."></textarea>
-    </div>
+  // Arranque protegido
+  initAuthGate();
+})();
+</script>
 
-    <!-- SECCIÓN DE CARGA DE FOTOS EXCLUSIVAS DE VIVEROS -->
-    <div style="margin-top:1.4rem;padding-top:1.2rem;border-top:1.5px solid #E2E8F0;">
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem;margin-bottom:.3rem;">
-        <label class="mono" style="font-size:.85rem;font-weight:700;color:#0A5A3C;display:block;">
-          📸 Fotografías del Lote Mayorista (Independientes del Catálogo Público)
-        </label>
-        <span style="font-size:.72rem;background:#FEF3C7;color:#92400E;padding:.2rem .5rem;border-radius:4px;font-weight:600;">
-          🔒 Solo se verán en Viveros
-        </span>
-      </div>
-      <p style="font-size:.78rem;color:#64748B;margin:0 0 1rem;">
-        Sube fotos reales desde tu teléfono o computadora, o pega enlaces directos. La primera foto será la portada que verán los viveros.
-      </p>
-
-      <div class="admin-photo-uploads-grid">
-        <!-- Foto 1 -->
-        <div class="admin-photo-card">
-          <div class="photo-card-header">
-            <span class="badge-photo-pos pos-primary">Foto 1 — Principal</span>
-            <span class="photo-pos-desc">Portada en Catálogo Viveros</span>
-          </div>
-          <div class="photo-preview-box" id="viverosPrevBox1">
-            <span class="photo-placeholder-icon">📷</span>
-          </div>
-          <input type="file" id="viverosFileInput1" accept="image/*" class="photo-file-input">
-          <input type="text" id="viverosUrlInput1" class="admin-input" placeholder="O pega enlace/URL..." style="font-size:.76rem;margin-top:.4rem">
-          <button type="button" class="btn btn-outline btn-sm viveros-clear-photo-btn" data-photo="1" style="margin-top:.35rem;font-size:.7rem;padding:.25rem .45rem;">✕ Quitar foto</button>
-        </div>
-
-        <!-- Foto 2 -->
-        <div class="admin-photo-card">
-          <div class="photo-card-header">
-            <span class="badge-photo-pos">Foto 2 — Detalle</span>
-            <span class="photo-pos-desc">Ángulo 2 / Tamaño de maceta</span>
-          </div>
-          <div class="photo-preview-box" id="viverosPrevBox2">
-            <span class="photo-placeholder-icon">📷</span>
-          </div>
-          <input type="file" id="viverosFileInput2" accept="image/*" class="photo-file-input">
-          <input type="text" id="viverosUrlInput2" class="admin-input" placeholder="O pega enlace/URL..." style="font-size:.76rem;margin-top:.4rem">
-          <button type="button" class="btn btn-outline btn-sm viveros-clear-photo-btn" data-photo="2" style="margin-top:.35rem;font-size:.7rem;padding:.25rem .45rem;">✕ Quitar foto</button>
-        </div>
-
-        <!-- Foto 3 -->
-        <div class="admin-photo-card">
-          <div class="photo-card-header">
-            <span class="badge-photo-pos">Foto 3 — Detalle</span>
-            <span class="photo-pos-desc">Ángulo 3 / Lote completo</span>
-          </div>
-          <div class="photo-preview-box" id="viverosPrevBox3">
-            <span class="photo-placeholder-icon">📷</span>
-          </div>
-          <input type="file" id="viverosFileInput3" accept="image/*" class="photo-file-input">
-          <input type="text" id="viverosUrlInput3" class="admin-input" placeholder="O pega enlace/URL..." style="font-size:.76rem;margin-top:.4rem">
-          <button type="button" class="btn btn-outline btn-sm viveros-clear-photo-btn" data-photo="3" style="margin-top:.35rem;font-size:.7rem;padding:.25rem .45rem;">✕ Quitar foto</button>
-        </div>
-      </div>
-    </div>
-
-    <div style="display:flex;gap:.8rem;justify-content:flex-end;margin-top:1.4rem;">
-      <button type="button" class="btn btn-outline" id="adminViverosProdModalCancel">Cancelar</button>
-      <button type="submit" class="btn" style="background:#0A5A3C;color:#FFF;border-color:#04281B;">Guardar Planta en Catálogo Viveros →</button>
-    </div>
-  </form>
-</div>
-
-<!-- ================= SUB-MODAL IMPORTAR / CLONAR PLANTA DEL CATÁLOGO ================= -->
-<div class="admin-submodal-overlay" id="adminViverosImportModalOverlay"></div>
-<div class="admin-submodal-card" id="adminViverosImportModal" role="dialog" aria-modal="true" aria-label="Copiar planta del catálogo público">
-  <div class="admin-panel-head">
-    <div style="display:flex;align-items:center;gap:.5rem;">
-      <span style="font-size:1.3rem;">📋</span>
-      <h3 class="serif" style="margin:0;font-size:1.2rem;">Copiar Planta del Catálogo General a Viveros</h3>
-    </div>
-    <button class="modal-close" id="adminViverosImportModalClose" aria-label="Cerrar modal">✕</button>
-  </div>
-  <div style="padding:1.2rem;">
-    <p style="font-size:.85rem;color:#64748B;margin:0 0 1rem;">
-      Selecciona una planta del catálogo público para clonarla como producto independiente en Viveros. Se aplicará el descuento mayorista predeterminado (40%) y luego podrás cambiarle la foto, el nombre o el precio con total libertad sin afectar la tienda pública.
-    </p>
-    <div id="adminViverosImportList" style="max-height:55vh;overflow-y:auto;display:flex;flex-direction:column;gap:.6rem;">
-      <!-- Generado dinámicamente -->
-    </div>
-  </div>
-</div>
-
-<!-- ================= HERO (FULL-BLEED INMERSIVO) ================= -->
-<section class="hero" aria-label="Portada principal — Plantas Exóticas y de Colección en Guatemala">
-  <div class="hero-bg">
-    <div class="hero-panel" id="heroVisualPanel" role="img" aria-label="Planta exótica destacada en la portada">
-      <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
-        <path d="M100 190C100 190 40 160 40 100C40 55 70 20 100 15C130 20 160 55 160 100C160 160 100 190 100 190Z" fill="#90A955" stroke="#241D16" stroke-width="3"/>
-        <path d="M100 15V190" stroke="#241D16" stroke-width="2" stroke-dasharray="4 5"/>
-        <path d="M100 40C90 60 70 70 55 75M100 70C88 85 68 92 52 95M100 100C86 112 66 118 50 120M100 130C88 140 70 146 56 148" stroke="#3A5A40" stroke-width="2" stroke-linecap="round"/>
-        <path d="M100 40C110 60 130 70 145 75M100 70C112 85 132 92 148 95M100 100C114 112 134 118 150 120M100 130C112 140 130 146 144 148" stroke="#3A5A40" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <div class="hero-scrim" aria-hidden="true"></div>
-  </div>
-
-  <div class="wrap hero-inner">
-    <div class="hero-copy">
-      <div class="hero-eyebrow-pill">
-        <span class="dot-live" aria-hidden="true"></span>
-        <p class="eyebrow" id="heroEyebrow">Especies raras, variedad de plantas exóticas.</p>
-      </div>
-      <h1 id="heroTitle">Plantas Exóticas y de Colección en Guatemala</h1>
-      <p id="heroDesc" class="hero-lead">Priorizamos la calidad sobre la cantidad. Descubre nuestra selección exclusiva de Araceae (Monsteras, Philodendrons, Alocasias) para verdaderos coleccionistas.</p>
-      <div class="hero-cta">
-        <a href="#catalogo" class="btn btn-hero-primary">Ver catálogo completo</a>
-        <a href="https://wa.me/50252554758" target="_blank" rel="noopener noreferrer" class="btn btn-hero-glass" id="heroWaBtn">Hablar con un coleccionista</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="benefits-bar">
-  <div class="wrap benefits-grid">
-    <div class="benefit-item">
-      <div class="benefit-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-      </div>
-      <div class="benefit-text">
-        <strong>Envíos a todo el país</strong>
-        <span>Empaque seguro y rápido</span>
-      </div>
-    </div>
-    <div class="benefit-item">
-      <div class="benefit-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
-      </div>
-      <div class="benefit-text">
-        <strong>Plantas Sanas</strong>
-        <span>100% enraizadas y sanas</span>
-      </div>
-    </div>
-    <div class="benefit-item">
-      <div class="benefit-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
-      </div>
-      <div class="benefit-text">
-        <strong>Métodos de Pago</strong>
-        <span>Transferencia y tarjeta</span>
-      </div>
-    </div>
-    <div class="benefit-item">
-      <div class="benefit-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-      </div>
-      <div class="benefit-text">
-        <strong>Asesoría Botánica</strong>
-        <span>Atención por WhatsApp</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= SECCIÓN DE BANNERS Y PROMOCIONES ================= -->
-<section class="wrap banner-section" id="promociones">
-  <div class="sec-head reveal">
-    <div>
-      <p class="eyebrow">Ofertas y Beneficios en Guatemala</p>
-      <h2 class="serif">Promociones Exclusivas en Plantas de Colección</h2>
-    </div>
-    <p>Aprovecha nuestros packs de colección botánica, promociones por temporada y envíos seguros a toda Guatemala.</p>
-  </div>
-
-  <div class="banner-carousel-container reveal" id="bannerCarouselContainer">
-    <div class="banner-carousel" id="bannerCarousel">
-      <!-- Slide 1: Pack de Caladiums -->
-      <div class="banner-slide active" data-index="0">
-        <div class="banner-link">
-          <img src="banner-1.jpg" alt="Promoción Exclusiva: Tu Pack de 3 Caladiums de Colección de Indonesia y Thailandia Q600 - Guategreen Guatemala" class="banner-img" loading="lazy" decoding="async">
-        </div>
-      </div>
-      <!-- Slide 2: Envío Gratis -->
-      <div class="banner-slide" data-index="1">
-        <div class="banner-link">
-          <img src="banner-2.jpg" alt="Beneficio Exclusivo: Envíos a toda Guatemala Gratis en compras mayores de Q850 - Guategreen Guatemala" class="banner-img" loading="lazy" decoding="async">
-        </div>
-      </div>
-    </div>
-
-    <!-- Botones de Navegación -->
-    <button class="banner-nav-btn banner-prev" id="bannerPrevBtn" aria-label="Banner anterior">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-    </button>
-    <button class="banner-nav-btn banner-next" id="bannerNextBtn" aria-label="Siguiente banner">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-    </button>
-
-    <!-- Indicadores de Posición (Dots) -->
-    <div class="banner-dots" id="bannerDots">
-      <button class="banner-dot active" data-index="0" aria-label="Ir a banner 1"></button>
-      <button class="banner-dot" data-index="1" aria-label="Ir a banner 2"></button>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CATALOGO ================= -->
-<section class="wrap" id="catalogo">
-  <div class="sec-head reveal">
-    <div>
-      <p class="eyebrow">Catálogo Botánico en Guatemala</p>
-      <h2 class="serif">Plantas Exóticas y de Colección</h2>
-    </div>
-    <p>Fotos reales de cada espécimen y ejemplares aclimatados. Envíos seguros a Ciudad de Guatemala, Antigua Guatemala y todos los departamentos.</p>
-  </div>
-
-  <div class="chips reveal" id="chips"></div>
-  <div class="grid" id="productGrid">
-    <noscript>
-      <div style="grid-column: 1 / -1; padding: 1.5rem; background: var(--sage-50); border: 1px solid var(--sage-200); border-radius: 8px;">
-        <h3 class="serif" style="margin-top:0;">Catálogo Disponible de Plantas Exóticas en Guatemala</h3>
-        <p>Explora nuestra colección especializada en Araceae y plantas raras aclimatadas:</p>
-        <ul style="line-height: 1.8; margin-left: 1.2rem;">
-          <li><strong>Monsteras de Colección:</strong> Monstera Thai Constellation, Monstera Albo Borsigiana, Monstera Deliciosa y variedades variegadas en Guatemala.</li>
-          <li><strong>Philodendrons Raros:</strong> Philodendron Joepii variegado, Philodendron Caramel Marble, Philodendron Gloriosum, Philodendron Melanochrysum.</li>
-          <li><strong>Alocasias y Caladiums:</strong> Caladium Lance Leaf tricolor de colección, Alocasia Frydek variegada, Alocasia Dragon Scale.</li>
-          <li><strong>Anthuriums Exóticos:</strong> Anthurium Crystallinum variegado, Anthurium Clarinervium, Anthurium Warocqueanum.</li>
-        </ul>
-        <p style="margin-bottom:0;">Para pedidos y consultas inmediatas con fotos reales, contáctanos directamente vía WhatsApp: <a href="https://wa.me/50252554758" style="color:var(--sage-700);font-weight:700;">+502 5255-4758</a>.</p>
-      </div>
-    </noscript>
-  </div>
-
-  <div class="load-more reveal">
-    <button class="btn btn-outline" id="loadMoreBtn">Cargar más especímenes</button>
-  </div>
-</section>
-
-<!-- ================= VALUE PROPS ================= -->
-<section class="props-section" id="coleccion">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <p class="eyebrow">Por qué Guategreen</p>
-        <h2 class="serif">Coleccionar sin <i>adivinar</i></h2>
-      </div>
-      <p>Tres pilares que garantizan que cada ejemplar llegue sano, verificado y listo para prosperar en tu colección.</p>
-    </div>
-    <div class="props">
-      <article class="prop reveal">
-        <div class="prop-top">
-          <span class="prop-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
-          </span>
-          <span class="num mono">01 · Adquisición</span>
-        </div>
-        <h3 class="serif">Selección de un coleccionista</h3>
-        <p>Cada planta pasa por nuestros propios criterios de forma, variegación y salud antes de adquirirla. Nada se vende sin fotos reales del ejemplar.</p>
-      </article>
-      <article class="prop reveal">
-        <div class="prop-top">
-          <span class="prop-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-          </span>
-          <span class="num mono">02 · Logística</span>
-        </div>
-        <h3 class="serif">Experiencia en logística</h3>
-        <p>Guategreen no es únicamente un emprendimiento individual sino una red de socios y amigos por todo el mundo con la única misión de adquirir las mejores plantas del mercado.</p>
-      </article>
-      <article class="prop reveal">
-        <div class="prop-top">
-          <span class="prop-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </span>
-          <span class="num mono">03 · Conocimiento</span>
-        </div>
-        <h3 class="serif">Acompañamiento en el proceso</h3>
-        <p>¡Queremos que tu colección botánica esté siempre perfecta! Te ofrecemos asesoría personalizada y diferentes canales de contacto para resolver todas tus dudas de forma directa.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= TESTIMONIALS ================= -->
-<section class="testi-section" id="comunidad">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <p class="eyebrow">Comunidad</p>
-        <h2 class="serif">Lo que dicen los coleccionistas</h2>
-      </div>
-    </div>
-    <div class="testi-grid">
-      <div class="testi reveal">
-        <div class="stars">★★★★★</div>
-        <p class="quote">Mi Thai Constellation llegó perfecta, llegó al otro día de la compra. Súper rápido y la planta llegó en perfectas condiciones.</p>
-        <p class="who">— Andrea R., Ciudad de Guatemala</p>
-      </div>
-      <div class="testi reveal">
-        <div class="stars">★★★★★</div>
-        <p class="quote">Compré mi primer Philodendron Joepii variegado, me sorprendió la calidad y la variedad de plantas que ofrecen. Totalmente recomendado.</p>
-        <p class="who">— Diego M., Antigua Guatemala</p>
-      </div>
-      <div class="testi reveal">
-        <div class="stars">★★★★★</div>
-        <p class="quote">Una amiga me los recomendó, estaba con desconfianza por malas experiencias en el pasado con otros vendedores, pero desde que hablé con ellos se ganaron mi confianza.</p>
-        <p class="who">— Fernanda L., Villa Nueva</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PREGUNTAS FRECUENTES ================= -->
-<section class="wrap" id="faq">
-  <div class="sec-head reveal">
-    <div>
-      <p class="eyebrow">Resuelve tus dudas</p>
-      <h2 class="serif">Preguntas Frecuentes</h2>
-    </div>
-    <p>Respuestas a las consultas más comunes sobre empaque, envíos y aclimatación de tus especímenes.</p>
-  </div>
-
-  <div class="faq-grid">
-    <details class="faq-item reveal" open>
-      <summary>¿Dónde comprar plantas exóticas en Guatemala?</summary>
-      <div class="faq-answer">
-        En <strong>Guategreen</strong> encuentras la mayor selección de plantas exóticas y de colección en Guatemala (Monsteras variegadas, Philodendrons raros, Alocasias y Anthuriums) con entregas a domicilio en Ciudad de Guatemala y envíos a todos los departamentos.
-      </div>
-    </details>
-
-    <details class="faq-item reveal">
-      <summary>¿Hacen envíos de plantas exóticas a toda Guatemala y cuáles son los tiempos?</summary>
-      <div class="faq-answer">
-        Sí, realizamos envíos seguros a todos los departamentos de Guatemala. En la Ciudad de Guatemala entregamos en 24 a 48 horas, y para el resto del país de 2 a 3 días hábiles.
-      </div>
-    </details>
-
-    <details class="faq-item reveal">
-      <summary>¿Qué métodos de pago aceptan para comprar plantas?</summary>
-      <div class="faq-answer">
-        Aceptamos transferencia bancaria en Quetzales (GTQ), pago con tarjeta de crédito/débito y opción de pago contra entrega en zonas seleccionadas de la Ciudad de Guatemala.
-      </div>
-    </details>
-
-    <details class="faq-item reveal">
-      <summary>¿Las plantas exóticas vienen aclimatadas al clima de Guatemala?</summary>
-      <div class="faq-answer">
-        ¡Totalmente! Todos nuestros especímenes pasan por un riguroso proceso de aclimatación de varias semanas en nuestro vivero local en Guatemala antes de estar disponibles en el catálogo, asegurando que prosperen sin problemas en tu hogar.
-      </div>
-    </details>
-
-    <details class="faq-item reveal">
-      <summary>¿Recibiré asesoría para el cuidado de mi planta?</summary>
-      <div class="faq-answer">
-        Sí. Brindamos asesoría y recomendaciones sobre luz, riego y sustrato a través de nuestros canales de difusión y vía WhatsApp para acompañarte en el crecimiento de tu planta.
-      </div>
-    </details>
-  </div>
-</section>
-
-<!-- ================= CTA BANNER ================= -->
-<section class="cta-banner" id="contacto">
-  <div class="wrap cta-inner">
-    <h2 class="serif">¿Buscas una pieza <i>específica</i> para tu colección?</h2>
-    <a href="https://wa.me/50252554758" target="_blank" class="btn">Escribir por WhatsApp →</a>
-  </div>
-</section>
-
-<footer class="wrap">
-  <div class="foot-grid">
-    <div class="foot-brand">
-      <a href="#" class="logo-brand">
-        <img src="logo.jpg" alt="Logo Guategreen" class="brand-icon">
-        <span class="logo">Guategreen</span>
-      </a>
-      <p>Colección exótica de Araceae en Guatemala. Calidad antes que cantidad, desde 2022.</p>
-    </div>
-    <div class="foot-col">
-      <span class="mono">COLECCIONES</span>
-      <a href="coleccion/monsteras/">Monsteras</a>
-      <a href="coleccion/philodendrons/">Philodendrons</a>
-      <a href="coleccion/caladiums/">Caladiums</a>
-      <a href="coleccion/anturios-y-exoticas/">Anthuriums y Raras</a>
-    </div>
-    <div class="foot-col">
-      <span class="mono">TIENDA</span>
-      <a href="#catalogo">Catálogo</a>
-      <a href="#promociones">Promociones</a>
-      <a href="#coleccion">Colección</a>
-      <a href="#comunidad">Comunidad</a>
-    </div>
-    <div class="foot-col">
-      <span class="mono">AYUDA</span>
-      <a href="#contacto">Contacto</a>
-      <a href="#faq">Preguntas Frecuentes</a>
-    </div>
-    <div class="foot-col">
-      <span class="mono">SEGUINOS</span>
-      <a href="https://www.facebook.com/profile.php?id=100067690631025" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://www.instagram.com/guategreen_/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://wa.me/50252554758" target="_blank">WhatsApp</a>
-    </div>
-  </div>
-  <div class="foot-bottom">
-    <span>© 2026 GUATEGREEN — GUATEMALA</span>
-    <span style="display:flex;align-items:center;gap:.5rem">HECHO PARA COLECCIONISTAS <button id="adminTriggerBtn" class="admin-lock-btn" aria-label="Acceso de Administración">🔒</button></span>
-  </div>
-</footer>
-
-<a href="https://wa.me/50252554758" target="_blank" class="wa-fab" aria-label="Hablar por WhatsApp">
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M18.403 5.633A8.919 8.919 0 0012.005 3C7.07 3 3.056 7.014 3.056 11.947c0 1.574.412 3.111 1.196 4.469L3 21l4.717-1.237a8.9 8.9 0 004.285 1.096h.004c4.933 0 8.947-4.014 8.947-8.947 0-2.39-.93-4.636-2.55-6.279zM12.005 19.313h-.003a7.41 7.41 0 01-3.774-1.033l-.271-.16-2.8 0.734.747-2.73-.176-.28a7.41 7.41 0 01-1.135-3.901c0-4.09 3.328-7.418 7.417-7.418 1.98 0 3.842.773 5.24 2.173a7.377 7.377 0 012.17 5.245c0 4.09-3.328 7.418-7.417 7.418zm4.067-5.556c-.223-.111-1.32-.652-1.524-.726-.205-.074-.354-.111-.502.111-.149.223-.577.726-.707.875-.13.149-.26.167-.483.056-.223-.111-.942-.347-1.794-1.107-.663-.591-1.11-1.32-1.24-1.543-.13-.223-.014-.344.097-.455.101-.101.223-.26.335-.39.112-.13.149-.223.223-.372.075-.149.038-.279-.018-.39-.056-.111-.502-1.21-.688-1.656-.182-.434-.366-.375-.502-.382h-.428c-.149 0-.391.056-.595.279-.205.223-.781.763-.781 1.86 0 1.097.799 2.157.91 2.306.112.149 1.572 2.4 3.808 3.366.532.23 0.947.367 1.27.47.534.17.102.327.712.298.375-.056 1.32-.54 1.506-1.06.186-.52.186-.966.13-.106-.056-.111-.205-.167-.428-.279z" fill="#FFFFFF"/>
-  </svg>
-</a>
-
-<script src="products-data.js?v=72.0"></script>
-<script src="app.js?v=75.0"></script>
-
-<!-- ================= PANTALLA MODO EN CONSTRUCCIÓN (VISITANTES) ================= -->
-<div id="maintenanceOverlay" style="display:none;position:fixed;inset:0;z-index:102;background:var(--cream, #FBF9F4);align-items:center;justify-content:center;padding:1.5rem;text-align:center;">
-  <div style="max-width:34rem;width:100%;background:#FFFFFF;border:2px solid var(--ink, #241D16);border-radius:24px;padding:2.6rem 2rem;box-shadow:8px 8px 0 var(--ink, #241D16);">
-    <img src="logo.jpg" alt="Guategreen" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--ink, #241D16);margin:0 auto 1rem;">
-    <div style="display:inline-flex;align-items:center;gap:.45rem;background:#FEF3C7;color:#92400E;border:1px solid #F59E0B;border-radius:999px;padding:.3rem .9rem;font-family:'Space Mono',monospace;font-size:.72rem;font-weight:700;margin-bottom:1rem;">
-      <span class="dot-live" style="background:#D97706;margin:0;"></span> ACTUALIZANDO CATÁLOGO
-    </div>
-    <h1 class="serif" style="font-size:2rem;line-height:1.15;margin:0 0 .8rem;color:var(--ink, #241D16);">
-      Estamos ingresando nuevos <i>especímenes</i> a la colección 🌿
-    </h1>
-    <p style="font-size:.96rem;line-height:1.6;color:var(--ink-70, #544F47);margin:0 0 1.6rem;">
-      En este momento estamos preparando y actualizando nuestro inventario de plantas exóticas en sustrato <strong>Chunky Soil Premium</strong>. Volvemos en unos minutos.
-    </p>
-    <a href="https://wa.me/50252554758?text=Hola%20Guategreen%2C%20vi%20que%20est%C3%A1n%20actualizando%20el%20cat%C3%A1logo%20y%20quiero%20consultar%20por%20las%20nuevas%20plantas%20disponibles" target="_blank" class="btn btn-block" style="justify-content:center;margin-bottom:1rem;">
-      Consultar disponibilidad por WhatsApp →
-    </a>
-    <button type="button" id="maintenanceAdminLoginBtn" style="background:none;border:none;color:var(--ink-45, #7D786F);font-family:'Space Mono',monospace;font-size:.72rem;cursor:pointer;text-decoration:underline;padding:.4rem;">
-      🔒 Soy Administrador (Ingresar a editar)
-    </button>
-  </div>
-</div>
-
-<!-- ================= BARRA FLOTANTE AVISO ADMIN EN MODO CONSTRUCCIÓN ================= -->
-<div id="adminMaintenanceBar" style="display:none;position:fixed;bottom:1.2rem;left:1.2rem;z-index:98;background:#92400E;color:#FFFFFF;border:2px solid #241D16;border-radius:999px;padding:.55rem 1.1rem;box-shadow:4px 4px 0 #241D16;font-family:'Space Mono',monospace;font-size:.74rem;align-items:center;gap:.8rem;flex-wrap:wrap;">
-  <span>🚧 <strong>MODO CONSTRUCCIÓN ACTIVO</strong> (Solo tú ves la tienda)</span>
-  <button type="button" id="adminMaintenanceDisableBarBtn" style="background:#FFFFFF;color:#92400E;border:none;border-radius:999px;padding:.25rem .75rem;font-family:'Space Mono',monospace;font-size:.7rem;font-weight:700;cursor:pointer;">
-    Abrir tienda al público
-  </button>
-</div>
 </body>
 </html>
