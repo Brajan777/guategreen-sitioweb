@@ -88,10 +88,54 @@
     padding: .45rem .85rem;
     border-radius: 999px;
     text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: transform .15s ease;
   }
   .viveros-wa-quick:hover {
     transform: scale(1.03);
+  }
+
+  @media (max-width: 640px) {
+    .viveros-topbar {
+      padding: .65rem .9rem;
+      gap: .6rem;
+    }
+    .viveros-topbar-brand {
+      gap: .55rem;
+      min-width: 0;
+      flex: 1;
+    }
+    .viveros-topbar-logo {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+    .viveros-topbar-title-row {
+      flex-wrap: wrap;
+      gap: .3rem !important;
+    }
+    .viveros-badge-pill {
+      font-size: .56rem;
+      padding: .14rem .45rem;
+      white-space: nowrap;
+    }
+    .viveros-topbar-sub {
+      font-size: .6rem !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .viveros-wa-quick {
+      padding: .42rem .72rem;
+      font-size: .72rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .viveros-wa-extra {
+      display: none;
+    }
   }
 
   /* Hero Section B2B */
@@ -700,24 +744,193 @@
     padding: 3rem 1.5rem;
     color: var(--ink-70);
   }
+
+  /* Pantalla de bloqueo por contraseña */
+  .viveros-auth-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: linear-gradient(145deg, #031B12 0%, #063D28 60%, #0A5A3C 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+  }
+  .viveros-auth-gate.hidden {
+    display: none;
+  }
+  .viveros-auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: #FFFFFF;
+    border: var(--line);
+    box-shadow: 6px 6px 0 #02120C;
+    border-radius: var(--radius-card);
+    padding: 2rem 1.75rem;
+    text-align: center;
+  }
+  .viveros-auth-logo {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--wholesale-dark);
+    margin: 0 auto .9rem;
+    display: block;
+  }
+  .viveros-auth-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: .68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    background: var(--wholesale-gold-bg);
+    color: var(--wholesale-gold);
+    border: 1px solid #F59E0B;
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    margin-bottom: .75rem;
+  }
+  .viveros-auth-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.55rem;
+    color: var(--wholesale-dark);
+    margin: 0 0 .5rem;
+    line-height: 1.2;
+  }
+  .viveros-auth-subtitle {
+    font-size: .88rem;
+    color: var(--ink-70);
+    margin: 0 0 1.4rem;
+    line-height: 1.45;
+  }
+  .viveros-auth-input-wrap {
+    position: relative;
+    margin-bottom: .85rem;
+  }
+  .viveros-auth-input {
+    width: 100%;
+    border: var(--line);
+    padding: .78rem 2.8rem .78rem .95rem;
+    font-family: 'Space Mono', monospace;
+    font-size: .95rem;
+    border-radius: var(--radius-card);
+    box-sizing: border-box;
+    outline: none;
+  }
+  .viveros-auth-input:focus {
+    border-color: var(--wholesale-green);
+    box-shadow: 0 0 0 3px rgba(10, 90, 60, .15);
+  }
+  .viveros-auth-toggle {
+    position: absolute;
+    right: .6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.05rem;
+    padding: .25rem;
+    color: var(--ink-70);
+  }
+  .viveros-auth-btn {
+    width: 100%;
+    background: var(--wholesale-green);
+    color: #FFFFFF;
+    border: var(--line);
+    box-shadow: 3px 3px 0 #241D16;
+    padding: .82rem 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: .86rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: var(--radius-card);
+    transition: transform .15s ease;
+  }
+  .viveros-auth-btn:hover {
+    transform: translateY(-1px);
+  }
+  .viveros-auth-error {
+    display: none;
+    margin-top: .75rem;
+    padding: .55rem .75rem;
+    background: #FEF2F2;
+    border: 1px solid #FCA5A5;
+    color: #B91C1C;
+    font-family: 'Space Mono', monospace;
+    font-size: .75rem;
+    border-radius: 4px;
+  }
+  .viveros-auth-error.visible {
+    display: block;
+  }
+  .viveros-auth-footer {
+    margin-top: 1.35rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid #E2E8F0;
+    font-size: .8rem;
+    color: var(--ink-70);
+  }
+  .viveros-auth-wa-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin-top: .55rem;
+    color: #0A5A3C;
+    font-family: 'Space Mono', monospace;
+    font-size: .76rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1.5px solid #0A5A3C;
+    padding-bottom: 1px;
+  }
 </style>
 </head>
-<body>
+<body style="overflow:hidden;">
+
+<!-- PANTALLA DE ACCESO PRIVADO -->
+<div class="viveros-auth-gate" id="viverosAuthGate" role="dialog" aria-modal="true" aria-label="Acceso exclusivo para viveros y revendedores">
+  <div class="viveros-auth-card">
+    <img src="../logo.jpg" alt="Guategreen" class="viveros-auth-logo">
+    <span class="viveros-auth-badge">Acceso Privado Mayorista</span>
+    <h2 class="viveros-auth-title">Portal Viveros &amp; Revendedores</h2>
+    <p class="viveros-auth-subtitle">
+      Ingresa la contraseña vigente para ver precios de mayoreo y armar tu pedido.
+    </p>
+    <form id="viverosAuthForm" autocomplete="off">
+      <div class="viveros-auth-input-wrap">
+        <input type="password" id="viverosAuthInput" class="viveros-auth-input" placeholder="Contraseña de acceso" required autofocus>
+        <button type="button" class="viveros-auth-toggle" id="viverosAuthToggle" aria-label="Mostrar u ocultar contraseña" title="Mostrar/ocultar">👁️</button>
+      </div>
+      <button type="submit" class="viveros-auth-btn">🔓 Ingresar al Catálogo</button>
+      <div class="viveros-auth-error" id="viverosAuthError">
+        Contraseña incorrecta. Verifica con Guategreen e intenta de nuevo.
+      </div>
+    </form>
+    <div class="viveros-auth-footer">
+      <div>¿Eres vivero o revendedor y aún no tienes la clave?</div>
+      <a href="https://wa.me/50252554758?text=Hola%20Guategreen%2C%20soy%20revendedor%2Fvivero%20y%20me%20gustar%C3%ADa%20solicitar%20la%20contrase%C3%B1a%20para%20el%20cat%C3%A1logo%20mayorista." target="_blank" class="viveros-auth-wa-link">
+        <span>📲</span> <span>Solicitar clave por WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</div>
 
 <!-- TOPBAR B2B -->
 <header class="viveros-topbar">
   <div class="viveros-topbar-brand">
     <img src="../logo.jpg" alt="Guategreen" class="viveros-topbar-logo">
-    <div>
-      <div style="display:flex;align-items:center;gap:.5rem">
-        <strong style="font-family:'Fraunces',serif;font-size:1.15rem;letter-spacing:.02em">Guategreen</strong>
-        <span class="viveros-badge-pill">Portal Viveros</span>
+    <div style="min-width:0">
+      <div class="viveros-topbar-title-row" style="display:flex;align-items:center;gap:.5rem">
+        <strong style="font-family:'Fraunces',serif;font-size:1.1rem;letter-spacing:.02em">Guategreen</strong>
       </div>
-      <div style="font-family:'Space Mono',monospace;font-size:.65rem;color:#A7F3D0">Precios Mayoristas Directos</div>
+      <div class="viveros-topbar-sub" style="font-family:'Space Mono',monospace;font-size:.65rem;color:#A7F3D0">Precios Mayoristas Directos</div>
     </div>
   </div>
   <a href="https://wa.me/50252554758?text=Hola%20Guategreen%2C%20soy%20de%20un%20vivero%20y%20tengo%20una%20consulta%20sobre%20el%20cat%C3%A1logo%20mayorista" target="_blank" class="viveros-wa-quick">
-    <span>💬</span> <span>WhatsApp Directo</span>
+    <span>💬</span> <span>WhatsApp<span class="viveros-wa-extra"> Directo</span></span>
   </a>
 </header>
 
@@ -933,30 +1146,17 @@
   // Obtener precio mayorista para un producto
   function getProductWholesaleInfo(p) {
     const pId = String(p.id);
-    const custom = viverosConfig.products && viverosConfig.products[pId];
-    const retailPrice = Number(p.price) || 0;
+    const defaultDiscount = (Number(viverosConfig.defaultDiscountPercent) || 40) / 100;
+    const retailPrice = Number(p.retailPrice) || Number(p.price) || 0;
+    
+    let wholesalePrice = (p.wholesalePrice !== undefined && p.wholesalePrice !== null && Number(p.wholesalePrice) > 0)
+      ? Number(p.wholesalePrice)
+      : Math.round(retailPrice * (1 - defaultDiscount));
 
-    let wholesalePrice;
-    let minQty = 1;
-    let isEnabled = true;
+    if (wholesalePrice < 1) wholesalePrice = retailPrice || 1;
 
-    if (custom) {
-      if (custom.enabled === false) isEnabled = false;
-      if (custom.wholesalePrice && Number(custom.wholesalePrice) > 0) {
-        wholesalePrice = Number(custom.wholesalePrice);
-      }
-      if (custom.minQty && Number(custom.minQty) > 0) {
-        minQty = Number(custom.minQty);
-      }
-    }
-
-    if (!wholesalePrice) {
-      // Descuento predeterminado de mayoreo (40%)
-      const discount = (viverosConfig.defaultDiscountPercent || 40) / 100;
-      wholesalePrice = Math.round(retailPrice * (1 - discount));
-      if (wholesalePrice < 1) wholesalePrice = retailPrice;
-    }
-
+    const minQty = Number(p.minQty) || 1;
+    const isEnabled = p.enabled !== false;
     const profit = Math.max(0, retailPrice - wholesalePrice);
     const marginPercent = wholesalePrice > 0 ? Math.round((profit / wholesalePrice) * 100) : 0;
 
@@ -972,33 +1172,10 @@
 
   // Sincronizar catálogo desde Supabase
   async function fetchLiveCatalog() {
-    let prods = [];
-    if (window.GUATEGREEN_PRODUCTS && Array.isArray(window.GUATEGREEN_PRODUCTS)) {
-      prods = [...window.GUATEGREEN_PRODUCTS];
-    }
+    loadLocalViverosConfig();
 
     if (supabaseClient) {
       try {
-        // Cargar productos
-        const { data: dbProds, error: pErr } = await supabaseClient
-          .from('gg_products')
-          .select('*')
-          .eq('deleted', false)
-          .order('order_num', { ascending: true });
-
-        if (!pErr && Array.isArray(dbProds) && dbProds.length > 0) {
-          prods = dbProds.map(r => ({
-            id: r.id,
-            name: r.name,
-            latin: r.latin,
-            cat: r.cat,
-            price: r.price,
-            stock: r.stock,
-            images: r.images || []
-          }));
-        }
-
-        // Cargar config viveros desde gg_hero
         const { data: vRow, error: vErr } = await supabaseClient
           .from('gg_hero')
           .select('data')
@@ -1006,18 +1183,72 @@
           .maybeSingle();
 
         if (!vErr && vRow && vRow.data) {
-          viverosConfig = { ...viverosConfig, ...vRow.data, products: { ...viverosConfig.products, ...(vRow.data.products || {}) } };
+          viverosConfig = { ...viverosConfig, ...vRow.data };
           localStorage.setItem(VIVEROS_STORAGE_KEY, JSON.stringify(viverosConfig));
         }
       } catch(e) {
-        console.warn('Error fetching live data:', e);
+        console.warn('Error fetching live viveros data from cloud:', e);
       }
     }
 
-    productsList = prods;
+    if (Array.isArray(viverosConfig.products) && viverosConfig.products.length > 0) {
+      productsList = [...viverosConfig.products];
+    } else {
+      let prods = [];
+      if (window.GUATEGREEN_PRODUCTS && Array.isArray(window.GUATEGREEN_PRODUCTS)) {
+        prods = [...window.GUATEGREEN_PRODUCTS];
+      }
+      const disc = (viverosConfig.defaultDiscountPercent || 40) / 100;
+      productsList = prods.map((p, idx) => ({
+        id: 'vp_' + p.id,
+        name: p.name,
+        latin: p.latin || '',
+        cat: p.cat || 'Monstera',
+        wholesalePrice: Math.round((Number(p.price) || 0) * (1 - disc)),
+        retailPrice: Number(p.price) || 0,
+        minQty: 1,
+        stock: p.stock || 'Disponible',
+        order: idx + 1,
+        description: p.description || '',
+        images: p.images || [],
+        enabled: true
+      }));
+    }
+
+    productsList.sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
+
     applyConfigTexts();
+    updateCategoryChips();
     renderProducts();
     updateStickyBar();
+  }
+
+  function updateCategoryChips() {
+    const container = document.getElementById('viverosCatChips');
+    if (!container) return;
+
+    const cats = ['Todas'];
+    productsList.forEach(p => {
+      const c = p.cat ? p.cat.trim() : '';
+      if (c && !cats.includes(c)) cats.push(c);
+    });
+
+    ['Monstera', 'Philodendron', 'Caladium', 'Alocasia', 'Otros'].forEach(c => {
+      if (!cats.includes(c)) cats.push(c);
+    });
+
+    container.innerHTML = cats.map(c => `
+      <button class="viveros-cat-chip ${activeCategory === c ? 'active' : ''}" data-cat="${c}">${c}</button>
+    `).join('');
+
+    container.querySelectorAll('.viveros-cat-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        container.querySelectorAll('.viveros-cat-chip').forEach(ch => ch.classList.remove('active'));
+        chip.classList.add('active');
+        activeCategory = chip.dataset.cat;
+        renderProducts();
+      });
+    });
   }
 
   function applyConfigTexts() {
@@ -1045,14 +1276,15 @@
         const term = searchTerm.toLowerCase();
         const matchName = (p.name || '').toLowerCase().includes(term);
         const matchLatin = (p.latin || '').toLowerCase().includes(term);
-        if (!matchName && !matchLatin) return false;
+        const matchDesc = (p.description || '').toLowerCase().includes(term);
+        if (!matchName && !matchLatin && !matchDesc) return false;
       }
       return true;
     });
 
     if (filtered.length === 0) {
       grid.innerHTML = `
-        <div style="grid-column:1/-1;text-align:center;padding:3rem 1.5rem;background:#FFFFFF;border:var(--line);">
+        <div style="grid-column:1/-1;text-align:center;padding:3rem 1.5rem;background:#FFFFFF;border:var(--line);border-radius:12px;">
           <div style="font-size:2rem;margin-bottom:.5rem;">🌿</div>
           <h3 class="serif" style="margin:0 0 .5rem;">No se encontraron plantas en esta categoría</h3>
           <p style="font-size:.88rem;color:var(--ink-70);margin:0;">Prueba seleccionando "Todas" o buscando con otro nombre.</p>
@@ -1072,7 +1304,9 @@
         const first = p.images[0];
         const raw = typeof first === 'string' ? first : (first && first.src ? first.src : '');
         if (raw) {
-          imgSrc = raw.startsWith('http') || raw.startsWith('data:') ? raw : ('../' + raw.replace(/^\.\//, ''));
+          imgSrc = (raw.startsWith('http://') || raw.startsWith('https://') || raw.startsWith('data:')) 
+            ? raw 
+            : ('../' + raw.replace(/^\.\//, '').replace(/^\//, ''));
         }
       }
 
@@ -1080,13 +1314,17 @@
         <div class="viveros-card" data-id="${pId}">
           <div class="viveros-card-media">
             <img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.src='../favicon.jpg'">
-            <span class="viveros-card-tag">Mayorista</span>
+            <span class="viveros-card-tag">${p.stock || 'Mayorista'}</span>
             <span class="viveros-margin-pill">Margen +${info.marginPercent}%</span>
           </div>
           <div class="viveros-card-body">
-            <span class="viveros-card-cat">${p.cat || 'Planta Exótica'}</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin-bottom:.2rem;">
+              <span class="viveros-card-cat">${p.cat || 'Planta Exótica'}</span>
+              ${info.minQty > 1 ? `<span class="mono" style="font-size:.68rem;background:#FEF3C7;color:#92400E;padding:.15rem .45rem;border-radius:4px;font-weight:700;">Mín: ${info.minQty} uds</span>` : ''}
+            </div>
             <h3 class="viveros-card-title">${p.name}</h3>
             <div class="viveros-card-latin">${p.latin || ''}</div>
+            ${p.description ? `<p style="font-size:.76rem;color:var(--ink-70);margin:.3rem 0 .7rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${p.description}</p>` : ''}
 
             <div class="viveros-price-box">
               <div class="viveros-price-wholesale">
@@ -1118,9 +1356,18 @@
 
   // Métodos globales de cantidad
   window.viverosAdjustQty = function(id, delta) {
+    const p = productsList.find(item => String(item.id) === String(id));
+    const minQty = p ? (Number(p.minQty) || 1) : 1;
     const current = Number(cart[id] || 0);
-    const next = Math.max(0, current + delta);
-    if (next === 0) {
+    let next = current + delta;
+
+    if (delta > 0 && current === 0 && minQty > 1) {
+      next = minQty;
+    } else if (delta < 0 && next < minQty) {
+      next = 0;
+    }
+
+    if (next <= 0) {
       delete cart[id];
     } else {
       cart[id] = next;
@@ -1331,11 +1578,86 @@ _Enviado desde el Catálogo Exclusivo para Viveros Guategreen._`;
     document.getElementById('viverosOrderForm')?.addEventListener('submit', handleSendWhatsApp);
   }
 
-  // Arranque
-  loadLocalViverosConfig();
-  loadCart();
-  initEvents();
-  fetchLiveCatalog();
+  // =========================================================
+  // 🔒 CONTRASEÑA DE ACCESO PARA REVENDEDORES
+  // Cambia este valor cuando quieras rotar la clave.
+  // Al cambiarla, los revendedores deberán ingresar la nueva.
+  // =========================================================
+  const ACCESS_PASSWORD = '2027plantas';
+  const AUTH_STORAGE_KEY = 'guategreen_viveros_auth_token_v1';
+
+  function computeAuthToken(pass) {
+    let hash = 0;
+    const str = 'gg_viveros_' + pass;
+    for (let i = 0; i < str.length; i++) {
+      hash = ((hash << 5) - hash) + str.charCodeAt(i);
+      hash |= 0;
+    }
+    return 'v1_' + Math.abs(hash).toString(36);
+  }
+
+  function isAuthenticated() {
+    try {
+      return localStorage.getItem(AUTH_STORAGE_KEY) === computeAuthToken(ACCESS_PASSWORD);
+    } catch(e) {
+      return false;
+    }
+  }
+
+  function unlockPortal() {
+    const gate = document.getElementById('viverosAuthGate');
+    if (gate) gate.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  function startPortal() {
+    unlockPortal();
+    loadLocalViverosConfig();
+    loadCart();
+    initEvents();
+    fetchLiveCatalog();
+  }
+
+  function initAuthGate() {
+    if (isAuthenticated()) {
+      startPortal();
+      return;
+    }
+
+    const form = document.getElementById('viverosAuthForm');
+    const input = document.getElementById('viverosAuthInput');
+    const errorEl = document.getElementById('viverosAuthError');
+    const toggleBtn = document.getElementById('viverosAuthToggle');
+
+    if (toggleBtn && input) {
+      toggleBtn.addEventListener('click', () => {
+        const isPass = input.type === 'password';
+        input.type = isPass ? 'text' : 'password';
+        toggleBtn.textContent = isPass ? '🙈' : '👁️';
+      });
+    }
+
+    if (form && input) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = input.value.trim();
+        if (entered === ACCESS_PASSWORD) {
+          try {
+            localStorage.setItem(AUTH_STORAGE_KEY, computeAuthToken(ACCESS_PASSWORD));
+          } catch(err) {}
+          if (errorEl) errorEl.classList.remove('visible');
+          startPortal();
+        } else {
+          if (errorEl) errorEl.classList.add('visible');
+          input.value = '';
+          input.focus();
+        }
+      });
+    }
+  }
+
+  // Arranque protegido
+  initAuthGate();
 })();
 </script>
 
