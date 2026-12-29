@@ -85,6 +85,14 @@ async function sendMetaCapiEvent(eventName, eventId, customData = {}, userData =
   } catch (err) {}
 }
 
+function resolveMetaPublicImageUrl(rawImg) {
+  if (typeof rawImg !== 'string') return '';
+  const trimmed = rawImg.trim();
+  if (!trimmed || trimmed.startsWith('data:')) return '';
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return 'https://guategreen.com/' + trimmed.replace(/^\/+/, '');
+}
+
 function exportMetaCatalogCSV() {
   const prods = getProducts();
   if (!prods || prods.length === 0) {
@@ -101,17 +109,38 @@ function exportMetaCatalogCSV() {
     'price',
     'link',
     'image_link',
+    'additional_image_link',
     'brand',
     'google_product_category',
     'fb_product_category'
   ];
 
   const rows = prods.map(p => {
-    const im = p.images && p.images[0] ? (p.images[0].src || p.images[0]) : '';
-    const imgUrl = (typeof im === 'string' && im.startsWith('http')) ? im : 'https://guategreen.com/logo.jpg';
-    const cleanDesc = (p.description || '').replace(/[\r\n\t]+/g, ' ').replace(/"/g, '""');
+    const slug = getProductSlug(p);
+    const hasStaticPage = Array.isArray(window.GUATEGREEN_PRODUCTS) &&
+      window.GUATEGREEN_PRODUCTS.some(gp => Number(gp.id) === Number(p.id) || gp.slug === slug);
+    const productLink = hasStaticPage && slug
+      ? `https://guategreen.com/producto/${slug}/`
+      : 'https://guategreen.com/#catalogo';
+
+    const rawImages = Array.isArray(p.images) ? p.images : [];
+    const resolvedImages = rawImages
+      .map(im => resolveMetaPublicImageUrl(im && (im.src || im)))
+      .filter(Boolean);
+
+    if (resolvedImages.length === 0 && hasStaticPage && slug) {
+      resolvedImages.push(`https://guategreen.com/images/products/${slug}-1.jpg`);
+    }
+
+    const imgUrl = resolvedImages[0] || 'https://guategreen.com/logo.jpg';
+    const extraImgs = resolvedImages.slice(1, 5).join(',');
+
+    const fallbackDesc = `${p.name || 'Planta exótica'}${p.latin ? ' (' + p.latin + ')' : ''} — Planta de colección aclimatada en Guategreen Guatemala.`;
+    const cleanDesc = (p.description || fallbackDesc).replace(/[\r\n\t]+/g, ' ').replace(/"/g, '""').trim();
     const cleanTitle = (p.name + (p.latin ? ' - ' + p.latin : '')).trim().replace(/"/g, '""');
-    const avail = (p.stockQty > 0 || (p.stock && !p.stock.toLowerCase().includes('agotado'))) ? 'in stock' : 'out of stock';
+    const isOutOfStock = (p.stock && p.stock.toLowerCase().includes('agotado')) ||
+      (p.stockQty !== undefined && p.stockQty !== null && Number(p.stockQty) <= 0);
+    const avail = isOutOfStock ? 'out of stock' : 'in stock';
     const priceStr = Number(p.price).toFixed(2) + ' GTQ';
 
     return [
@@ -121,8 +150,9 @@ function exportMetaCatalogCSV() {
       '"' + avail + '"',
       '"new"',
       '"' + priceStr + '"',
-      '"https://guategreen.com/#catalogo"',
+      '"' + productLink + '"',
       '"' + imgUrl + '"',
+      '"' + extraImgs + '"',
       '"Guategreen"',
       '"543"',
       '"plants"'
